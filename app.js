@@ -319,15 +319,38 @@ const DEFAULT_WEEKS = [
       { id: 12, day: 'T6 (27/11/2026)', date: '27/11/2026', time: '10:15', pair: 'XAU', type: 'SELL', entry: '3655', exit: '3668', status: 'ĐÃ SL', pips: -130, note: 'Dính SL', tf: 'M1' },
       { id: 13, day: 'T6 (27/11/2026)', date: '27/11/2026', time: '15:40', pair: 'XAU', type: 'SELL', entry: '3657', exit: '3670', status: 'ĐÃ SL', pips: -130, note: 'Dính SL', tf: 'M1' }
     ]
+  },
+  {
+    id: 'week_2026_12_01',
+    name: 'Tuần 1 Tháng 12 (30/11 - 04/12)',
+    month: '12/2026',
+    orders: [
+      { id: 1, day: 'T2 (30/11/2026)', date: '30/11/2026', time: '09:00', pair: 'XAU', type: 'SELL', entry: '3677', exit: '3626', status: 'ĐÃ ĐẠT TP', pips: 510, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 2, day: 'T2 (30/11/2026)', date: '30/11/2026', time: '11:30', pair: 'XAU', type: 'BUY', entry: '3657', exit: '3650', status: 'ĐÃ SL', pips: -70, note: 'Dính SL', tf: 'M1' },
+      { id: 3, day: 'T2 (30/11/2026)', date: '30/11/2026', time: '14:15', pair: 'XAU', type: 'SELL', entry: '3653', exit: '3609', status: 'ĐÃ ĐẠT TP', pips: 440, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 4, day: 'T2 (30/11/2026)', date: '30/11/2026', time: '17:30', pair: 'XAU', type: 'BUY', entry: '3616', exit: '3606', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 5, day: 'T3 (01/12/2026)', date: '01/12/2026', time: '09:30', pair: 'XAU', type: 'BUY', entry: '3612', exit: '3677', status: 'ĐÃ ĐẠT TP', pips: 650, note: 'Done (Siêu sóng)', tf: 'M1' },
+      { id: 6, day: 'T3 (01/12/2026)', date: '01/12/2026', time: '14:45', pair: 'XAU', type: 'BUY', entry: '3638', exit: '3675', status: 'ĐÃ ĐẠT TP', pips: 370, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 7, day: 'T4 (02/12/2026)', date: '02/12/2026', time: '09:15', pair: 'XAU', type: 'SELL', entry: '3605', exit: '3599', status: 'ĐÃ ĐẠT TP', pips: 60, note: 'Done', tf: 'M1' },
+      { id: 8, day: 'T4 (02/12/2026)', date: '02/12/2026', time: '13:40', pair: 'XAU', type: 'SELL', entry: '3628', exit: '3620', status: 'ĐÃ ĐẠT TP', pips: 80, note: 'Done', tf: 'M1' },
+      { id: 9, day: 'T4 (02/12/2026)', date: '02/12/2026', time: '17:00', pair: 'XAU', type: 'SELL', entry: '3658', exit: '3667', status: 'ĐÃ SL', pips: -90, note: 'Dính SL', tf: 'M1' },
+      { id: 10, day: 'T5 (03/12/2026)', date: '03/12/2026', time: '09:10', pair: 'XAU', type: 'BUY', entry: '3670', exit: '3660', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 11, day: 'T5 (03/12/2026)', date: '03/12/2026', time: '11:45', pair: 'XAU', type: 'BUY', entry: '3658', exit: '3650', status: 'ĐÃ SL', pips: -80, note: 'Dính SL', tf: 'M1' },
+      { id: 12, day: 'T5 (03/12/2026)', date: '03/12/2026', time: '15:20', pair: 'XAU', type: 'SELL', entry: '3736', exit: '3726', status: 'ĐÃ ĐẠT TP', pips: 100, note: 'Done', tf: 'M1' },
+      { id: 13, day: 'T5 (03/12/2026)', date: '03/12/2026', time: '18:00', pair: 'XAU', type: 'SELL', entry: '3760', exit: '3753', status: 'ĐÃ ĐẠT TP', pips: 70, note: 'Done', tf: 'M1' },
+      { id: 14, day: 'T6 (04/12/2026)', date: '04/12/2026', time: '09:30', pair: 'XAU', type: 'BUY', entry: '3698', exit: '3689', status: 'ĐÃ SL', pips: -90, note: 'Dính SL', tf: 'M1' },
+      { id: 15, day: 'T6 (04/12/2026)', date: '04/12/2026', time: '13:15', pair: 'XAU', type: 'BUY', entry: '3683', exit: '3675', status: 'ĐÃ SL', pips: -80, note: 'Dính SL', tf: 'M1' },
+      { id: 16, day: 'T6 (04/12/2026)', date: '04/12/2026', time: '16:45', pair: 'XAU', type: 'BUY', entry: '3661', exit: '3655', status: 'ĐÃ SL', pips: -60, note: 'Dính SL', tf: 'M1' }
+    ]
   }
 ];
 
-const STORAGE_KEY = 'NHA_GA_VANG_DATA_17W_FULL';
+const STORAGE_KEY = 'NHA_GA_VANG_DATA_18W_FULL';
 
 // 2. STATE
 let state = {
   weeks: [],
-  currentWeekId: 'week_2026_11_04', // Mặc định mở Tuần 4 Tháng 11 mới nhất
+  currentWeekId: 'week_2026_12_01', // Mặc định mở Tuần 1 Tháng 12 mới nhất
   filterDay: 'ALL',
   filterStatus: 'ALL',
   filterType: 'ALL',
@@ -357,7 +380,8 @@ function loadData() {
     'NHA_GA_VANG_DATA_13W_FULL',
     'NHA_GA_VANG_DATA_14W_FULL',
     'NHA_GA_VANG_DATA_15W_FULL',
-    'NHA_GA_VANG_DATA_16W_FULL'
+    'NHA_GA_VANG_DATA_16W_FULL',
+    'NHA_GA_VANG_DATA_17W_FULL'
   ].forEach(k => {
     try { localStorage.removeItem(k); } catch (e) {}
   });
