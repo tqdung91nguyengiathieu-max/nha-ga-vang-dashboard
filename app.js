@@ -342,15 +342,29 @@ const DEFAULT_WEEKS = [
       { id: 15, day: 'T6 (04/12/2026)', date: '04/12/2026', time: '13:15', pair: 'XAU', type: 'BUY', entry: '3683', exit: '3675', status: 'ĐÃ SL', pips: -80, note: 'Dính SL', tf: 'M1' },
       { id: 16, day: 'T6 (04/12/2026)', date: '04/12/2026', time: '16:45', pair: 'XAU', type: 'BUY', entry: '3661', exit: '3655', status: 'ĐÃ SL', pips: -60, note: 'Dính SL', tf: 'M1' }
     ]
+  },
+  {
+    id: 'week_2026_12_02',
+    name: 'Tuần 2 Tháng 12 (07/12 - 11/12)',
+    month: '12/2026',
+    orders: [
+      { id: 1, day: 'T2 (07/12/2026)', date: '07/12/2026', time: '09:30', pair: 'XAU', type: 'BUY', entry: '3772', exit: '3762', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 2, day: 'T4 (09/12/2026)', date: '09/12/2026', time: '14:00', pair: 'XAU', type: 'BUY', entry: '3752', exit: '3780', status: 'ĐÃ ĐẠT TP', pips: 280, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 3, day: 'T5 (10/12/2026)', date: '10/12/2026', time: '09:15', pair: 'XAU', type: 'BUY', entry: '3785', exit: '3780', status: 'ĐÃ SL', pips: -50, note: 'Dính SL', tf: 'M1' },
+      { id: 4, day: 'T5 (10/12/2026)', date: '10/12/2026', time: '13:30', pair: 'XAU', type: 'SELL', entry: '3782', exit: '3790', status: 'ĐÃ SL', pips: -80, note: 'Dính SL', tf: 'M1' },
+      { id: 5, day: 'T5 (10/12/2026)', date: '10/12/2026', time: '17:00', pair: 'XAU', type: 'BUY', entry: '3735', exit: '3751', status: 'ĐÃ ĐẠT TP', pips: 160, note: 'Done', tf: 'M1' },
+      { id: 6, day: 'T6 (11/12/2026)', date: '11/12/2026', time: '10:00', pair: 'XAU', type: 'BUY', entry: '3726', exit: '3716', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 7, day: 'T6 (11/12/2026)', date: '11/12/2026', time: '15:30', pair: 'XAU', type: 'BUY', entry: '3705', exit: '3690', status: 'ĐÃ SL', pips: -150, note: 'Dính SL', tf: 'M1' }
+    ]
   }
 ];
 
-const STORAGE_KEY = 'NHA_GA_VANG_DATA_18W_FULL';
+const STORAGE_KEY = 'NHA_GA_VANG_DATA_19W_FULL';
 
 // 2. STATE
 let state = {
   weeks: [],
-  currentWeekId: 'week_2026_12_01', // Mặc định mở Tuần 1 Tháng 12 mới nhất
+  currentWeekId: 'week_2026_12_02', // Mặc định mở Tuần 2 Tháng 12 mới nhất
   filterDay: 'ALL',
   filterStatus: 'ALL',
   filterType: 'ALL',
@@ -381,7 +395,8 @@ function loadData() {
     'NHA_GA_VANG_DATA_14W_FULL',
     'NHA_GA_VANG_DATA_15W_FULL',
     'NHA_GA_VANG_DATA_16W_FULL',
-    'NHA_GA_VANG_DATA_17W_FULL'
+    'NHA_GA_VANG_DATA_17W_FULL',
+    'NHA_GA_VANG_DATA_18W_FULL'
   ].forEach(k => {
     try { localStorage.removeItem(k); } catch (e) {}
   });
