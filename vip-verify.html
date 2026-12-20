@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Xác minh VIP — Nhà Ga Vàng</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #080908;
+      --card: #121310;
+      --card-border: rgba(245, 197, 66, 0.28);
+      --gold: #f5c542;
+      --gold-soft: #fde68a;
+      --gold-dark: #d99b18;
+      --text: #f5f2e8;
+      --muted: #a69f8c;
+      --danger: #f87171;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      padding: 18px 16px 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(245, 197, 66, 0.16), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .logo-ring {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, #fde68a, #d99b18, #7c5806);
+      box-shadow: 0 0 28px rgba(245, 197, 66, 0.32);
+      margin-bottom: 12px;
+    }
+    .logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.6px;
+      color: var(--gold-soft);
+      font-weight: 800;
+    }
+    .brand p {
+      margin: 5px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(25, 23, 17, 0.96), rgba(14, 14, 12, 0.98));
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+    .field { margin-bottom: 15px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #eee6d0;
+      margin-bottom: 7px;
+    }
+    .input {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 197, 66, 0.26);
+      background: rgba(255, 255, 255, 0.045);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.14);
+    }
+    .input::placeholder { color: #756f5f; }
+    .commit-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 197, 66, 0.06);
+      border: 1px solid rgba(245, 197, 66, 0.2);
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+    .commit-box input[type="checkbox"] {
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      accent-color: var(--gold);
+      flex-shrink: 0;
+    }
+    .commit-box span {
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #efe7d2;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #141108;
+      background: linear-gradient(90deg, #f5c542, #fde078, #e6a817);
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.28);
+      transition: transform 0.12s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .error {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .success-view {
+      display: none;
+      text-align: center;
+      padding: 14px 6px;
+    }
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .success-view h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: var(--success);
+    }
+    .success-view p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 12px;
+      color: #777060;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo-ring">
+        <img src="/assets/logo_3d_emblem.jpg" alt="Nhà Ga Vàng" />
+      </div>
+      <h1>🚂 NHÀ GA VÀNG | VIP TRADING</h1>
+      <p>Phiếu xác minh học viên nghiêm túc • Chỉ mất 15 giây</p>
+    </div>
+
+    <div class="card">
+      <form id="vipForm" novalidate>
+        <div class="field">
+          <label for="fullName">1️⃣ Họ và tên</label>
+          <input id="fullName" class="input" type="text" placeholder="Ví dụ: Nguyễn Minh Tuấn" autocomplete="name" required />
+        </div>
+
+        <div class="field">
+          <label for="gmail">2️⃣ Gmail đăng ký sàn</label>
+          <input id="gmail" class="input" type="email" placeholder="Ví dụ: tenban@gmail.com" autocomplete="email" inputmode="email" required />
+        </div>
+
+        <label class="commit-box" for="commit">
+          <input id="commit" type="checkbox" />
+          <span>3️⃣ Tôi cam kết học nghiêm túc, <b>không quảng cáo</b> và <b>không lôi kéo</b> trong nhóm VIP.</span>
+        </label>
+
+        <div id="errorBox" class="error"></div>
+
+        <button id="submitBtn" type="submit" class="btn">🚀 Gửi hồ sơ xác minh ngay</button>
+      </form>
+
+      <div id="successView" class="success-view">
+        <div class="success-icon">✅</div>
+        <h2>Đã gửi hồ sơ thành công!</h2>
+        <p>
+          Thông tin của anh/chị đã được chuyển thẳng tới Master/Admin kiểm duyệt.<br />
+          Ngay khi được duyệt, nhóm <b>🚂 NHÀ GA VÀNG | VIP TRADING</b> sẽ tự động mở khóa!
+        </p>
+        <button id="closeBtn" type="button" class="btn">Đóng cửa sổ này</button>
+      </div>
+    </div>
+
+    <div class="footer-note">Bảo mật bởi hệ thống Nhà Ga Vàng VIP</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    const params = new URLSearchParams(window.location.search);
+    const src = params.get("src") || "jr";
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      try {
+        tg.setHeaderColor("#080908");
+        tg.setBackgroundColor("#080908");
+      } catch (_) {}
+
+      const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+      if (u) {
+        const suggested = [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
+        if (suggested && !document.getElementById("fullName").value) {
+          document.getElementById("fullName").value = suggested;
+        }
+      }
+    }
+
+    const form = document.getElementById("vipForm");
+    const errorBox = document.getElementById("errorBox");
+    const submitBtn = document.getElementById("submitBtn");
+    const successView = document.getElementById("successView");
+    const closeBtn = document.getElementById("closeBtn");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorBox.style.display = "none";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const gmail = document.getElementById("gmail").value.trim().toLowerCase();
+      const committed = document.getElementById("commit").checked;
+
+      if (fullName.length < 2) {
+        showError("Vui lòng nhập đầy đủ Họ và tên của anh/chị.");
+        return;
+      }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(gmail)) {
+        showError("Vui lòng nhập đúng định dạng Gmail đăng ký sàn (ví dụ: tenban@gmail.com).");
+        return;
+      }
+      if (!committed) {
+        showError("Anh/chị vui lòng tích chọn Cam kết không quảng cáo, không lôi kéo trước khi gửi.");
+        return;
+      }
+
+      const initData = tg ? tg.initData : "";
+      if (!initData) {
+        showError("Vui lòng mở phiếu này từ nút bấm trong ứng dụng Telegram (@NhaGaVangVIP_Bot).");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Đang gửi hồ sơ...";
+
+      try {
+        const resp = await fetch("/api/vip-submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            initData,
+            fullName,
+            gmail,
+            committed,
+            src,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || "Không thể gửi hồ sơ, vui lòng thử lại.");
+        }
+
+        if (tg && tg.HapticFeedback) {
+          try { tg.HapticFeedback.notificationOccurred("success"); } catch (_) {}
+        }
+        form.style.display = "none";
+        successView.style.display = "block";
+      } catch (err) {
+        showError(err.message || "Có lỗi kết nối, vui lòng thử lại.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "🚀 Gửi hồ sơ xác minh ngay";
+      }
+    });
+
+    closeBtn.addEventListener("click", () => {
+      if (tg) tg.close();
+      else window.close();
+    });
+  </script>
+</body>
+</html>
