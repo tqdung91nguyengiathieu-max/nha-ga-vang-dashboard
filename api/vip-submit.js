@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 
 const ADMIN_USER_ID = Number(process.env.ADMIN_USER_ID || "6857449620");
+const ADMIN_GROUP_ID = Number(process.env.ADMIN_GROUP_ID || "-5414174725");
 
 function escapeHtml(str = "") {
   return String(str)
@@ -95,8 +96,7 @@ module.exports = async (req, res) => {
     `🆔 <b>User ID:</b> <code>${uid}</code>\n` +
     `🕒 <b>Thời gian:</b> ${nowVN}`;
 
-  const adminRes = await tgApi(token, "sendMessage", {
-    chat_id: ADMIN_USER_ID,
+  const ticketPayload = {
     parse_mode: "HTML",
     disable_web_page_preview: true,
     text: ticket,
@@ -108,7 +108,28 @@ module.exports = async (req, res) => {
         ],
       ],
     },
+  };
+
+  let adminRes = await tgApi(token, "sendMessage", {
+    chat_id: ADMIN_GROUP_ID,
+    ...ticketPayload,
   });
+
+  // Handle group -> supergroup migration automatically
+  if ((!adminRes || !adminRes.ok) && adminRes && adminRes.parameters && adminRes.parameters.migrate_to_chat_id) {
+    adminRes = await tgApi(token, "sendMessage", {
+      chat_id: adminRes.parameters.migrate_to_chat_id,
+      ...ticketPayload,
+    });
+  }
+
+  // Fallback to private Admin DM only if group delivery fails
+  if (!adminRes || !adminRes.ok) {
+    adminRes = await tgApi(token, "sendMessage", {
+      chat_id: ADMIN_USER_ID,
+      ...ticketPayload,
+    });
+  }
 
   if (!adminRes || !adminRes.ok) {
     return res.status(502).json({ ok: false, error: "Không gửi được phiếu về Admin. Vui lòng thử lại." });

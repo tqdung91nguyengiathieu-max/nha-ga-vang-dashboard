@@ -1,5 +1,6 @@
 const GROUP_CHAT_ID = Number(process.env.GROUP_CHAT_ID || "-1006093985834");
 const ADMIN_USER_ID = Number(process.env.ADMIN_USER_ID || "6857449620");
+const ADMIN_GROUP_ID = Number(process.env.ADMIN_GROUP_ID || "-5414174725");
 const INVITE_LINK = process.env.INVITE_LINK || "https://t.me/+szgKO0AK_ZZlZmI1";
 const MINIAPP_BASE_URL = process.env.MINIAPP_BASE_URL || "https://nha-ga-vang-dashboard.vercel.app/vip-verify.html";
 
@@ -103,19 +104,34 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true });
     }
 
-    // 3. Admin Approve / Decline button callback
+    // 3. Admin / BQL Group Approve / Decline button callback
     if (update.callback_query) {
       const cb = update.callback_query;
-      const fromId = cb.from && cb.from.id;
+      const fromUser = cb.from || {};
+      const fromId = fromUser.id;
+      const actorName = [fromUser.first_name, fromUser.last_name].filter(Boolean).join(" ").trim() || (fromUser.username ? `@${fromUser.username}` : "Admin");
+      const nowTimeVN = new Date().toLocaleTimeString("vi-VN", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
       const data = cb.data || "";
       const msg = cb.message || {};
-      const msgChatId = msg.chat && msg.chat.id;
+      const msgChat = msg.chat || {};
+      const msgChatId = msgChat.id;
       const msgId = msg.message_id;
 
-      if (Number(fromId) !== ADMIN_USER_ID) {
+      // Allow owner DM OR anyone inside the private BQL approval group (not the public VIP group)
+      const isAuthorized =
+        Number(fromId) === ADMIN_USER_ID ||
+        Number(msgChatId) === ADMIN_GROUP_ID ||
+        (msgChatId !== GROUP_CHAT_ID && (msgChat.type === "group" || msgChat.type === "supergroup"));
+
+      if (!isAuthorized) {
         await tgApi(token, "answerCallbackQuery", {
           callback_query_id: cb.id,
-          text: "Chỉ Admin mới có quyền duyệt.",
+          text: "Chỉ Ban Quản Lý mới có quyền duyệt.",
           show_alert: true,
         });
         return res.status(200).json({ ok: true });
@@ -154,7 +170,7 @@ module.exports = async (req, res) => {
             chat_id: msgChatId,
             message_id: msgId,
             parse_mode: "HTML",
-            text: `${escapeHtml(origText)}\n\n✅ <b>TRẠNG THÁI: ĐÃ DUYỆT VÀO NHÓM</b>`,
+            text: `${escapeHtml(origText)}\n\n✅ <b>ĐÃ DUYỆT BỞI ${escapeHtml(actorName)} (${nowTimeVN})</b>`,
           });
         } else {
           // Fallback: create a personal 1-time invite link
@@ -180,7 +196,7 @@ module.exports = async (req, res) => {
             chat_id: msgChatId,
             message_id: msgId,
             parse_mode: "HTML",
-            text: `${escapeHtml(origText)}\n\n✅ <b>TRẠNG THÁI: ĐÃ DUYỆT (GỬI LINK 1 LẦN)</b>`,
+            text: `${escapeHtml(origText)}\n\n✅ <b>ĐÃ DUYỆT (LINK 1 LẦN) BỞI ${escapeHtml(actorName)} (${nowTimeVN})</b>`,
           });
         }
       } else if (action === "decline" && targetUid) {
@@ -205,7 +221,7 @@ module.exports = async (req, res) => {
           chat_id: msgChatId,
           message_id: msgId,
           parse_mode: "HTML",
-          text: `${escapeHtml(origText)}\n\n❌ <b>TRẠNG THÁI: ĐÃ TỪ CHỐI</b>`,
+          text: `${escapeHtml(origText)}\n\n❌ <b>ĐÃ TỪ CHỐI BỞI ${escapeHtml(actorName)} (${nowTimeVN})</b>`,
         });
       }
       return res.status(200).json({ ok: true });
