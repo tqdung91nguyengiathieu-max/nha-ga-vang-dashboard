@@ -51,6 +51,70 @@ async function tgApi(token, method, payload) {
   return resp.json().catch(() => ({ ok: false }));
 }
 
+function normalizeMtCode(raw = "") {
+  return String(raw).replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+}
+
+function parseRegistryCodes(text = "") {
+  const lines = String(text).split(/\r?\n/);
+  const codes = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("📒") || trimmed.startsWith("(")) continue;
+    for (const part of trimmed.split(/[,\s]+/)) {
+      const c = normalizeMtCode(part);
+      if (c.length >= 3 && !codes.includes(c)) codes.push(c);
+    }
+  }
+  return codes;
+}
+
+function formatRegistryText(codes) {
+  const list = codes.length ? codes.map((c) => `<code>${escapeHtml(c)}</code>`).join(", ") : "<i>(Chưa có mã nào)</i>";
+  return (
+    "📒 <b>SỔ MÃ MT LIVE1 ĐÃ ĐĂNG KÝ (TỰ ĐỘNG CHỐNG TRÙNG)</b>\n" +
+    "<i>(Hệ thống Bot tự cập nhật — vui lòng không bỏ ghim tin nhắn này)</i>\n\n" +
+    list
+  );
+}
+
+async function checkAndReserveMtCode(token, mtCode) {
+  const chatRes = await tgApi(token, "getChat", { chat_id: ADMIN_GROUP_ID });
+  const pinned = chatRes && chatRes.ok && chatRes.result ? chatRes.result.pinned_message : null;
+  const isRegistry = pinned && typeof pinned.text === "string" && pinned.text.includes("SỔ MÃ MT LIVE1");
+
+  if (!isRegistry) {
+    // Create and pin registry automatically if missing
+    const created = await tgApi(token, "sendMessage", {
+      chat_id: ADMIN_GROUP_ID,
+      parse_mode: "HTML",
+      text: formatRegistryText([mtCode]),
+    });
+    if (created && created.ok && created.result) {
+      await tgApi(token, "pinChatMessage", {
+        chat_id: ADMIN_GROUP_ID,
+        message_id: created.result.message_id,
+        disable_notification: true,
+      });
+    }
+    return { duplicate: false };
+  }
+
+  const codes = parseRegistryCodes(pinned.text);
+  if (codes.includes(mtCode)) {
+    return { duplicate: true };
+  }
+
+  codes.push(mtCode);
+  await tgApi(token, "editMessageText", {
+    chat_id: ADMIN_GROUP_ID,
+    message_id: pinned.message_id,
+    parse_mode: "HTML",
+    text: formatRegistryText(codes),
+  });
+  return { duplicate: false };
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Method not allowed" });
@@ -65,7 +129,7 @@ module.exports = async (req, res) => {
   const initData = String(body.initData || "");
   const fullName = String(body.fullName || "").trim();
   const gmail = String(body.gmail || "").trim().toLowerCase();
-  const mtLive1 = String(body.mtLive1 || "").trim();
+  const mtLive1 = normalizeMtCode(body.mtLive1 || "");
   const acceptedDisclaimer = Boolean(body.acceptedDisclaimer);
   const src = body.src === "dm" ? "dm" : "jr";
 
@@ -76,6 +140,15 @@ module.exports = async (req, res) => {
   const user = verifyTelegramInitData(initData, token);
   if (!user || !user.id) {
     return res.status(401).json({ ok: false, error: "Xác thực Telegram không hợp lệ. Vui lòng mở lại form từ Bot." });
+  }
+
+  // Enforce 1-time unique MT Live1 code
+  const check = await checkAndReserveMtCode(token, mtLive1);
+  if (check.duplicate) {
+    return res.status(409).json({
+      ok: false,
+      error: `⚠️ Mã số MT Live1 (${mtLive1}) đã được đăng ký trước đó! Mỗi mã MT Live1 chỉ được sử dụng 1 lần duy nhất. Nếu có nhầm lẫn, anh/chị vui lòng liên hệ Ban Quản Lý để được hỗ trợ.`,
+    });
   }
 
   const uid = user.id;
@@ -105,8 +178,8 @@ module.exports = async (req, res) => {
     reply_markup: {
       inline_keyboard: [
         [
-          { text: "✅ Duyệt vào nhóm BOT", callback_data: `approve:${uid}:${src}` },
-          { text: "❌ Từ chối", callback_data: `decline:${uid}:${src}` },
+          { text: "✅ Duyệt vào nhóm BOT", callback_data: `approve:${uid}:${src}:${mtLive1}`.slice(0, 64) },
+          { text: "❌ Từ chối", callback_data: `decline:${uid}:${src}:${mtLive1}`.slice(0, 64) },
         ],
       ],
     },

@@ -20,6 +20,35 @@ async function tgApi(token, method, payload) {
   return resp.json().catch(() => ({ ok: false }));
 }
 
+async function releaseMtCodeFromRegistry(token, mtCodeRaw) {
+  const mtCode = String(mtCodeRaw || "").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+  if (!mtCode) return;
+  const chatRes = await tgApi(token, "getChat", { chat_id: ADMIN_GROUP_ID });
+  const pinned = chatRes && chatRes.ok && chatRes.result ? chatRes.result.pinned_message : null;
+  if (!pinned || typeof pinned.text !== "string" || !pinned.text.includes("SỔ MÃ MT LIVE1")) return;
+
+  const lines = pinned.text.split(/\r?\n/);
+  const codes = [];
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("📒") || trimmed.startsWith("(")) continue;
+    for (const part of trimmed.split(/[,\s]+/)) {
+      const c = part.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+      if (c.length >= 3 && c !== mtCode && !codes.includes(c)) codes.push(c);
+    }
+  }
+  const list = codes.length ? codes.map((c) => `<code>${escapeHtml(c)}</code>`).join(", ") : "<i>(Chưa có mã nào)</i>";
+  await tgApi(token, "editMessageText", {
+    chat_id: ADMIN_GROUP_ID,
+    message_id: pinned.message_id,
+    parse_mode: "HTML",
+    text:
+      "📒 <b>SỔ MÃ MT LIVE1 ĐÃ ĐĂNG KÝ (TỰ ĐỘNG CHỐNG TRÙNG)</b>\n" +
+      "<i>(Hệ thống Bot tự cập nhật — vui lòng không bỏ ghim tin nhắn này)</i>\n\n" +
+      list,
+  });
+}
+
 function sendFormPrompt(token, chatId, src) {
   const url = `${BOT_MINIAPP_URL}?src=${encodeURIComponent(src)}`;
   return tgApi(token, "sendMessage", {
@@ -140,7 +169,7 @@ module.exports = async (req, res) => {
         return res.status(200).json({ ok: true });
       }
 
-      const [action, uidStr, src] = data.split(":");
+      const [action, uidStr, src, mtCode] = data.split(":");
       const targetUid = Number(uidStr);
       const origText = msg.text || "";
 
@@ -202,6 +231,9 @@ module.exports = async (req, res) => {
           });
         }
       } else if (action === "decline" && targetUid) {
+        if (mtCode) {
+          await releaseMtCodeFromRegistry(token, mtCode);
+        }
         if (src === "jr") {
           await tgApi(token, "declineChatJoinRequest", {
             chat_id: BOT_GROUP_CHAT_ID,
