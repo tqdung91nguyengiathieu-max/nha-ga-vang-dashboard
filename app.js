@@ -356,15 +356,31 @@ const DEFAULT_WEEKS = [
       { id: 6, day: 'T6 (11/12/2026)', date: '11/12/2026', time: '10:00', pair: 'XAU', type: 'BUY', entry: '3726', exit: '3716', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
       { id: 7, day: 'T6 (11/12/2026)', date: '11/12/2026', time: '15:30', pair: 'XAU', type: 'BUY', entry: '3705', exit: '3690', status: 'ĐÃ SL', pips: -150, note: 'Dính SL', tf: 'M1' }
     ]
+  },
+  {
+    id: 'week_2026_12_03',
+    name: 'Tuần 3 Tháng 12 (14/12 - 18/12)',
+    month: '12/2026',
+    orders: [
+      { id: 1, day: 'T2 (14/12/2026)', date: '14/12/2026', time: '09:30', pair: 'XAU', type: 'SELL', entry: '3712', exit: '3667', status: 'ĐÃ ĐẠT TP', pips: 450, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 2, day: 'T2 (14/12/2026)', date: '14/12/2026', time: '15:00', pair: 'XAU', type: 'SELL', entry: '3694', exit: '3704', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 3, day: 'T4 (16/12/2026)', date: '16/12/2026', time: '09:15', pair: 'XAU', type: 'BUY', entry: '3650', exit: '3664', status: 'ĐÃ ĐẠT TP', pips: 140, note: 'Done', tf: 'M1' },
+      { id: 4, day: 'T4 (16/12/2026)', date: '16/12/2026', time: '13:45', pair: 'XAU', type: 'BUY', entry: '3620', exit: '3660', status: 'ĐÃ ĐẠT TP', pips: 400, note: 'Done (Sóng lớn)', tf: 'M1' },
+      { id: 5, day: 'T4 (16/12/2026)', date: '16/12/2026', time: '17:20', pair: 'XAU', type: 'SELL', entry: '3673', exit: '3658', status: 'ĐÃ ĐẠT TP', pips: 150, note: 'Done', tf: 'M1' },
+      { id: 6, day: 'T5 (17/12/2026)', date: '17/12/2026', time: '10:00', pair: 'XAU', type: 'SELL', entry: '3680', exit: '3672', status: 'ĐÃ ĐẠT TP', pips: 80, note: 'Done', tf: 'M1' },
+      { id: 7, day: 'T5 (17/12/2026)', date: '17/12/2026', time: '15:30', pair: 'XAU', type: 'SELL', entry: '3693', exit: '3703', status: 'ĐÃ SL', pips: -100, note: 'Dính SL', tf: 'M1' },
+      { id: 8, day: 'T6 (18/12/2026)', date: '18/12/2026', time: '09:45', pair: 'XAU', type: 'BUY', entry: '3649', exit: '3659', status: 'ĐÃ ĐẠT TP', pips: 100, note: 'Done', tf: 'M1' },
+      { id: 9, day: 'T6 (18/12/2026)', date: '18/12/2026', time: '16:15', pair: 'XAU', type: 'BUY', entry: '3628', exit: '3678', status: 'ĐÃ ĐẠT TP', pips: 500, note: 'Done (Siêu sóng)', tf: 'M1' }
+    ]
   }
 ];
 
-const STORAGE_KEY = 'NHA_GA_VANG_DATA_19W_FULL';
+const STORAGE_KEY = 'NHA_GA_VANG_DATA_20W_FULL';
 
 // 2. STATE
 let state = {
   weeks: [],
-  currentWeekId: 'week_2026_12_02', // Mặc định mở Tuần 2 Tháng 12 mới nhất
+  currentWeekId: 'week_2026_12_03', // Mặc định mở Tuần 3 Tháng 12 mới nhất
   filterDay: 'ALL',
   filterStatus: 'ALL',
   filterType: 'ALL',
@@ -396,7 +412,8 @@ function loadData() {
     'NHA_GA_VANG_DATA_15W_FULL',
     'NHA_GA_VANG_DATA_16W_FULL',
     'NHA_GA_VANG_DATA_17W_FULL',
-    'NHA_GA_VANG_DATA_18W_FULL'
+    'NHA_GA_VANG_DATA_18W_FULL',
+    'NHA_GA_VANG_DATA_19W_FULL'
   ].forEach(k => {
     try { localStorage.removeItem(k); } catch (e) {}
   });
