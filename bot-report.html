@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhà Ga Vàng | Báo Cáo Hiệu Suất BOT Copy Trade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --panel: #0e121a;
+      --card: #121722;
+      --card-hover: #171e2c;
+      --border: rgba(245, 197, 66, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --gold: #f5c542;
+      --gold-soft: #fde68a;
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.1);
+      --green-bd: rgba(52, 211, 153, 0.32);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.1);
+      --red-bd: rgba(248, 113, 113, 0.32);
+      --text: #f3f5f8;
+      --muted: #939db0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 18% -5%, rgba(245, 197, 66, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 10%, rgba(52, 211, 153, 0.08), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* Top brand header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      object-fit: cover;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.25);
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge-pro {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245, 197, 66, 0.14);
+      border: 1px solid rgba(245, 197, 66, 0.4);
+      color: var(--gold);
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Plan Switcher */
+    .switcher {
+      display: inline-flex;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .plan-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .plan-btn.active {
+      background: linear-gradient(90deg, #f5c542, #fde078);
+      color: #111;
+      box-shadow: 0 4px 14px rgba(245, 197, 66, 0.28);
+    }
+
+    /* Formula Banner */
+    .formula-bar {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .formula-bar strong { color: var(--gold-soft); }
+    .formula-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ftag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-soft);
+      color: #d6dce8;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card.gold-edge { border-color: var(--border); }
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    .kpi-val.green { color: var(--green); }
+    .kpi-val.gold { color: var(--gold); }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Risk Reduction Progress Panel */
+    .risk-panel {
+      background: linear-gradient(180deg, rgba(20, 25, 36, 0.96), rgba(13, 17, 25, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+    .risk-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .risk-title { font-size: 14px; font-weight: 700; color: var(--gold-soft); }
+    .risk-stat { font-size: 13px; color: #dbe2ee; }
+    .progress-track {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10b981, #34d399, #f5c542);
+      transition: width 0.45s ease;
+    }
+    .risk-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Weekly Section with Daily Cards */
+    .week-block {
+      background: var(--panel);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .week-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .week-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .week-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-bd);
+      color: var(--green);
+    }
+
+    /* 5 Daily Cells + 1 Weekly Withdraw Cell */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+    .day-cell {
+      border-radius: 14px;
+      padding: 13px 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 122px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .day-cell:hover { transform: translateY(-2px); }
+    .day-cell.win {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.12), rgba(18, 23, 34, 0.96));
+      border-color: var(--green-bd);
+    }
+    .day-cell.loss {
+      background: linear-gradient(180deg, rgba(248, 113, 113, 0.12), rgba(18, 23, 34, 0.96));
+      border-color: var(--red-bd);
+    }
+    .day-cell.holiday {
+      background: rgba(255, 255, 255, 0.02);
+      border-style: dashed;
+      border-color: rgba(255, 255, 255, 0.12);
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .day-cell.withdraw-cell {
+      background: linear-gradient(160deg, rgba(245, 197, 66, 0.18), rgba(20, 18, 12, 0.98));
+      border-color: rgba(245, 197, 66, 0.55);
+    }
+    .day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .day-dow {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6dce8;
+      font-size: 11px;
+    }
+    .day-profit {
+      font-size: 21px;
+      font-weight: 900;
+      margin: 10px 0 4px;
+      letter-spacing: -0.4px;
+    }
+    .day-profit.win { color: var(--green); }
+    .day-profit.loss { color: var(--red); }
+    .day-profit.gold { color: var(--gold-soft); }
+    .day-pct {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #cfece0;
+    }
+    .day-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      line-height: 1.4;
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-soft);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .disclaimer strong { color: var(--gold-soft); }
+
+    @media (max-width: 980px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .days-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .kpi-val { font-size: 21px; }
+      .days-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .day-profit { font-size: 18px; }
+      .plan-btn { padding: 8px 11px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Brand & Plan Switcher -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="/assets/logo_3d_emblem.jpg" alt="Nhà Ga Vàng" />
+        <div>
+          <div class="brand-title">
+            NHÀ GA VÀNG
+            <span class="badge-pro">BOT COPY TRADE • MINH BẠCH TỪNG NGÀY</span>
+          </div>
+          <div class="brand-sub">Thống kê thực tế từ ngày đầu vận hành (14/12/2026) — Rút lãi hàng tuần, đưa rủi ro vốn gốc về 0%</div>
+        </div>
+      </div>
+
+      <div class="switcher" role="tablist" aria-label="Chọn gói vốn">
+        <button id="btn-1k" class="plan-btn active" onclick="selectPlan('1k')">🟢 Vốn $1,000 (Copy 25%)</button>
+        <button id="btn-3k" class="plan-btn" onclick="selectPlan('3k')">🟡 Vốn $3,000+ (Copy 50%)</button>
+      </div>
+    </header>
+
+    <!-- Transparent Formula Bar -->
+    <div class="formula-bar">
+      <div>📐 <strong>Công thức quy đổi sát thực tế:</strong> <span id="formula-text"></span></div>
+      <div class="formula-tags">
+        <span class="ftag">Trừ hao 20% độ lệch khớp lệnh</span>
+        <span class="ftag">Đã trừ 15% phí chuyên gia</span>
+        <span class="ftag">Rút 100% lãi ròng cuối mỗi tuần</span>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card gold-edge">
+        <div class="kpi-label">Tổng lãi ròng đã rút</div>
+        <div id="kpi-total-net" class="kpi-val green">+$0.00</div>
+        <div id="kpi-total-pct" class="kpi-sub">+0% trên vốn gốc</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Vốn gốc còn rủi ro</div>
+        <div id="kpi-risk-usd" class="kpi-val gold">$0.00</div>
+        <div id="kpi-risk-pct" class="kpi-sub">Giảm từ 100% xuống ...%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Hiệu suất ngày xanh</div>
+        <div id="kpi-win-days" class="kpi-val">9 / 9 ngày</div>
+        <div id="kpi-avg-day" class="kpi-sub">TB mỗi ngày: +$0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Tổng phí chuyên gia (15%)</div>
+        <div id="kpi-total-fee" class="kpi-val">$0.00</div>
+        <div id="kpi-cap-note" class="kpi-sub">Vốn gốc bảo toàn: $1,000</div>
+      </div>
+    </section>
+
+    <!-- Risk Reduction Progress Bar -->
+    <section class="risk-panel">
+      <div class="risk-head">
+        <div class="risk-title">🛡 Hành trình Rút Lãi Hàng Tuần → Đưa Rủi Ro Vốn Gốc Về 0%</div>
+        <div id="risk-headline" class="risk-stat"></div>
+      </div>
+      <div class="progress-track">
+        <div id="risk-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+      <div class="risk-foot">
+        <span id="risk-left-note"></span>
+        <span>Mốc 100% = Đã thu hồi toàn bộ vốn gốc (0% rủi ro — chạy bằng tiền lãi!)</span>
+      </div>
+    </section>
+
+    <!-- Weekly Blocks with Daily Cards -->
+    <main id="weeks-container"></main>
+
+    <!-- Risk Disclaimer -->
+    <footer class="disclaimer">
+      <strong>⚠️ Minh bạch dữ liệu &amp; Miễn trừ trách nhiệm:</strong>
+      Toàn bộ số liệu được quy đổi trực tiếp từ lịch sử <code>Daily Return</code> của tài khoản Master Cent bắt đầu từ <strong>14/12/2026</strong>, đã chủ động trừ hao <strong>20% biên độ lệch khớp lệnh</strong> (chỉ tính 80% kết quả Master) và trừ đầy đủ <strong>15% phí chuyên gia</strong> để sát với thực tế nhận được của khách hàng nhất. Giao dịch tài chính luôn tiềm ẩn rủi ro; khách hàng được khuyến nghị <strong>rút lãi đều đặn cuối mỗi tuần</strong> để thu hồi vốn gốc sớm nhất và chỉ giữ vốn an toàn theo khẩu vị cá nhân.
+    </footer>
+  </div>
+
+  <script>
+    // Dữ liệu gốc từ Web Copy (Daily Return của TK Master Cent).
+    // Mỗi tuần mới chỉ cần thêm 1 object vào mảng BOT_WEEKS dưới đây!
+    const BOT_WEEKS = [
+      {
+        weekNo: 1,
+        title: "Tuần 1 • Tháng 12/2026 (14/12 – 18/12)",
+        days: [
+          { dow: "T2", date: "14/12", master: 854.35 },
+          { dow: "T3", date: "15/12", master: 410.91 },
+          { dow: "T4", date: "16/12", master: 512.39 },
+          { dow: "T5", date: "17/12", master: 224.98 },
+          { dow: "T6", date: "18/12", master: 571.45 },
+        ],
+      },
+      {
+        weekNo: 2,
+        title: "Tuần 2 • Tháng 12/2026 (21/12 – 25/12)",
+        days: [
+          { dow: "T2", date: "21/12", master: 635.88 },
+          { dow: "T3", date: "22/12", master: 114.43 },
+          { dow: "T4", date: "23/12", master: 358.68 },
+          { dow: "T5", date: "24/12", master: 204.02 },
+          { dow: "T6", date: "25/12", holiday: "Nghỉ lễ Giáng Sinh" },
+        ],
+      },
+    ];
+
+    const PLANS = {
+      "1k": { capital: 1000, copyRatio: 0.25, label: "Vốn $1,000 • Copy 25%" },
+      "3k": { capital: 3000, copyRatio: 0.50, label: "Vốn $3,000 • Copy 50%" },
+    };
+
+    const REAL_FACTOR = 0.80; // Trừ hao 20% độ lệch khớp lệnh thực tế
+    const FEE_RATE = 0.15;    // 15% phí chuyên gia (trên lãi)
+
+    let currentPlan = "1k";
+
+    function fmtMoney(v, withSign = true) {
+      const abs = Math.abs(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (!withSign) return "$" + abs;
+      return (v >= 0 ? "+$" : "-$") + abs;
+    }
+
+    function selectPlan(planKey) {
+      currentPlan = planKey;
+      document.getElementById("btn-1k").classList.toggle("active", planKey === "1k");
+      document.getElementById("btn-3k").classList.toggle("active", planKey === "3k");
+      render();
+    }
+
+    function render() {
+      const plan = PLANS[currentPlan];
+      const pctCopy = Math.round(plan.copyRatio * 100);
+      document.getElementById("formula-text").innerHTML =
+        `Lãi ròng = Master × 80% × ${pctCopy}% × 85% (sau 15% phí CG)`;
+
+      let totalNet = 0;
+      let totalFee = 0;
+      let winDays = 0;
+      let totalTradeDays = 0;
+      let cumWithdrawn = 0;
+
+      const weeksHtml = BOT_WEEKS.map((wk) => {
+        let weekNet = 0;
+        let weekFee = 0;
+
+        const cellsHtml = wk.days.map((d) => {
+          if (d.holiday) {
+            return `
+              <div class="day-cell holiday">
+                <div class="day-dow" style="margin-bottom:8px;">${d.dow} • ${d.date}</div>
+                <div style="font-size:20px;margin-bottom:4px;">🎄</div>
+                <div style="font-size:12px;color:#939db0;font-weight:600;">${d.holiday}</div>
+                <div style="font-size:11px;color:#6d778a;margin-top:2px;">Thị trường đóng cửa</div>
+              </div>
+            `;
+          }
+
+          totalTradeDays++;
+          const mReal = d.master * REAL_FACTOR;
+          const gross = mReal * plan.copyRatio;
+          const fee = gross > 0 ? gross * FEE_RATE : 0;
+          const net = gross - fee;
+          const pct = (net / plan.capital) * 100;
+
+          weekNet += net;
+          weekFee += fee;
+          totalNet += net;
+          totalFee += fee;
+          if (net >= 0) winDays++;
+
+          const cls = net >= 0 ? "win" : "loss";
+          return `
+            <div class="day-cell ${cls}">
+              <div class="day-top">
+                <span class="day-dow">${d.dow}</span>
+                <span>${d.date}</span>
+              </div>
+              <div>
+                <div class="day-profit ${cls}">${fmtMoney(net)}</div>
+                <div class="day-pct">${pct >= 0 ? "+" : ""}${pct.toFixed(2)}% vốn</div>
+              </div>
+              <div class="day-meta">
+                Master: ${d.master.toFixed(2)}<br/>
+                Gộp: ${fmtMoney(gross)} • Phí: ${fmtMoney(fee, false)}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        cumWithdrawn += Math.max(0, weekNet);
+        const riskLeftUsd = Math.max(0, plan.capital - cumWithdrawn);
+        const riskLeftPct = (riskLeftUsd / plan.capital) * 100;
+        const weekPct = (weekNet / plan.capital) * 100;
+
+        return `
+          <section class="week-block">
+            <div class="week-header">
+              <div class="week-name">📅 ${wk.title}</div>
+              <div class="week-pill">Rút lãi Tuần ${wk.weekNo}: ${fmtMoney(weekNet)} (${weekPct >= 0 ? "+" : ""}${weekPct.toFixed(2)}%)</div>
+            </div>
+            <div class="days-grid">
+              ${cellsHtml}
+              <div class="day-cell withdraw-cell">
+                <div class="day-top">
+                  <span class="day-dow" style="background:rgba(245,197,66,0.22);color:#fde68a;">RÚT LÃI T${wk.weekNo}</span>
+                  <span>Cuối tuần</span>
+                </div>
+                <div>
+                  <div class="day-profit gold">${fmtMoney(weekNet)}</div>
+                  <div class="day-pct" style="color:#fde68a;">Đã rút lũy kế: ${fmtMoney(cumWithdrawn)}</div>
+                </div>
+                <div class="day-meta" style="color:#e7d9b0;">
+                  Rủi ro vốn gốc còn:<br/>
+                  <strong style="color:${riskLeftPct === 0 ? "#34d399" : "#fde68a"};font-size:12.5px;">
+                    ${fmtMoney(riskLeftUsd, false)} (${riskLeftPct.toFixed(1)}%)
+                  </strong>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      document.getElementById("weeks-container").innerHTML = weeksHtml;
+
+      const recoveredPct = Math.min(100, (cumWithdrawn / plan.capital) * 100);
+      const riskUsd = Math.max(0, plan.capital - cumWithdrawn);
+      const riskPct = (riskUsd / plan.capital) * 100;
+      const totalPct = (totalNet / plan.capital) * 100;
+      const avgDay = totalTradeDays ? totalNet / totalTradeDays : 0;
+
+      document.getElementById("kpi-total-net").textContent = fmtMoney(totalNet);
+      document.getElementById("kpi-total-pct").textContent = `${totalPct >= 0 ? "+" : ""}${totalPct.toFixed(2)}% trên vốn ${fmtMoney(plan.capital, false)}`;
+      document.getElementById("kpi-risk-usd").textContent = fmtMoney(riskUsd, false);
+      document.getElementById("kpi-risk-pct").textContent = riskPct === 0
+        ? "🎉 0% rủi ro — Đã hoàn vốn gốc!"
+        : `Giảm từ 100% xuống còn ${riskPct.toFixed(1)}%`;
+      document.getElementById("kpi-win-days").textContent = `${winDays} / ${totalTradeDays} ngày`;
+      document.getElementById("kpi-avg-day").textContent = `TB mỗi ngày: ${fmtMoney(avgDay)} (+${(avgDay / plan.capital * 100).toFixed(2)}%)`;
+      document.getElementById("kpi-total-fee").textContent = fmtMoney(totalFee, false);
+      document.getElementById("kpi-cap-note").textContent = `Vốn gốc giữ nguyên: ${fmtMoney(plan.capital, false)}`;
+
+      document.getElementById("risk-headline").innerHTML =
+        `Đã thu hồi <strong>${recoveredPct.toFixed(1)}%</strong> vốn gốc • Rủi ro còn lại: <strong style="color:${riskPct === 0 ? "#34d399" : "#f5c542"}">${riskPct.toFixed(1)}%</strong>`;
+      document.getElementById("risk-bar").style.width = `${recoveredPct.toFixed(1)}%`;
+      document.getElementById("risk-left-note").textContent =
+        riskUsd === 0
+          ? "Chúc mừng! Khách hàng đã rút về đủ 100% vốn gốc."
+          : `Chỉ còn thiếu ${fmtMoney(riskUsd, false)} lãi rút nữa là đưa rủi ro về 0% tuyệt đối.`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
