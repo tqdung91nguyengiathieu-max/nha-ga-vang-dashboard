@@ -181,31 +181,26 @@
     .seg { display: flex; align-items: center; justify-content: center; font-size: .88cqw; font-weight: 700; white-space: nowrap; padding: 0 .45cqw; }
     .cmp-note { font-size: .96cqw; font-weight: 700; text-align: right; }
 
-    /* Slide 07: Web Master -> Conversion -> 9-Day Audited Chart */
-    .s07-wrap { flex: 1; display: grid; grid-template-columns: 1.08fr 1fr; gap: 1.45cqw; margin-top: 1.25cqw; min-height: 0; }
-    .s07-col { display: flex; flex-direction: column; gap: .95cqw; min-height: 0; }
-    .s07-panel { background: var(--surface); border: 1px solid var(--bd); border-radius: .95cqw; padding: 1cqw 1.15cqw; display: flex; flex-direction: column; }
-    .s07-badge { font: 700 .95cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .06em; margin-bottom: .65cqw; }
-    .s07-img { width: 100%; height: auto; border-radius: .6cqw; border: 1px solid rgba(255,255,255,.16); display: block; background: #fff; }
-    .s07-kpi-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55cqw; margin-bottom: .6cqw; }
-    .s07-kpi { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: .55cqw; padding: .42cqw .6cqw; display: flex; justify-content: space-between; align-items: baseline; }
-    .s07-kpi small { font-size: .82cqw; color: var(--muted); }
-    .s07-kpi strong { font: 800 1.05cqw/1 "Be Vietnam Pro", sans-serif; color: var(--green); }
-    .s07-zoom-box { position: relative; width: 100%; max-width: 33.5cqw; margin: 0 auto; border-radius: .65cqw; overflow: hidden; border: 1.5px solid rgba(245,185,40,.55); background: #f8fafc; }
-    .s07-zoom-box img { width: 100%; height: auto; display: block; }
-    .s07-hl-bar { position: absolute; left: 13.5%; top: 12%; width: 12.8%; height: 59%; border: 2.5px dashed #ef4444; border-radius: .45cqw; box-shadow: 0 0 0 3px rgba(239,68,68,.16); pointer-events: none; }
-    .s07-hl-tip { position: absolute; left: 26.8%; top: 59.2%; width: 48.4%; height: 23.6%; border: 3px solid #ef4444; border-radius: .55cqw; box-shadow: 0 0 14px rgba(239,68,68,.45); pointer-events: none; }
-    .s07-callout { position: absolute; right: 3%; top: 7%; background: #dc2626; color: #fff; padding: .42cqw .8cqw; border-radius: .5cqw; font: 800 .98cqw/1.2 "Be Vietnam Pro", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); border: 1.5px solid #fde047; }
-    .s07-callout small { display: block; font: 700 .76cqw/1 Consolas, monospace; color: #fef08a; letter-spacing: .04em; margin-bottom: .15cqw; }
-    .s07-formula { background: linear-gradient(155deg, rgba(245,185,40,.14), #171612); border: 1px solid var(--gold-bd); border-radius: .95cqw; padding: 1cqw 1.2cqw; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .45cqw; }
-    .s07-formula .f-eq { font: 700 1.06cqw/1.38 "Be Vietnam Pro", sans-serif; color: #fff; }
-    .s07-formula .f-ex { font: 600 .96cqw/1.35 Consolas, monospace; color: #86efac; }
-    .s07-stats2 { display: grid; grid-template-columns: 1fr 1fr; gap: .95cqw; }
-    .s07-stat { padding: .95cqw 1.1cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--bd); }
+    /* Slide 07: Full-Width Master Overview + 14/12 Magnifier + Conversion Strip */
+    .s07-full { flex: 1; display: flex; flex-direction: column; gap: .95cqw; margin-top: 1cqw; min-height: 0; }
+    .s07-stage { position: relative; width: 100%; max-width: 71cqw; margin: 0 auto; border-radius: .85cqw; overflow: hidden; border: 1.5px solid var(--gold-bd); background: #141517; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+    .s07-stage img.ov-img { width: 100%; height: auto; display: block; }
+    .s07-ring { position: absolute; left: 53.3%; top: 63.2%; width: 4.7%; height: 23.2%; border: 3px solid #ef4444; border-radius: .45cqw; box-shadow: 0 0 0 4px rgba(239,68,68,.28), 0 0 16px rgba(239,68,68,.6); pointer-events: none; }
+    .s07-tag14 { position: absolute; left: 49.8%; top: 54.6%; background: #dc2626; color: #fff; font: 800 .9cqw/1 "Be Vietnam Pro", sans-serif; padding: .34cqw .65cqw; border-radius: .4cqw; border: 1.5px solid #fde047; box-shadow: 0 4px 12px rgba(0,0,0,.4); white-space: nowrap; pointer-events: none; }
+    .s07-inset { position: absolute; right: 1.6%; top: 2.2%; width: 28.5%; border-radius: .65cqw; overflow: hidden; border: 2.5px solid #ef4444; background: #fff; box-shadow: 0 10px 26px rgba(0,0,0,.55); }
+    .s07-inset-hd { background: #dc2626; color: #fff; font: 800 .8cqw/1.15 Consolas, monospace; padding: .32cqw .55cqw; display: flex; justify-content: space-between; align-items: center; }
+    .s07-inset-hd span { color: #fef08a; }
+    .s07-inset img { width: 100%; height: auto; display: block; }
+    .s07-bot3 { display: grid; grid-template-columns: 1.65fr .95fr .95fr; gap: 1cqw; }
+    .s07-fbox { background: linear-gradient(155deg, rgba(245,185,40,.14), #171612); border: 1px solid var(--gold-bd); border-radius: .85cqw; padding: .85cqw 1.15cqw; display: flex; flex-direction: column; justify-content: center; gap: .32cqw; }
+    .s07-fbox small { font: 700 .86cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .05em; }
+    .s07-fbox .f-eq { font: 700 1.02cqw/1.3 "Be Vietnam Pro", sans-serif; color: #fff; }
+    .s07-fbox .f-ex { font: 700 .95cqw/1.25 Consolas, monospace; color: #86efac; }
+    .s07-stat { padding: .85cqw 1.05cqw; border-radius: .85cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: center; }
     .s07-stat.gold { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.13), var(--surface) 60%); }
-    .s07-stat small { display: block; font: 700 .88cqw/1 Consolas, monospace; color: var(--muted); text-transform: uppercase; margin-bottom: .35cqw; }
-    .s07-stat strong { display: block; font-size: 2cqw; font-weight: 800; line-height: 1.05; margin-bottom: .3cqw; }
-    .s07-stat span { display: block; font-size: .92cqw; color: var(--dim); line-height: 1.3; }
+    .s07-stat small { display: block; font: 700 .84cqw/1 Consolas, monospace; color: var(--muted); text-transform: uppercase; margin-bottom: .28cqw; }
+    .s07-stat strong { display: block; font-size: 1.9cqw; font-weight: 800; line-height: 1.05; margin-bottom: .22cqw; }
+    .s07-stat span { display: block; font-size: .88cqw; color: var(--dim); line-height: 1.25; }
 
     /* Controls */
     .controls {
@@ -445,61 +440,36 @@
       <div class="foot"><span>PHẦN 1 · BỘ 4 CÂU TRẢ LỜI CHUẨN</span><span>06 / 13</span></div>
     </section>
 
-    <!-- SLIDE 07: PART 2 - HOW TO READ WEB MASTER -> BOT-REPORT.HTML -->
-    <section class="slide" data-title="07 · Phần 2: Hướng dẫn đọc từ Web Master sang Bảng Thống Kê">
+    <!-- SLIDE 07: PART 2 - FULL OVERVIEW WEB MASTER + 14/12 MAGNIFIER -> BOT-REPORT.HTML -->
+    <section class="slide" data-title="07 · Phần 2: Toàn cảnh Web Master &amp; Quy đổi sang Bảng Thống Kê">
       <div class="pad">
         <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC TỪ WEB COPY MASTER SANG BOT-REPORT.HTML</p><span class="pg">07 / 13</span></div>
-        <h1 style="font-size:3.1cqw;">Quy Đổi <span>Web Master (Cent)</span> Sang <span>Bảng Thống Kê Thực Tế</span></h1>
-        <div class="s07-wrap">
-          <div class="s07-col">
-            <div class="s07-panel">
-              <div class="s07-badge">① DỮ LIỆU GỐC TRÊN WEB COPY MASTER (PHÓNG TO PHIÊN 14/12)</div>
-              <div class="s07-kpi-bar">
-                <div class="s07-kpi"><small>Tỉ lệ thắng</small><strong>81.93%</strong></div>
-                <div class="s07-kpi"><small>Tổng lệnh</small><strong style="color:#fff;">908 lệnh</strong></div>
-                <div class="s07-kpi"><small>Giữ lệnh TB</small><strong style="color:var(--gold);">2.69H</strong></div>
-              </div>
-              <div class="s07-zoom-box">
-                <img src="assets/master_14_12_zoom.png" alt="Phóng to ngày 14/12 biên độ 854.35 trên Web Master" />
-                <div class="s07-hl-bar"></div>
-                <div class="s07-hl-tip"></div>
-                <div class="s07-callout"><small>ĐIỂM ĐỐI CHIẾU ZOOM</small>14/12 · Biên độ: 854.35</div>
-              </div>
-            </div>
-            <div class="s07-formula">
-              <div class="s07-badge" style="margin-bottom:0;">② CÔNG THỨC QUY ĐỔI BẢO THỦ SANG TÀI KHOẢN KHÁCH</div>
-              <div class="f-eq">Thực nhận = Master × 80% <span style="color:var(--dim);font-weight:500;">(trừ 20% lệch)</span> × Tỷ trọng <span style="color:var(--gold);">(25% / 50%)</span> × 85% <span style="color:var(--dim);font-weight:500;">(sau 15% phí)</span></div>
-              <div class="f-ex">→ VD 14/12: 854.35 × 80% × 25% × 85% = +$145.24 (vốn $1,000)</div>
+        <h1 style="font-size:2.95cqw;">Toàn Cảnh <span>Web Master (Cent)</span> &amp; Quy Đổi Sang <span>Bảng Thống Kê</span></h1>
+        <div class="s07-full">
+          <div class="s07-stage">
+            <img class="ov-img" src="assets/master_overview.png" alt="Toàn cảnh lịch sử giao dịch Web Copy Master" />
+            <div class="s07-ring"></div>
+            <div class="s07-tag14">🎯 14/12 · 854.35</div>
+            <div class="s07-inset">
+              <div class="s07-inset-hd">PHÓNG TO PHIÊN 14/12 <span>854.35 CENT</span></div>
+              <img src="assets/master_14_12_zoom.png" alt="Phóng to phiên 14/12 biên độ 854.35" />
             </div>
           </div>
-
-          <div class="s07-col">
-            <div class="s07-panel" style="flex:1;">
-              <div class="s07-badge">③ BẢNG THỐNG KÊ 9 PHIÊN ĐÃ QUY ĐỔI (14/12 – 24/12)</div>
-              <div class="bars-9" style="flex:1;padding-top:1.4cqw;">
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$145</span><div class="bar-fill" style="height:88%;"></div><span class="bar-lbl" style="font-size:.86cqw;">14/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$70</span><div class="bar-fill" style="height:43%;"></div><span class="bar-lbl" style="font-size:.86cqw;">15/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$87</span><div class="bar-fill" style="height:53%;"></div><span class="bar-lbl" style="font-size:.86cqw;">16/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$38</span><div class="bar-fill" style="height:24%;"></div><span class="bar-lbl" style="font-size:.86cqw;">17/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$97</span><div class="bar-fill" style="height:59%;"></div><span class="bar-lbl" style="font-size:.86cqw;">18/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$108</span><div class="bar-fill" style="height:66%;"></div><span class="bar-lbl" style="font-size:.86cqw;">21/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$19</span><div class="bar-fill" style="height:13%;"></div><span class="bar-lbl" style="font-size:.86cqw;">22/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$61</span><div class="bar-fill" style="height:37%;"></div><span class="bar-lbl" style="font-size:.86cqw;">23/12</span></div>
-                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$35</span><div class="bar-fill" style="height:22%;"></div><span class="bar-lbl" style="font-size:.86cqw;">24/12</span></div>
-              </div>
-              <div style="margin-top:.55cqw;font:600 .88cqw/1 Consolas,monospace;color:var(--muted);">Đối chiếu trực tiếp 9 cột cuối từ Web Master · 25/12 nghỉ lễ Giáng Sinh</div>
+          <div class="s07-bot3">
+            <div class="s07-fbox">
+              <small>CÔNG THỨC QUY ĐỔI BẢO THỦ SANG BẢNG THỐNG KÊ (BOT-REPORT.HTML)</small>
+              <div class="f-eq">Thực nhận = Master × 80% <span style="color:var(--dim);font-weight:500;">(lệch)</span> × Tỷ trọng <span style="color:var(--gold);">(25% / 50%)</span> × 85% <span style="color:var(--dim);font-weight:500;">(sau 15% phí)</span></div>
+              <div class="f-ex">→ VD 14/12: 854.35 × 80% × 25% × 85% = +$145.24 (vốn $1,000)</div>
             </div>
-            <div class="s07-stats2">
-              <div class="s07-stat">
-                <small>Nút 1 · Vốn $1,000 (25%)</small>
-                <strong style="color:var(--green);">+$660.81</strong>
-                <span>+66.08% sau 2 tuần (9/9 phiên dương)</span>
-              </div>
-              <div class="s07-stat gold">
-                <small>Nút 2 · Vốn $3,000 (50%)</small>
-                <strong style="color:var(--gold);">+$1,321.61</strong>
-                <span>+44.05% · Bấm đổi 2 nút cho khách tự xem!</span>
-              </div>
+            <div class="s07-stat">
+              <small>Nút 1 · Vốn $1,000 (25%)</small>
+              <strong style="color:var(--green);">+$660.81</strong>
+              <span>+66.08% · 9/9 phiên từ 14/12 – 24/12</span>
+            </div>
+            <div class="s07-stat gold">
+              <small>Nút 2 · Vốn $3,000 (50%)</small>
+              <strong style="color:var(--gold);">+$1,321.61</strong>
+              <span>+44.05% · Đối chiếu trực tiếp 9 cột cuối</span>
             </div>
           </div>
         </div>
