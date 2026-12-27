@@ -151,6 +151,36 @@
     .s5-item { font-size: 1.08cqw; color: var(--text); line-height: 1.35; }
     .s5-item b { display: block; color: var(--gold); font: 800 1.02cqw/1.2 Consolas, monospace; margin-bottom: .25cqw; }
 
+    /* Slide 04: Backtest 25M + 4 Axes */
+    .s04-grid { flex: 1; display: grid; grid-template-columns: .86fr 1.34fr; gap: 1.8cqw; margin-top: 1.4cqw; }
+    .bt-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 1.5cqw 1.2cqw 0; }
+    .axes-4 { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1cqw; }
+    .ax-card { padding: 1.1cqw 1.25cqw; border-radius: .85cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: center; }
+    .ax-card.gold { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.13), var(--surface) 60%); }
+    .ax-card h3 { margin: 0 0 .4cqw; font-size: 1.22cqw; color: var(--gold); }
+    .ax-card p { margin: 0; font-size: 1.04cqw; line-height: 1.42; color: var(--dim); }
+
+    /* Slide 05: Deep Diagnostic Model (Compact Rich 1-Slide) */
+    .s05-wrap { flex: 1; display: flex; flex-direction: column; gap: 1.05cqw; margin-top: 1.15cqw; }
+    .s05-top { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1.2cqw; flex: 1.08; }
+    .s05-box { border-radius: .95cqw; padding: 1.15cqw 1.35cqw; display: flex; flex-direction: column; justify-content: space-between; }
+    .s05-box.danger { background: linear-gradient(160deg, rgba(248,113,113,.13), #181416); border: 1px solid rgba(248,113,113,.45); }
+    .s05-box.sol { background: linear-gradient(160deg, rgba(52,211,153,.12), #141a18); border: 1px solid rgba(52,211,153,.45); }
+    .s05-box h3 { margin: 0 0 .5cqw; font-size: 1.24cqw; font-weight: 800; }
+    .s05-box ul { margin: 0; padding-left: 1.25cqw; font-size: 1.02cqw; line-height: 1.42; color: var(--text); }
+    .s05-box li { margin-bottom: .32cqw; }
+    .chain-row { display: flex; align-items: center; gap: .55cqw; flex-wrap: wrap; margin-top: .45cqw; }
+    .ch-node { padding: .36cqw .7cqw; border-radius: .45cqw; font-size: .96cqw; font-weight: 700; background: rgba(248,113,113,.16); border: 1px solid rgba(248,113,113,.45); color: #fecaca; }
+    .ch-arr { color: var(--red); font-weight: 800; font-size: 1.1cqw; }
+
+    .s05-bot { border-radius: .95cqw; padding: 1.1cqw 1.45cqw; background: linear-gradient(155deg, rgba(245,185,40,.13), #171612); border: 1px solid var(--gold-bd); }
+    .s05-bot h3 { margin: 0 0 .7cqw; font-size: 1.18cqw; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; }
+    .cmp-row { display: grid; grid-template-columns: 13.5cqw 1fr 14cqw; gap: 1cqw; align-items: center; margin-bottom: .55cqw; }
+    .cmp-lbl { font-size: 1.05cqw; font-weight: 700; color: #fff; }
+    .cmp-track { height: 2.05cqw; border-radius: .5cqw; background: rgba(255,255,255,.06); overflow: hidden; display: flex; }
+    .seg { display: flex; align-items: center; justify-content: center; font-size: .88cqw; font-weight: 700; white-space: nowrap; padding: 0 .45cqw; }
+    .cmp-note { font-size: .96cqw; font-weight: 700; text-align: right; }
+
     /* Controls */
     .controls {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -176,7 +206,7 @@
 </head>
 <body>
   <aside id="drawer" class="drawer">
-    <h3>MỤC LỤC 12 SLIDE ĐÀO TẠO</h3>
+    <h3>MỤC LỤC 13 SLIDE ĐÀO TẠO</h3>
     <div id="drawer-list"></div>
   </aside>
 
@@ -201,13 +231,13 @@
           <div class="trainer"><small>Trainer · Founder</small><strong>Trương Quốc Dũng</strong></div>
         </div>
       </div>
-      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 12</span></div>
+      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 13</span></div>
     </section>
 
     <!-- SLIDE 02: 3 ASCENDING PILLARS (NEW ORDER) -->
     <section class="slide" data-title="02 · Lộ trình 3 phần đào tạo (Sơ đồ cột)">
       <div class="pad">
-        <div class="top"><p class="tag">LỘ TRÌNH BUỔI ĐÀO TẠO</p><span class="pg">02 / 12</span></div>
+        <div class="top"><p class="tag">LỘ TRÌNH BUỔI ĐÀO TẠO</p><span class="pg">02 / 13</span></div>
         <h1>3 Chặng Nắm Vững Để <span>Tư Vấn &amp; Mở Rộng Bền Vững</span></h1>
         <div class="pillars-3">
           <div class="pillar" style="height:64%;">
@@ -233,13 +263,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>TỔNG QUAN · 3 PHẦN ĐÀO TẠO</span><span>02 / 12</span></div>
+      <div class="foot"><span>TỔNG QUAN · 3 PHẦN ĐÀO TẠO</span><span>02 / 13</span></div>
     </section>
 
     <!-- SLIDE 03: PART 1 - HOW BOT WORKS & 2 GROUPS -->
     <section class="slide" data-title="03 · Phần 1: Cách BOT hoạt động & 2 Group Telegram">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 1 · HIỂU ĐÚNG SẢN PHẨM BOT</p><span class="pg">03 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 1 · HIỂU ĐÚNG SẢN PHẨM BOT</p><span class="pg">03 / 13</span></div>
         <h1>Cách Hệ Thống BOT Vận Hành &amp; <span>2 Group Telegram</span></h1>
         <div class="split-2">
           <div class="panel gold">
@@ -261,31 +291,123 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 1 · CƠ CHẾ BOT &amp; HỆ SINH THÁI 2 GROUP</span><span>03 / 12</span></div>
+      <div class="foot"><span>PHẦN 1 · CƠ CHẾ BOT &amp; HỆ SINH THÁI 2 GROUP</span><span>03 / 13</span></div>
     </section>
 
-    <!-- SLIDE 04: PART 1 - 4-STEP IB CONSULTATION -->
-    <section class="slide" data-title="04 · Phần 1: Quy trình IB tư vấn đúng 4 bước">
+    <!-- SLIDE 04: PART 1 - 4 AXES + BACKTEST 25M -->
+    <section class="slide" data-title="04 · Phần 1: 4 trục tư vấn chuẩn của IB & Backtest 25 tháng">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 1 · CÁCH IB TƯ VẤN ĐÚNG VỀ BOT</p><span class="pg">04 / 12</span></div>
-        <h1>Kịch Bản Tư Vấn <span>4 Bước Chuẩn Mực</span> Cho Mọi IB</h1>
-        <p class="sub">Kể cả anh em IB mới, kỹ năng nói chưa mạnh: Đừng cố thuyết phục — hãy nói chân thành và để 2 Website tự chứng minh!</p>
-        <div class="tl-wrap">
-          <div class="tl-4">
-            <div class="tl-item"><div class="tl-dot">B1</div><h3>Hỏi Nhu Cầu</h3><p>Hỏi công việc có bận không → chia sẻ quy trình xây <strong>nguồn thu thứ 2</strong> an toàn, không ăn xổi.</p></div>
-            <div class="tl-item hi"><div class="tl-dot">B2</div><h3>Gửi 2 Link Thật</h3><p>Gửi (1) Web cơ chế các con BOT + (2) <strong>bot-report.html</strong> đã trừ hao 20% lệch &amp; 15% phí.</p></div>
-            <div class="tl-item"><div class="tl-dot">B3</div><h3>Nói Thẳng Rủi Ro</h3><p>Nhấn mạnh: tiền trên sàn của khách, BOT có cắt lỗ &amp; bắt buộc kỷ luật tách vốn hàng tuần.</p></div>
-            <div class="tl-item"><div class="tl-dot">B4</div><h3>Chốt Test Cent</h3><p>Khuyên <strong>không vào lớn ngay</strong> — cứ chạy thử tài khoản Cent vốn nhỏ 1–2 tuần tự kiểm chứng!</p></div>
+        <div class="top"><p class="tag">PHẦN 1 · TƯ VẤN ĐÚNG CHO KHÁCH MỚI (DÀNH CHO IB CHUYÊN NGHIỆP)</p><span class="pg">04 / 13</span></div>
+        <h1>4 Trục Tư Vấn Chuẩn: <span>2 Khu · Backtest 25 Tháng · Chốt Chủ Nhật</span></h1>
+        <div class="s04-grid">
+          <div class="chart-card">
+            <div style="font:700 1.02cqw/1.2 Consolas,monospace;color:var(--gold);margin-bottom:.4cqw;">LỊCH SỬ BACKTEST 25 THÁNG</div>
+            <div class="bt-bars">
+              <div class="bar-col">
+                <span class="bar-val" style="color:var(--green);font-size:1.25cqw;">84%</span>
+                <div class="r-bar" style="height:86%;background:linear-gradient(180deg,#4ade80,#059669);color:#052e16;font-size:1.3cqw;">21 THÁNG</div>
+                <span class="bar-lbl">THÁNG DƯƠNG</span>
+              </div>
+              <div class="bar-col">
+                <span class="bar-val" style="color:var(--red);font-size:1.25cqw;">16%</span>
+                <div class="r-bar" style="height:24%;background:linear-gradient(180deg,#f87171,#b91c1c);color:#fff;font-size:1.2cqw;">4 THÁNG</div>
+                <span class="bar-lbl">THÁNG ÂM</span>
+              </div>
+            </div>
+            <div style="margin-top:.75cqw;font-size:1cqw;line-height:1.4;color:#fde68a;">
+              <strong>Tương lai không ai biết trước tháng âm rơi lúc nào</strong> (thậm chí có thể nhiều hơn 4 tháng) → <strong>Lý do bắt buộc tách nguồn thu mỗi Chủ Nhật!</strong>
+            </div>
+          </div>
+
+          <div class="axes-4">
+            <div class="ax-card">
+              <h3>1 · Giải Thích Rõ 2 Khu: Cent &amp; USD Pro</h3>
+              <p><strong>Cent (Topic 04):</strong> Phòng kiểm chứng vốn nhỏ — tự mắt thấy khớp lệnh &amp; cắt lỗ 0 áp lực.<br><strong>USD Pro (Topic 05):</strong> Nâng cấp khi đã hiểu cơ chế &amp; tuân thủ tỷ trọng 25%–50%.</p>
+            </div>
+            <div class="ax-card">
+              <h3>2 · Nói Thẳng Rủi Ro &amp; Backtest 25 Tháng</h3>
+              <p>Quá khứ <strong>21 tháng dương / 4 tháng âm</strong>, nhưng tương lai có thể âm nhiều hơn. Tiêm sẵn vắc-xin tâm lý ngay từ cửa để loại bỏ ảo tưởng thắng 100%.</p>
+            </div>
+            <div class="ax-card gold">
+              <h3>3 · Kỷ Luật Tách Nguồn Thu Vào Chủ Nhật</h3>
+              <p>Không đánh cược vào dự đoán tháng nào âm — kiểm soát bằng cách <strong>rút/tách nguồn thu đều đặn mỗi Chủ Nhật</strong> ra ví riêng để bảo toàn gốc sớm nhất!</p>
+            </div>
+            <div class="ax-card">
+              <h3>4 · Gửi Đủ 2 Công Cụ &amp; Đồng Bộ Mindset</h3>
+              <p>Khách tự xem <strong>Web cơ chế BOT</strong> + <strong>bot-report.html</strong> (trừ 20% lệch + 15% phí), chỉ dùng vốn nhàn rỗi &amp; đọc <strong>1 bài Mindset/ngày</strong> (Topic 02).</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 1 · QUY TRÌNH TƯ VẤN 4 BƯỚC</span><span>04 / 12</span></div>
+      <div class="foot"><span>PHẦN 1 · 4 TRỤC TƯ VẤN CHUẨN CHO IB CHUYÊN NGHIỆP</span><span>04 / 13</span></div>
     </section>
 
-    <!-- SLIDE 05: PART 1 - 4 DIFFICULT Q&A -->
-    <section class="slide" data-title="05 · Phần 1: Xử lý 4 câu hỏi khó của khách">
+    <!-- SLIDE 05: DEEP DIAGNOSTIC — WHY IB MUST BE STRICT & IB VS CLIENT RISK GAP -->
+    <section class="slide" data-title="05 · Phần 1: Tại sao IB phải kĩ lưỡng? (Chênh lệch rủi ro IB vs Khách)">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 1 · XỬ LÝ TỪ CHỐI CHUẨN MỰC</p><span class="pg">05 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 1 · TƯ DUY ĐẠO ĐỨC &amp; SỐNG CÒN CỦA NGƯỜI LÀM IB</p><span class="pg">05 / 13</span></div>
+        <h1 style="font-size:3.15cqw;">Tại Sao IB Phải Kĩ Lưỡng? — <span>Bài Toán Giữ Khách Đi 2–6–12 Tháng</span></h1>
+        <div class="s05-wrap">
+          <div class="s05-top">
+            <div class="s05-box danger">
+              <div>
+                <h3 style="color:var(--red);">✕ Vết Xe Đổ Của &gt;90% Đội BOT Ngoài Thị Trường</h3>
+                <ul>
+                  <li><strong>Không kiểm chứng bằng tiền thật:</strong> Chỉ lấy số liệu chạy sẵn của BOT chất lượng thấp để đi chào mời.</li>
+                  <li><strong>FOMO quá đà &amp; nói sai sự thật:</strong> Thổi phồng lợi nhuận, giấu nhẹm rủi ro khiến khách nạp lớn mù quáng.</li>
+                  <li><strong>Hậu quả tất yếu:</strong> Khi thị trường đảo chiều sập → khách mất sạch cả vốn lẫn lãi, uy tín IB sụp đổ hoàn toàn.</li>
+                </ul>
+              </div>
+              <div class="chain-row">
+                <span class="ch-node">BOT kém chất lượng</span><span class="ch-arr">+</span>
+                <span class="ch-node">FOMO sai sự thật</span><span class="ch-arr">→</span>
+                <span class="ch-node">Sập là mất sạch!</span>
+              </div>
+            </div>
+
+            <div class="s05-box sol">
+              <div>
+                <h3 style="color:var(--green);">✓ Bài Toán Của IB: Giữ Khách "Kiếm Cơm Gạo" Đi 2–6–12 Tháng (Kể Cả Gặp Thiên Nga Đen)</h3>
+                <ul>
+                  <li><strong>Chìa khóa 1 — Nói đúng sự thật &amp; chia sẻ rủi ro NHIỀU HƠN cả lúc BOT đang lãi:</strong> Để khách hiểu đúng bản chất ở mọi thời điểm tham gia, không sốc tâm lý khi gặp pha xấu.</li>
+                  <li><strong>Chìa khóa 2 — Kiểm soát chặt từng khách đang copy:</strong> Bám sát nhắc <strong>tách thành quả vào cuối tuần (Chủ Nhật)</strong> và <strong>triệt để chặn lãi suất kép trên vốn gốc</strong>.</li>
+                  <li><strong>Kết quả:</strong> Dù rơi vào thiên nga đen, khách vẫn giữ được thành quả đã tách → <strong>sẵn sàng ở lại đồng hành tiếp</strong> cùng đội ngũ!</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="s05-bot">
+            <h3>⚖ Sự Thật IB Phải Nhớ: Rủi Ro Của Khách Thuần LUÔN CAO HƠN Rủi Ro Của IB!</h3>
+            <div class="cmp-row">
+              <div class="cmp-lbl">👑 Tài khoản IB</div>
+              <div class="cmp-track">
+                <div class="seg" style="width:44%;background:linear-gradient(90deg,#34d399,#10b981);color:#052e16;">Lợi nhuận BOT</div>
+                <div class="seg" style="width:26%;background:linear-gradient(90deg,#f5b928,#d97706);color:#111;">Com TK cá nhân</div>
+                <div class="seg" style="width:30%;background:linear-gradient(90deg,#60a5fa,#2563eb);color:#fff;">Com khách đổ về</div>
+              </div>
+              <div class="cmp-note" style="color:var(--green);">Thu hồi gốc RẤT NHANH</div>
+            </div>
+            <div class="cmp-row" style="margin-bottom:.4cqw;">
+              <div class="cmp-lbl">👤 Khách Thuần</div>
+              <div class="cmp-track">
+                <div class="seg" style="width:44%;background:linear-gradient(90deg,#fb923c,#ea580c);color:#fff;">Chỉ có duy nhất biên độ BOT</div>
+              </div>
+              <div class="cmp-note" style="color:var(--orange);">Thu hồi gốc CHẬM HƠN</div>
+            </div>
+            <div style="font-size:.98cqw;color:#fde68a;line-height:1.35;">
+              <strong>→ Kết luận:</strong> IB tuyệt đối không được chủ quan theo tốc độ về bờ của mình — phải <strong>theo sát, nhắc nhở và bảo vệ khách hàng thuần nghiêm túc gấp đôi!</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 1 · TƯ DUY ĐẠO ĐỨC &amp; GIỮ KHÁCH ĐƯỜNG DÀI</span><span>05 / 13</span></div>
+    </section>
+
+    <!-- SLIDE 06: PART 1 - 4 DIFFICULT Q&A -->
+    <section class="slide" data-title="06 · Phần 1: Xử lý 4 câu hỏi khó của khách">
+      <div class="pad">
+        <div class="top"><p class="tag">PHẦN 1 · XỬ LÝ TỪ CHỐI CHUẨN MỰC</p><span class="pg">06 / 13</span></div>
         <h1>4 Câu Trả Lời Mẫu Khi <span>Khách Hỏi Thẳng Về BOT</span></h1>
         <div class="mat">
           <div class="m-cell"><div class="m-bgnum">Q1</div><h3>"Chạy BOT có chắc chắn có lãi không?"</h3><p><em>"Không kênh tài chính nào chắc chắn 100% — ai hứa chắc chắn là nói dối. Bên em chỉ kiểm soát bằng tỷ trọng vốn 25–50%, BOT có cắt lỗ và kỷ luật tách bảo toàn cuối tuần."</em></p></div>
@@ -294,13 +416,13 @@
           <div class="m-cell"><div class="m-bgnum">Q4</div><h3>"Tốt thế sao không quảng cáo rầm rộ?"</h3><p><em>"Bên em thống nhất không quảng cáo đại trà để giữ môi trường sạch, duyệt kỹ từng người vào nhóm và hỗ trợ sát được từng anh/chị."</em></p></div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 1 · BỘ 4 CÂU TRẢ LỜI CHUẨN</span><span>05 / 12</span></div>
+      <div class="foot"><span>PHẦN 1 · BỘ 4 CÂU TRẢ LỜI CHUẨN</span><span>06 / 13</span></div>
     </section>
 
     <!-- SLIDE 06: PART 2 - HOW TO READ BOT-REPORT.HTML (9-DAY BAR CHART) -->
-    <section class="slide" data-title="06 · Phần 2: Hướng dẫn đọc Web bot-report.html (Biểu đồ 9 phiên)">
+    <section class="slide" data-title="07 · Phần 2: Hướng dẫn đọc Web bot-report.html (Biểu đồ 9 phiên)">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC WEB TỔNG KẾT BOT-REPORT.HTML</p><span class="pg">06 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC WEB TỔNG KẾT BOT-REPORT.HTML</p><span class="pg">07 / 13</span></div>
         <h1>Đọc Bảng Thống Kê <span>9 Phiên Thực Tế</span> (14/12 – 24/12)</h1>
         <div class="chart-layout">
           <div class="chart-card">
@@ -331,13 +453,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · HƯỚNG DẪN ĐỌC BOT-REPORT.HTML (DYOR)</span><span>06 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · HƯỚNG DẪN ĐỌC BOT-REPORT.HTML (DYOR)</span><span>07 / 13</span></div>
     </section>
 
     <!-- SLIDE 07: PART 2 - DECLINING RISK BAR CHART -->
-    <section class="slide" data-title="07 · Phần 2: Đọc biểu đồ hạ dần vùng vốn chịu rủi ro">
+    <section class="slide" data-title="08 · Phần 2: Đọc biểu đồ hạ dần vùng vốn chịu rủi ro">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · ĐIỂM ĂN TIỀN NHẤT TRÊN BOT-REPORT.HTML</p><span class="pg">07 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · ĐIỂM ĂN TIỀN NHẤT TRÊN BOT-REPORT.HTML</p><span class="pg">08 / 13</span></div>
         <h1>Chỉ Cho Khách Thấy: <span>Vùng Vốn Chịu Rủi Ro Hạ Dần Về 0%</span></h1>
         <div class="chart-layout">
           <div class="chart-card">
@@ -379,13 +501,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · THANH TIẾN ĐỘ BẢO TOÀN VỐN</span><span>07 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · THANH TIẾN ĐỘ BẢO TOÀN VỐN</span><span>08 / 13</span></div>
     </section>
 
     <!-- SLIDE 08: PART 2 - X2 PUMP TRAP BAR CHART -->
-    <section class="slide" data-title="08 · Phần 2: Cái bẫy nguy hiểm nhất ở mốc X2">
+    <section class="slide" data-title="09 · Phần 2: Cái bẫy nguy hiểm nhất ở mốc X2">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · QUẢN TRỊ RỦI RO THỰC CHIẾN</p><span class="pg">08 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · QUẢN TRỊ RỦI RO THỰC CHIẾN</p><span class="pg">09 / 13</span></div>
         <h1>Cái Bẫy Nguy Hiểm Nhất: <span>Khách Tự Bơm Vốn Mới Ở Mốc X2</span></h1>
         <div class="chart-layout">
           <div class="chart-card">
@@ -422,13 +544,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · NHẬN DIỆN CÁI BẪY MỐC X2</span><span>08 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · NHẬN DIỆN CÁI BẪY MỐC X2</span><span>09 / 13</span></div>
     </section>
 
     <!-- SLIDE 09: PART 2 - 3 STEPPED BARS DISCIPLINE -->
-    <section class="slide" data-title="09 · Phần 2: Kỷ luật Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh">
+    <section class="slide" data-title="10 · Phần 2: Kỷ luật Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · KỶ LUẬT CỐT LÕI CHO KHÁCH HÀNG &amp; IB</p><span class="pg">09 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · KỶ LUẬT CỐT LÕI CHO KHÁCH HÀNG &amp; IB</p><span class="pg">10 / 13</span></div>
         <h1>3 Luật Thép: <span>"Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh"</span></h1>
         <div class="steps-3">
           <div class="step-bar" style="height:64%;background:linear-gradient(180deg,rgba(245,185,40,.2),#1a1812);border:1.5px solid var(--gold-bd);">
@@ -459,13 +581,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · KỶ LUẬT TÁCH VỐN &amp; CHẶN BẪY BƠM TIỀN ĐỈNH</span><span>09 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · KỶ LUẬT TÁCH VỐN &amp; CHẶN BẪY BƠM TIỀN ĐỈNH</span><span>10 / 13</span></div>
     </section>
 
     <!-- SLIDE 10: PART 2 - NEW WAVE COHORT & IB REPUTATION -->
-    <section class="slide" data-title="10 · Phần 2: Bài toán Làn Sóng Người Mới & Uy tín IB">
+    <section class="slide" data-title="11 · Phần 2: Bài toán Làn Sóng Người Mới & Uy tín IB">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · BẢO VỆ TINH THẦN &amp; UY TÍN ĐỘI NGŨ IB</p><span class="pg">10 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · BẢO VỆ TINH THẦN &amp; UY TÍN ĐỘI NGŨ IB</p><span class="pg">11 / 13</span></div>
         <h1>Bài Toán <span>"Làn Sóng Người Mới"</span> Khi Hệ Thống Tăng Trưởng Nhanh</h1>
         <div class="chart-layout">
           <div class="chart-card">
@@ -497,13 +619,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · BÀI TOÁN LÀN SÓNG NGƯỜI MỚI &amp; UY TÍN IB</span><span>10 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · BÀI TOÁN LÀN SÓNG NGƯỜI MỚI &amp; UY TÍN IB</span><span>11 / 13</span></div>
     </section>
 
     <!-- SLIDE 11: PART 3 - YEAR-END MKT FUNNEL -->
-    <section class="slide" data-title="11 · Phần 3: Chiến lược MKT cuối năm (Phễu 3 tầng)">
+    <section class="slide" data-title="12 · Phần 3: Chiến lược MKT cuối năm (Phễu 3 tầng)">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · CHIẾN LƯỢC MARKETING CUỐI NĂM</p><span class="pg">11 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 3 · CHIẾN LƯỢC MARKETING CUỐI NĂM</p><span class="pg">12 / 13</span></div>
         <h1>Phễu MKT Cuối Năm: <span>Không Quảng Cáo BOT Công Khai</span></h1>
         <div class="funnel-box">
           <div class="f-tier f-t1">
@@ -522,13 +644,13 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 3 · CHIẾN LƯỢC PHỄU MKT CUỐI NĂM</span><span>11 / 12</span></div>
+      <div class="foot"><span>PHẦN 3 · CHIẾN LƯỢC PHỄU MKT CUỐI NĂM</span><span>12 / 13</span></div>
     </section>
 
     <!-- SLIDE 12: PART 3 - 4 CONTENT PILLARS + 5-DAY WARMUP -->
-    <section class="slide" data-title="12 · Phần 3: 4 tuyến nội dung & Timeline 5 ngày làm ấm">
+    <section class="slide" data-title="13 · Phần 3: 4 tuyến nội dung & Timeline 5 ngày làm ấm">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">12 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">13 / 13</span></div>
         <h1>4 Tuyến Nội Dung <span>Kéo Phễu</span> &amp; Lộ Trình <span>5 Ngày Làm Ấm</span></h1>
         <div class="mkt-split">
           <div class="mkt-4">
@@ -546,7 +668,7 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>12 / 12</span></div>
+      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>13 / 13</span></div>
     </section>
 
   </div>
@@ -554,7 +676,7 @@
   <div class="controls">
     <button class="cbtn" onclick="toggleDrawer()">☰ Mục lục</button>
     <button class="cbtn" onclick="go(cur - 1)">← Trước</button>
-    <span id="cinfo" class="cinfo">01 / 12</span>
+    <span id="cinfo" class="cinfo">01 / 13</span>
     <button class="cbtn" onclick="go(cur + 1)">Tiếp →</button>
     <button class="cbtn" onclick="toggleFull()">⛶ Toàn màn hình (F)</button>
   </div>
