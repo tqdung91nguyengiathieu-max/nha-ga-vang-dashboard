@@ -202,6 +202,31 @@
     .s07-stat strong { display: block; font-size: 1.9cqw; font-weight: 800; line-height: 1.05; margin-bottom: .22cqw; }
     .s07-stat span { display: block; font-size: .88cqw; color: var(--dim); line-height: 1.25; }
 
+    /* Slide 13: 8 Tet Journey Ideas (4x2 Grid + 3 Red Rules) */
+    .tet-wrap { flex: 1; display: flex; flex-direction: column; gap: 1cqw; margin-top: 1.15cqw; min-height: 0; }
+    .tet-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: .9cqw; }
+    .tet-card { padding: .95cqw 1.05cqw; border-radius: .85cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
+    .tet-card.hi { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.14), var(--surface) 62%); }
+    .tet-tag { font: 700 .78cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .35cqw; }
+    .tet-card h3 { margin: 0 0 .35cqw; font-size: 1.14cqw; line-height: 1.25; color: #fff; font-weight: 800; }
+    .tet-card p { margin: 0; font-size: .92cqw; line-height: 1.35; color: var(--dim); }
+    .tet-goal { margin-top: .45cqw; padding-top: .38cqw; border-top: 1px solid rgba(255,255,255,.07); font: 700 .84cqw/1 Consolas, monospace; color: var(--green); }
+    .tet-redbar { padding: .75cqw 1.15cqw; border-radius: .8cqw; background: rgba(248,113,113,.11); border: 1px solid rgba(248,113,113,.45); display: flex; align-items: center; justify-content: space-between; gap: 1cqw; font-size: .94cqw; color: #fecaca; }
+    .tet-redbar b { color: var(--red); font: 800 .94cqw/1 Consolas, monospace; white-space: nowrap; }
+
+    /* Slide 14: Real Edit Mockup + 4 Pinned Comment CTAs */
+    .edit-grid { flex: 1; display: grid; grid-template-columns: 1.12fr .88fr; gap: 1.35cqw; margin-top: 1.15cqw; min-height: 0; }
+    .edit-left { display: flex; flex-direction: column; gap: .85cqw; justify-content: space-between; }
+    .edit-frame { border-radius: .9cqw; overflow: hidden; border: 1.5px solid var(--gold-bd); background: #0f1115; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+    .edit-frame img { width: 100%; height: auto; display: block; }
+    .edit-tips { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7cqw; }
+    .e-tip { padding: .7cqw .85cqw; border-radius: .75cqw; background: var(--surface); border: 1px solid var(--bd); font-size: .88cqw; line-height: 1.35; color: var(--dim); }
+    .e-tip strong { display: block; color: var(--gold); font-size: .92cqw; margin-bottom: .2cqw; }
+    .cmt-col { display: flex; flex-direction: column; gap: .72cqw; justify-content: space-between; }
+    .cmt-card { flex: 1; padding: .82cqw 1.05cqw; border-radius: .82cqw; background: var(--surface); border: 1px solid var(--bd); border-left: .28cqw solid var(--gold); display: flex; flex-direction: column; justify-content: center; }
+    .cmt-card small { font: 700 .8cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .32cqw; }
+    .cmt-card p { margin: 0; font-size: .92cqw; line-height: 1.38; color: #f1efe8; font-style: italic; }
+
     /* Controls */
     .controls {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -643,15 +668,15 @@
       <div class="foot"><span>PHẦN 2 · BÀI TOÁN LÀN SÓNG NGƯỜI MỚI &amp; UY TÍN IB</span><span>11 / 13</span></div>
     </section>
 
-    <!-- SLIDE 11: PART 3 - YEAR-END MKT FUNNEL -->
+    <!-- SLIDE 12: PART 3 - YEAR-END MKT FUNNEL -->
     <section class="slide" data-title="12 · Phần 3: Chiến lược MKT cuối năm (Phễu 3 tầng)">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · CHIẾN LƯỢC MARKETING CUỐI NĂM</p><span class="pg">12 / 13</span></div>
+        <div class="top"><p class="tag">PHẦN 3 · CHIẾN LƯỢC MARKETING CUỐI NĂM</p><span class="pg">12 / 15</span></div>
         <h1>Phễu MKT Cuối Năm: <span>Không Quảng Cáo BOT Công Khai</span></h1>
         <div class="funnel-box">
           <div class="f-tier f-t1">
             <div class="f-badge">TẦNG 1<br>CÔNG KHAI</div>
-            <div class="f-txt"><strong>FB · TikTok · Zalo · YouTube — Chủ đề "Nguồn Thu Thứ 2 Cuối Năm"</strong><small>Chạm nỗi đau phụ thuộc 1 nguồn thu &amp; tài chính dịp Tết → CTA mềm kéo về nhóm kín (0% nhắc BOT).</small></div>
+            <div class="f-txt"><strong>FB · TikTok · Zalo · Reels — "Nguồn Thu Thứ 2" &amp; "Hành Trình Kiếm Tiền Tết"</strong><small>Kể nhật ký tích sản thật mỗi ngày (không nhắc 1 chữ BOT) → Bình luận ghim kéo mềm về nhóm kín.</small></div>
           </div>
           <div class="f-down">▼</div>
           <div class="f-tier f-t2">
@@ -665,13 +690,103 @@
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 3 · CHIẾN LƯỢC PHỄU MKT CUỐI NĂM</span><span>12 / 13</span></div>
+      <div class="foot"><span>PHẦN 3 · CHIẾN LƯỢC PHỄU MKT CUỐI NĂM</span><span>12 / 15</span></div>
     </section>
 
-    <!-- SLIDE 12: PART 3 - 4 CONTENT PILLARS + 5-DAY WARMUP -->
-    <section class="slide" data-title="13 · Phần 3: 4 tuyến nội dung & Timeline 5 ngày làm ấm">
+    <!-- SLIDE 13: PART 3 - 8 TET JOURNEY IDEAS -->
+    <section class="slide" data-title="13 · Phần 3: 8 mẫu Hành Trình Kiếm Tiền Tết cho đội IB">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">13 / 13</span></div>
+        <div class="top"><p class="tag">PHẦN 3 · CHIẾN DỊCH "HÀNH TRÌNH KIẾM TIỀN TẾT" (MỖI IB 1 CÂU CHUYỆN THẬT)</p><span class="pg">13 / 15</span></div>
+        <h1 style="font-size:3.05cqw;">8 Mẫu <span>Hành Trình Đón Tết</span> — Tự Nhiên &amp; Không Đụng Hàng</h1>
+        <div class="tet-wrap">
+          <div class="tet-grid">
+            <div class="tet-card">
+              <div><div class="tet-tag">01 · GIA ĐÌNH / XA QUÊ</div><h3>Vé Máy Bay &amp; Quà Biếu Cha Mẹ</h3><p>Chạm đúng nỗi lo vé Tết đắt đỏ của người đi làm xa quê.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 10 – 15 Triệu</div>
+            </div>
+            <div class="tet-card hi">
+              <div><div class="tet-tag">02 · CHỒNG / VỢ TRẺ</div><h3>Mua iPhone / Quà Tặng Vợ Dịp Tết</h3><p>Cực hút tương tác, bình luận trêu đùa &amp; theo dõi mỗi tuần.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 20 – 30 Triệu</div>
+            </div>
+            <div class="tet-card">
+              <div><div class="tet-tag">03 · DÂN VĂN PHÒNG</div><h3>Đón Tết Không Đụng Lương Thưởng</h3><p>Lương giữ nguyên tiết kiệm, tiền Tết trích từ nguồn thu thứ 2.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 15 – 20 Triệu</div>
+            </div>
+            <div class="tet-card hi">
+              <div><div class="tet-tag">04 · DNA NHÀ GA VÀNG</div><h3>Tích Sản 1–2 Chỉ Vàng Trước Giao Thừa</h3><p>Đúng tâm lý thích mua vàng cuối năm &amp; hình ảnh thương hiệu.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 1 – 2 Chỉ Vàng</div>
+            </div>
+            <div class="tet-card">
+              <div><div class="tet-tag">05 · GIỚI TRẺ / ĐỘC THÂN</div><h3>Quỹ Du Lịch Xuân / Tự Thưởng</h3><p>Năng lượng tích cực, thu hút tệp trẻ thích tự chủ tài chính.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 10 – 20 Triệu</div>
+            </div>
+            <div class="tet-card">
+              <div><div class="tet-tag">06 · MẸ BỈM / LÀM TỰ DO</div><h3>Rảnh Tay Vẫn Có Quỹ Sắm Tết</h3><p>Nhấn mạnh không cần dán mắt màn hình cả ngày, vẫn chăm con.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 10 – 15 Triệu</div>
+            </div>
+            <div class="tet-card">
+              <div><div class="tet-tag">07 · CHỦ SHOP / KINH DOANH</div><h3>Quỹ Lì Xì &amp; Thưởng Tết Nhẹ Đầu</h3><p>Đánh trúng áp lực dòng tiền cuối năm của người làm kinh doanh.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: 20 – 30 Triệu</div>
+            </div>
+            <div class="tet-card">
+              <div><div class="tet-tag">08 · LEADER / IB LÂU NĂM</div><h3>6 Chủ Nhật Tách Quỹ An Toàn</h3><p>Khoe kỷ luật rút quỹ Chủ Nhật → lọc thẳng tệp thích quản trị rủi ro.</p></div>
+              <div class="tet-goal">🎯 Mục tiêu: % Bảo toàn vốn</div>
+            </div>
+          </div>
+          <div class="tet-redbar">
+            <b>⛔ 3 ĐÈN ĐỎ BẮT BUỘC:</b>
+            <span>① <strong>0% từ nhạy cảm</strong> (BOT, Copy Trade, Bao lời)</span>
+            <span>② <strong>0% ảnh lãi xanh MT4/MT5</strong> công khai</span>
+            <span>③ <strong>0% cam kết đạt 100%</strong> — chỉ kể nhật ký thật</span>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 3 · 8 MẪU HÀNH TRÌNH KIẾM TIỀN TẾT CHO ĐỘI NGŨ IB</span><span>13 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 14: PART 3 - REAL EDIT MOCKUP & 4 PINNED COMMENT CTAS -->
+    <section class="slide" data-title="14 · Phần 3: Mẫu Edit thực tế &amp; 4 bình luận ghim kéo phễu">
+      <div class="pad">
+        <div class="top"><p class="tag">PHẦN 3 · MẪU EDIT MINH HỌA &amp; NGÔN TỪ KÉO PHỄU KHÉO LÉO</p><span class="pg">14 / 15</span></div>
+        <h1 style="font-size:2.95cqw;">Mẫu Edit <span>"Tích Sản 1–2 Chỉ Vàng"</span> &amp; <span>4 Comment Ghim</span></h1>
+        <div class="edit-grid">
+          <div class="edit-left">
+            <div class="edit-frame">
+              <img src="assets/mau_edit_hanh_trinh_tich_san_tet.png" alt="Mẫu edit Hành trình tích sản 1-2 chỉ vàng trước Giao Thừa" />
+            </div>
+            <div class="edit-tips">
+              <div class="e-tip"><strong>1 · Xóa sạch chart/lệnh</strong>Quay mặt nói tự nhiên, thay ảnh MT5 bằng thanh tiến độ %.</div>
+              <div class="e-tip"><strong>2 · Có ngày xanh &amp; chậm</strong>Thể hiện cả ngày thị trường xấu đứng im (N6) để tăng độ thật.</div>
+              <div class="e-tip"><strong>3 · Chốt bằng ảnh thật</strong>Cuối hành trình chụp ảnh mua vàng / vé Tết / quà tặng vợ!</div>
+            </div>
+          </div>
+          <div class="cmt-col">
+            <div class="cmt-card">
+              <small>Mẫu 1 · Gần gũi — Rủ theo dõi động viên</small>
+              <p>“Ai hóng hành trình tích sản đón Tết của mình đi được tới đâu và kế hoạch mỗi ngày ra sao thì ghé nhóm nhỏ ở đây theo dõi, động viên mình cho có động lực nhé: [Link nhóm] 🎯”</p>
+            </div>
+            <div class="cmt-card">
+              <small>Mẫu 2 · Nhật ký kỷ luật — Lọc khách chất</small>
+              <p>“Mình ghi chi tiết nhật ký từng ngày (cả ngày thuận lợi lẫn ngày thị trường khó phải giữ an toàn) trong nhóm nhỏ này. Anh em xem cách mình tách quỹ cuối tuần ở đây nhé: [Link nhóm] 📌”</p>
+            </div>
+            <div class="cmt-card">
+              <small>Mẫu 3 · Đồng hành cuối năm — Tạo cộng hưởng</small>
+              <p>“Còn mấy tuần nữa Giao Thừa rồi, có anh em nào cũng đang đặt mục tiêu tự gom 1–2 chỉ vàng / vé Tết từ nguồn thu thứ 2 không? Vào nhóm nhỏ cập nhật tiến độ cùng mình mỗi tối nha: [Link nhóm] 🚂”</p>
+            </div>
+            <div class="cmt-card">
+              <small>Mẫu 4 · Ngắn gọn — Hợp TikTok / Reels</small>
+              <p>“Nhật ký &amp; bảng kế hoạch tích sản từng ngày mình để hết trong nhóm nhỏ ở đầu trang — anh em vào hóng và cổ vũ mình về đích trước Giao Thừa nhé! 💛”</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 3 · MẪU EDIT CAPCUT/CANVA &amp; 4 BÌNH LUẬN GHIM KÉO PHỄU</span><span>14 / 15</span></div>
+    </section>
+
+    <!-- SLIDE 15: PART 3 - 4 CONTENT PILLARS + 5-DAY WARMUP -->
+    <section class="slide" data-title="15 · Phần 3: 4 tuyến nội dung &amp; Timeline 5 ngày làm ấm">
+      <div class="pad">
+        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">15 / 15</span></div>
         <h1>4 Tuyến Nội Dung <span>Kéo Phễu</span> &amp; Lộ Trình <span>5 Ngày Làm Ấm</span></h1>
         <div class="mkt-split">
           <div class="mkt-4">
