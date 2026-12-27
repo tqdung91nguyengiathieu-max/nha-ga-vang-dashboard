@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Nhà Ga Vàng · Slide Đào Tạo Chiến Lược & Quản Trị Rủi Ro BOT</title>
+  <title>Nhà Ga Vàng · Đào Tạo IB: BOT, Web Tổng Kết & Chiến Lược MKT Cuối Năm</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
@@ -13,13 +13,11 @@
       --bg-outer: #0b0d10;
       --bg-slide: #141518;
       --surface: #1b1d22;
-      --surface-2: #22252c;
       --bd: #34373f;
       --gold: #f5b928;
       --gold-soft: #fde68a;
       --gold-bd: #c99b2c;
       --green: #34d399;
-      --green-dark: #065f46;
       --orange: #fb923c;
       --red: #f87171;
       --text: #f5f2eb;
@@ -27,29 +25,17 @@
       --muted: #8f8d86;
     }
     html, body {
-      margin: 0;
-      height: 100%;
-      background: var(--bg-outer);
-      color: var(--text);
-      font-family: "Be Vietnam Pro", "Segoe UI", sans-serif;
-      overflow: hidden;
-      user-select: none;
+      margin: 0; height: 100%; background: var(--bg-outer); color: var(--text);
+      font-family: "Be Vietnam Pro", "Segoe UI", sans-serif; overflow: hidden; user-select: none;
     }
     .num { font-family: "Plus Jakarta Sans", "Be Vietnam Pro", sans-serif; font-variant-numeric: tabular-nums; }
     .stage { width: 100vw; height: 100dvh; display: grid; place-items: center; }
 
     .slide {
-      display: none;
-      position: relative;
-      width: min(98vw, 174dvh);
-      aspect-ratio: 16 / 9;
-      container-type: inline-size;
-      overflow: hidden;
-      border: 2px solid var(--gold-bd);
+      display: none; position: relative; width: min(98vw, 174dvh); aspect-ratio: 16 / 9;
+      container-type: inline-size; overflow: hidden; border: 2px solid var(--gold-bd);
       border-radius: 2.3% / 4.1%;
-      background:
-        radial-gradient(ellipse at 90% 8%, rgba(245, 185, 40, 0.08), transparent 44%),
-        var(--bg-slide);
+      background: radial-gradient(ellipse at 90% 8%, rgba(245, 185, 40, 0.08), transparent 44%), var(--bg-slide);
       box-shadow: 0 24px 70px rgba(0, 0, 0, .75);
     }
     .slide.active { display: block; animation: fadeIn .22s ease; }
@@ -60,9 +46,9 @@
     .tag { font: 700 1.08cqw/1 Consolas, monospace; letter-spacing: .1em; color: var(--gold); text-transform: uppercase; margin: 0; }
     .pg { font: 700 1.02cqw/1 Consolas, monospace; color: var(--muted); }
 
-    h1 { margin: 0; font-size: 3.55cqw; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
+    h1 { margin: 0; font-size: 3.5cqw; line-height: 1.15; font-weight: 800; letter-spacing: -.025em; }
     h1 span { color: var(--gold); }
-    .sub { margin: .9cqw 0 0; padding-left: 1.4cqw; border-left: .28cqw solid var(--gold); font: italic 1.42cqw/1.4 "Be Vietnam Pro", sans-serif; color: var(--dim); }
+    .sub { margin: .9cqw 0 0; padding-left: 1.4cqw; border-left: .28cqw solid var(--gold); font: italic 1.4cqw/1.4 "Be Vietnam Pro", sans-serif; color: var(--dim); }
 
     .foot {
       position: absolute; left: 5.4%; right: 5.4%; bottom: 2.8%;
@@ -70,7 +56,7 @@
       font: 600 .9cqw/1 Consolas, monospace; color: #75736c; letter-spacing: .05em;
     }
 
-    /* ===== SLIDE 01: COVER ===== */
+    /* Slide 01 Cover */
     .s01-bg { background: radial-gradient(circle at 80% 42%, rgba(245,185,40,.2), transparent 44%), linear-gradient(135deg, #0b1118 0%, #141518 60%, #1b170e 100%); }
     .s01-grid { position: absolute; inset: 8% 5.8% 7.5%; display: grid; grid-template-columns: 1.42fr .78fr; gap: 3cqw; align-items: center; }
     .pills { display: grid; grid-template-columns: 1fr 1fr; gap: .9cqw; margin: 2.4cqw 0 0; padding: 0; list-style: none; }
@@ -82,115 +68,88 @@
     .trainer small { display: block; color: #edc775; font: 700 .85cqw/1.2 Consolas, monospace; letter-spacing: .16em; text-transform: uppercase; }
     .trainer strong { font-size: 1.65cqw; color: #fff6e0; }
 
-    /* ===== SLIDE 02: ASCENDING 4 PILLARS ===== */
-    .pillars { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5cqw; align-items: end; margin-top: 2cqw; padding-bottom: .5cqw; }
+    /* Slide 02 Ascending 3 Pillars */
+    .pillars-3 { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; align-items: end; margin-top: 2cqw; padding-bottom: .5cqw; }
     .pillar {
-      border-radius: 1cqw 1cqw .5cqw .5cqw;
-      padding: 1.5cqw 1.35cqw;
-      background: linear-gradient(180deg, #21242b, #17191e);
-      border: 1px solid var(--bd);
-      border-top: .35cqw solid var(--gold);
+      border-radius: 1cqw 1cqw .5cqw .5cqw; padding: 1.8cqw 1.6cqw;
+      background: linear-gradient(180deg, #21242b, #17191e); border: 1px solid var(--bd); border-top: .38cqw solid var(--gold);
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .pillar.hi { background: linear-gradient(180deg, rgba(245,185,40,.22), #181713); border-color: var(--gold-bd); }
-    .p-num { font: 800 2.5cqw/1 "Plus Jakarta Sans", sans-serif; color: var(--gold); opacity: .9; }
-    .p-t { font-size: 1.42cqw; font-weight: 800; margin: .7cqw 0 .45cqw; color: #fff; }
-    .p-d { font-size: 1.15cqw; line-height: 1.45; color: var(--dim); margin: 0; }
+    .pillar.hi { background: linear-gradient(180deg, rgba(245,185,40,.2), #181713); border-color: var(--gold-bd); }
+    .p-num { font: 800 2.8cqw/1 "Plus Jakarta Sans", sans-serif; color: var(--gold); }
+    .p-t { font-size: 1.6cqw; font-weight: 800; margin: .8cqw 0 .5cqw; color: #fff; }
+    .p-d { font-size: 1.22cqw; line-height: 1.48; color: var(--dim); margin: 0; }
 
-    /* ===== SLIDE 03: SPLIT CONTRAST ===== */
-    .split { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2.2cqw; margin-top: 2cqw; }
-    .half { border-radius: 1.1cqw; padding: 2cqw 2.2cqw; display: flex; flex-direction: column; justify-content: center; gap: 1.3cqw; }
-    .half.bad { background: linear-gradient(160deg, rgba(248,113,113,.13), #181517); border: 1px solid rgba(248,113,113,.45); }
-    .half.good { background: linear-gradient(160deg, rgba(52,211,153,.13), #141918); border: 1px solid rgba(52,211,153,.45); }
-    .half h2 { margin: 0; font-size: 1.85cqw; font-weight: 800; }
-    .half.bad h2 { color: var(--red); }
-    .half.good h2 { color: var(--green); }
-    .pt { display: flex; gap: .9cqw; align-items: flex-start; font-size: 1.32cqw; line-height: 1.45; color: var(--text); }
-    .pt b { flex: none; font-size: 1.4cqw; }
+    /* Slide 03 Split BOT Mechanism + 2 Groups */
+    .split-2 { flex: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 2cqw; margin-top: 1.8cqw; }
+    .panel { border-radius: 1.1cqw; padding: 1.8cqw 2cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
+    .panel.gold { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.13), var(--surface) 58%); }
+    .panel h2 { margin: 0 0 1cqw; font-size: 1.7cqw; color: var(--gold); }
+    .pt { display: flex; gap: .85cqw; align-items: flex-start; font-size: 1.26cqw; line-height: 1.45; color: var(--text); margin-bottom: .8cqw; }
+    .pt b { color: var(--green); flex: none; }
 
-    /* ===== SLIDE 04: VISUAL FUNNEL ===== */
-    .funnel-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqw; margin-top: 1.4cqw; }
-    .f-tier {
-      display: grid; grid-template-columns: 11cqw 1fr; align-items: center; gap: 1.4cqw;
-      padding: 1.35cqw 2cqw; border-radius: 1cqw; border: 1px solid var(--bd);
-    }
-    .f-t1 { width: 96%; background: linear-gradient(90deg, #1f2430, #191c22); border-color: #4b5563; }
-    .f-t2 { width: 78%; background: linear-gradient(90deg, rgba(245,185,40,.2), #1d1a12); border-color: var(--gold-bd); }
-    .f-t3 { width: 60%; background: linear-gradient(90deg, rgba(52,211,153,.2), #121d1a); border-color: rgba(52,211,153,.55); }
-    .f-badge { font: 800 1.25cqw/1.2 Consolas, monospace; color: var(--gold); text-transform: uppercase; }
-    .f-t3 .f-badge { color: var(--green); }
-    .f-txt { font-size: 1.32cqw; line-height: 1.4; color: #f3f1ea; }
-    .f-txt small { display: block; font-size: 1.12cqw; color: var(--dim); margin-top: .25cqw; }
-    .f-down { font-size: 1.6cqw; color: var(--gold); line-height: .6; font-weight: 800; }
-
-    /* ===== SLIDE 05: 2x2 MATRIX ===== */
-    .mat { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.4cqw; margin-top: 1.8cqw; }
-    .m-cell {
-      position: relative; overflow: hidden; border-radius: 1cqw; padding: 1.6cqw 1.8cqw;
-      background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: center;
-    }
-    .m-bgnum { position: absolute; right: 1.4cqw; bottom: -.6cqw; font: 900 7.5cqw/1 "Plus Jakarta Sans", sans-serif; color: rgba(245,185,40,.08); pointer-events: none; }
-    .m-cell h3 { margin: 0 0 .55cqw; font-size: 1.55cqw; color: var(--gold); }
-    .m-cell p { margin: 0; font-size: 1.24cqw; line-height: 1.45; color: var(--dim); max-width: 88%; }
-
-    /* ===== SLIDE 06: HORIZONTAL TIMELINE ===== */
+    /* Slide 04 Horizontal 4-Step Playbook */
     .tl-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; margin-top: 1cqw; }
-    .tl-line { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1cqw; padding-top: 3.2cqw; }
-    .tl-line::before { content: ""; position: absolute; top: 1.4cqw; left: 8%; right: 8%; height: .26cqw; background: linear-gradient(90deg, #64748b, var(--gold), var(--green)); border-radius: 99px; }
-    .tl-item { position: relative; text-align: center; padding: 1.4cqw 1cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--bd); }
-    .tl-dot { position: absolute; top: -2.95cqw; left: 50%; transform: translateX(-50%); width: 2.5cqw; height: 2.5cqw; border-radius: 50%; background: #141518; border: .25cqw solid var(--gold); display: grid; place-items: center; font: 800 1.05cqw/1 Consolas, monospace; color: var(--gold); }
-    .tl-item.hi { border-color: var(--gold-bd); background: linear-gradient(180deg, rgba(245,185,40,.14), var(--surface)); }
-    .tl-item h3 { margin: .2cqw 0 .5cqw; font-size: 1.35cqw; color: #fff; }
-    .tl-item p { margin: 0; font-size: 1.12cqw; line-height: 1.42; color: var(--dim); }
+    .tl-4 { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.3cqw; padding-top: 3.4cqw; }
+    .tl-4::before { content: ""; position: absolute; top: 1.45cqw; left: 9%; right: 9%; height: .28cqw; background: linear-gradient(90deg, var(--gold), var(--green)); border-radius: 99px; }
+    .tl-item { position: relative; text-align: left; padding: 1.6cqw 1.3cqw; border-radius: .95cqw; background: var(--surface); border: 1px solid var(--bd); }
+    .tl-item.hi { border-color: var(--gold-bd); background: linear-gradient(180deg, rgba(245,185,40,.15), var(--surface)); }
+    .tl-dot { position: absolute; top: -3.05cqw; left: 50%; transform: translateX(-50%); width: 2.7cqw; height: 2.7cqw; border-radius: 50%; background: #141518; border: .26cqw solid var(--gold); display: grid; place-items: center; font: 800 1.1cqw/1 Consolas, monospace; color: var(--gold); }
+    .tl-item h3 { margin: .2cqw 0 .6cqw; font-size: 1.38cqw; color: #fff; text-align: center; }
+    .tl-item p { margin: 0; font-size: 1.15cqw; line-height: 1.48; color: var(--dim); }
 
-    /* ===== BAR CHARTS (SLIDES 07, 08, 09) ===== */
+    /* Slide 05 2x2 Matrix Q&A */
+    .mat { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.4cqw; margin-top: 1.8cqw; }
+    .m-cell { position: relative; overflow: hidden; border-radius: 1cqw; padding: 1.5cqw 1.7cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: center; }
+    .m-bgnum { position: absolute; right: 1.2cqw; bottom: -.6cqw; font: 900 7cqw/1 "Plus Jakarta Sans", sans-serif; color: rgba(245,185,40,.08); pointer-events: none; }
+    .m-cell h3 { margin: 0 0 .5cqw; font-size: 1.42cqw; color: var(--gold); }
+    .m-cell p { margin: 0; font-size: 1.2cqw; line-height: 1.46; color: var(--dim); max-width: 90%; }
+
+    /* Bar Charts (Slides 06, 07, 08, 10) */
     .chart-layout { flex: 1; display: grid; grid-template-columns: 1.65fr .85fr; gap: 2cqw; margin-top: 1.6cqw; align-items: stretch; }
-    .chart-card {
-      border-radius: 1.1cqw; padding: 1.6cqw 1.8cqw 1.2cqw; background: var(--surface); border: 1px solid var(--bd);
-      display: flex; flex-direction: column; justify-content: flex-end;
-    }
-    .bars-9 {
-      flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); gap: .85cqw; align-items: end;
-      border-bottom: 1.5px solid #444750; padding: 2.2cqw .4cqw 0;
-    }
+    .chart-card { border-radius: 1.1cqw; padding: 1.6cqw 1.8cqw 1.2cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: flex-end; }
+    .bars-9 { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); gap: .85cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 2.2cqw .4cqw 0; }
     .bar-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
     .bar-val { font: 700 .98cqw/1 "Plus Jakarta Sans", sans-serif; color: var(--green); margin-bottom: .4cqw; }
     .bar-fill { width: 76%; border-radius: .45cqw .45cqw 0 0; background: linear-gradient(180deg, #4ade80, #059669); box-shadow: 0 0 1cqw rgba(52,211,153,.22); }
     .bar-lbl { margin-top: .55cqw; font: 600 .95cqw/1 Consolas, monospace; color: var(--muted); }
+    .bars-4 { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 2cqw 1.4cqw 0; }
+    .trap-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 2.2cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 1.6cqw 1.4cqw 0; }
+    .r-bar { width: 68%; border-radius: .6cqw .6cqw 0 0; display: flex; align-items: center; justify-content: center; font: 800 1.42cqw/1 "Plus Jakarta Sans", sans-serif; color: #111; }
 
     .side-stats { display: flex; flex-direction: column; gap: 1.1cqw; justify-content: center; }
     .stat-box { padding: 1.4cqw 1.6cqw; border-radius: 1cqw; background: var(--surface); border: 1px solid var(--bd); }
     .stat-box.gold { border-color: var(--gold-bd); background: linear-gradient(150deg, rgba(245,185,40,.14), var(--surface)); }
     .stat-box small { display: block; font: 700 .95cqw/1 Consolas, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-    .stat-box strong { display: block; font-size: 2.55cqw; font-weight: 800; color: var(--green); margin: .35cqw 0 .2cqw; }
+    .stat-box strong { display: block; font-size: 2.4cqw; font-weight: 800; color: var(--green); margin: .35cqw 0 .2cqw; }
     .stat-box.gold strong { color: var(--gold); }
-    .stat-box span { font-size: 1.12cqw; color: var(--dim); }
+    .stat-box span { font-size: 1.12cqw; color: var(--dim); line-height: 1.42; display: block; }
 
-    /* Slide 08: Risk Declining Bars */
-    .bars-4 { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 2cqw 1.4cqw 0; }
-    .r-bar { width: 66%; border-radius: .6cqw .6cqw 0 0; display: flex; align-items: center; justify-content: center; font: 800 1.45cqw/1 "Plus Jakarta Sans", sans-serif; color: #111; }
-
-    /* Slide 09: X2 Pump Trap Bars */
-    .trap-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 2.2cqw; align-items: end; border-bottom: 1.5px solid #444750; padding: 1.6cqw 1.4cqw 0; }
-
-    /* Slide 10: 3 Stepped Escalating Bars */
+    /* Slide 09: 3 Stepped Bars */
     .steps-3 { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8cqw; align-items: end; margin-top: 1.6cqw; }
     .step-bar { border-radius: 1cqw; padding: 1.6cqw 1.7cqw; display: flex; flex-direction: column; justify-content: space-between; }
 
-    /* Slide 11: 3-Tier Circuit Breaker Horizontal Bars */
-    .gauge-stack { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.4cqw; margin-top: 1.6cqw; }
-    .g-row { display: grid; grid-template-columns: 13cqw 1fr; gap: 1.6cqw; align-items: center; }
-    .g-meter { height: 5.2cqw; border-radius: .9cqw; display: flex; align-items: center; justify-content: center; font: 800 2cqw/1 "Plus Jakarta Sans", sans-serif; color: #111; }
-    .g-desc { padding: 1.15cqw 1.6cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--bd); }
-    .g-desc h3 { margin: 0 0 .35cqw; font-size: 1.42cqw; }
-    .g-desc p { margin: 0; font-size: 1.18cqw; color: var(--dim); line-height: 1.4; }
+    /* Slide 11: Funnel Diagram */
+    .funnel-box { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1cqw; margin-top: 1.4cqw; }
+    .f-tier { display: grid; grid-template-columns: 11cqw 1fr; align-items: center; gap: 1.4cqw; padding: 1.35cqw 2cqw; border-radius: 1cqw; border: 1px solid var(--bd); }
+    .f-t1 { width: 96%; background: linear-gradient(90deg, #1f2430, #191c22); border-color: #4b5563; }
+    .f-t2 { width: 78%; background: linear-gradient(90deg, rgba(245,185,40,.2), #1d1a12); border-color: var(--gold-bd); }
+    .f-t3 { width: 60%; background: linear-gradient(90deg, rgba(52,211,153,.2), #121d1a); border-color: rgba(52,211,153,.55); }
+    .f-badge { font: 800 1.25cqw/1.2 Consolas, monospace; color: var(--gold); text-transform: uppercase; }
+    .f-t3 .f-badge { color: var(--green); }
+    .f-txt { font-size: 1.3cqw; line-height: 1.4; color: #f3f1ea; }
+    .f-txt small { display: block; font-size: 1.12cqw; color: var(--dim); margin-top: .25cqw; }
+    .f-down { font-size: 1.6cqw; color: var(--gold); line-height: .6; font-weight: 800; }
 
-    /* Slide 12: Playbook Split */
-    .play-grid { flex: 1; display: grid; grid-template-columns: 1.18fr .92fr; gap: 1.8cqw; margin-top: 1.5cqw; }
-    .p-step { display: flex; gap: 1cqw; align-items: flex-start; padding: .95cqw 1.2cqw; border-radius: .8cqw; background: var(--surface); border: 1px solid var(--bd); margin-bottom: .85cqw; }
-    .p-step b { min-width: 2.6cqw; height: 2.1cqw; border-radius: .45cqw; background: #2c2414; border: 1px solid #8c6d27; color: var(--gold); display: grid; place-items: center; font: 700 1.05cqw/1 Consolas, monospace; flex: none; }
-    .p-step div { font-size: 1.16cqw; line-height: 1.4; color: var(--dim); }
-    .p-step strong { color: #fff; }
+    /* Slide 12: MKT Pillars + 5-Day Strip */
+    .mkt-split { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4cqw; margin-top: 1.5cqw; }
+    .mkt-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1cqw; flex: 1; }
+    .mkt-card { padding: 1.25cqw 1.3cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--bd); border-top: .26cqw solid var(--gold); }
+    .mkt-card h3 { margin: 0 0 .45cqw; font-size: 1.28cqw; color: var(--gold); }
+    .mkt-card p { margin: 0; font-size: 1.1cqw; line-height: 1.42; color: var(--dim); }
+    .strip-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: .85cqw; padding: 1.1cqw 1.3cqw; border-radius: .95cqw; background: linear-gradient(90deg, rgba(245,185,40,.12), rgba(52,211,153,.1)); border: 1px solid var(--gold-bd); }
+    .s5-item { font-size: 1.08cqw; color: var(--text); line-height: 1.35; }
+    .s5-item b { display: block; color: var(--gold); font: 800 1.02cqw/1.2 Consolas, monospace; margin-bottom: .25cqw; }
 
     /* Controls */
     .controls {
@@ -205,7 +164,7 @@
     .cinfo { font: 700 12px/1 Consolas, monospace; color: var(--gold); padding: 0 6px; }
 
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 320px; background: #121317f8;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 330px; background: #121317f8;
       border-right: 1px solid var(--gold-bd); padding: 18px 14px; overflow-y: auto;
       transform: translateX(-100%); transition: transform .22s; z-index: 60;
     }
@@ -224,17 +183,17 @@
   <div class="stage">
 
     <!-- SLIDE 01: COVER -->
-    <section class="slide s01-bg active" data-title="01 · Bìa chương trình">
+    <section class="slide s01-bg active" data-title="01 · Bìa chương trình đào tạo IB">
       <div class="s01-grid">
         <div>
           <p class="tag" style="margin-bottom:1cqw;">ĐÀO TẠO NỘI BỘ ĐỘI NGŨ IB · NHÀ GA VÀNG</p>
-          <h1 style="font-size:4.2cqw;">Chiến Lược <span>Nguồn Thu Thứ 2</span><br>&amp; Hệ Thống Quản Trị Rủi Ro BOT</h1>
-          <p class="sub">Trực quan · Ngắn gọn · Dễ thuyết trình — Giúp mọi IB tự tin chia sẻ và bảo vệ cộng đồng đi đường dài.</p>
+          <h1 style="font-size:4.1cqw;">Vận Hành <span>Hệ Thống BOT</span>,<br>Đọc Web Thống Kê &amp; <span>MKT Cuối Năm</span></h1>
+          <p class="sub">Hiểu đúng bản chất sản phẩm trước → Đọc số liệu &amp; giữ kỷ luật quản trị rủi ro → Triển khai phễu MKT cuối năm.</p>
           <ul class="pills">
-            <li><b>01</b>Không quảng cáo BOT công khai</li>
-            <li><b>02</b>Phễu kín làm ấm 5 ngày</li>
-            <li><b>03</b>Tách vốn trước — Chặn bẫy X2</li>
-            <li><b>04</b>Bảo vệ uy tín đội ngũ IB</li>
+            <li><b>P1</b>Cơ chế BOT &amp; Tư vấn đúng</li>
+            <li><b>P2</b>Đọc Web Tổng Kết &amp; Rủi ro</li>
+            <li><b>P3</b>Chặn bẫy X2 &amp; Bảo vệ IB</li>
+            <li><b>P4</b>Chiến lược MKT cuối năm</li>
           </ul>
         </div>
         <div style="text-align:center;">
@@ -245,120 +204,104 @@
       <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 12</span></div>
     </section>
 
-    <!-- SLIDE 02: 4 ASCENDING PILLARS -->
-    <section class="slide" data-title="02 · Lộ trình 4 trụ cột (Sơ đồ cột)">
+    <!-- SLIDE 02: 3 ASCENDING PILLARS (NEW ORDER) -->
+    <section class="slide" data-title="02 · Lộ trình 3 phần đào tạo (Sơ đồ cột)">
       <div class="pad">
-        <div class="top"><p class="tag">TỔNG QUAN CHƯƠNG TRÌNH</p><span class="pg">02 / 12</span></div>
-        <h1>4 Trụ Cột Vận Hành <span>Hệ Thống Bền Vững</span></h1>
-        <div class="pillars">
-          <div class="pillar" style="height:56%;">
-            <div class="p-num">01</div>
-            <div><div class="p-t">Phễu Nguồn Thu Thứ 2</div><p class="p-d">Gieo đúng nhu cầu công khai, kéo khách vào phễu kín — không nhắc BOT đại trà.</p></div>
+        <div class="top"><p class="tag">LỘ TRÌNH BUỔI ĐÀO TẠO</p><span class="pg">02 / 12</span></div>
+        <h1>3 Chặng Nắm Vững Để <span>Tư Vấn &amp; Mở Rộng Bền Vững</span></h1>
+        <div class="pillars-3">
+          <div class="pillar" style="height:64%;">
+            <div class="p-num">PHẦN 1</div>
+            <div>
+              <div class="p-t">Hiểu BOT &amp; Tư Vấn Đúng</div>
+              <p class="p-d">Cách hệ thống BOT hoạt động, lý do có 2 Group Telegram &amp; kịch bản 4 bước để mọi IB tư vấn chuẩn mực.</p>
+            </div>
           </div>
-          <div class="pillar" style="height:70%;">
-            <div class="p-num">02</div>
-            <div><div class="p-t">Minh Bạch Dữ Liệu Thật</div><p class="p-d">Để Web cơ chế &amp; Nhật ký từng ngày (đã trừ hao 20% + 15% phí) tự chứng minh.</p></div>
-          </div>
-          <div class="pillar hi" style="height:85%;">
-            <div class="p-num">03</div>
-            <div><div class="p-t">Kỷ Luật Quản Trị Rủi Ro</div><p class="p-d">Tách vốn trước mốc X2, chặn bẫy bơm tiền đỉnh &amp; bảo vệ tinh thần đội IB.</p></div>
+          <div class="pillar hi" style="height:82%;">
+            <div class="p-num">PHẦN 2</div>
+            <div>
+              <div class="p-t">Đọc Web Tổng Kết &amp; Quản Trị Rủi Ro</div>
+              <p class="p-d">Cách đọc <strong>bot-report.html</strong>, biểu đồ giảm rủi ro, cái bẫy bơm tiền mốc X2 &amp; bài toán làn sóng người mới.</p>
+            </div>
           </div>
           <div class="pillar" style="height:100%;">
-            <div class="p-num">04</div>
-            <div><div class="p-t">Tư Vấn Chuẩn Cho Mọi IB</div><p class="p-d">Kịch bản 4 bước siêu ngắn + 2 Group Telegram đồng hành dài hạn.</p></div>
+            <div class="p-num">PHẦN 3</div>
+            <div>
+              <div class="p-t">Chiến Lược MKT Cuối Năm</div>
+              <p class="p-d">Không quảng cáo BOT công khai — triển khai phễu Nguồn Thu Thứ 2 kéo khách về nhóm kín &amp; làm ấm 5 ngày.</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>TỔNG QUAN · 4 TRỤ CỘT ĐÀO TẠO</span><span>02 / 12</span></div>
+      <div class="foot"><span>TỔNG QUAN · 3 PHẦN ĐÀO TẠO</span><span>02 / 12</span></div>
     </section>
 
-    <!-- SLIDE 03: SPLIT CONTRAST -->
-    <section class="slide" data-title="03 · Vì sao không quảng cáo BOT công khai">
+    <!-- SLIDE 03: PART 1 - HOW BOT WORKS & 2 GROUPS -->
+    <section class="slide" data-title="03 · Phần 1: Cách BOT hoạt động & 2 Group Telegram">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 01 · TƯ DUY MARKETING</p><span class="pg">03 / 12</span></div>
-        <h1>Đi Ngược Đám Đông: <span>Không Quảng Cáo BOT Công Khai</span></h1>
-        <div class="split">
-          <div class="half bad">
-            <h2>✕ Cách Thị Trường Đang Làm</h2>
-            <div class="pt"><b>✕</b><span>Đăng bài khoe lãi, chạy quảng cáo BOT rầm rộ → dễ bị đánh đồng với mô hình lùa gà.</span></div>
-            <div class="pt"><b>✕</b><span>Dùng từ ngữ nhạy cảm, cam kết lợi nhuận → rủi ro pháp lý cao cho cả đội ngũ.</span></div>
-            <div class="pt"><b>✕</b><span>Hút toàn khách ăn xổi, gặp 2 ngày đỏ là hoảng loạn, quay sang trách móc IB.</span></div>
+        <div class="top"><p class="tag">PHẦN 1 · HIỂU ĐÚNG SẢN PHẨM BOT</p><span class="pg">03 / 12</span></div>
+        <h1>Cách Hệ Thống BOT Vận Hành &amp; <span>2 Group Telegram</span></h1>
+        <div class="split-2">
+          <div class="panel gold">
+            <div>
+              <h2>⚙ Bản Chất Hệ Thống BOT Nhà Ga Vàng</h2>
+              <div class="pt"><b>✓</b><span><strong>Minh bạch cấu trúc:</strong> Có Website kỹ thuật riêng giải thích rõ hệ thống gồm những con BOT nào, chạy theo nguyên lý nào.</span></div>
+              <div class="pt"><b>✓</b><span><strong>Có cắt lỗ đàng hoàng:</strong> Không gồng cháy 1 đêm — nếu gặp thị trường xấu sẽ là chuỗi phiên âm có kiểm soát.</span></div>
+              <div class="pt"><b>✓</b><span><strong>Tiền 100% của khách:</strong> Tài khoản đứng tên khách trên sàn — không giữ tiền, không nhận ủy thác.</span></div>
+              <div class="pt"><b>✓</b><span><strong>Trải nghiệm Cent trước:</strong> Bắt đầu vốn nhỏ trên Cent 1–2 tuần hiểu nhịp chạy rồi mới lên USD Pro.</span></div>
+            </div>
           </div>
-          <div class="half good">
-            <h2>✓ Cách Nhà Ga Vàng Làm</h2>
-            <div class="pt"><b>✓</b><span>Công khai chỉ nói về <strong>Nguồn thu thứ 2 &amp; Kỷ luật quản trị vốn</strong>.</span></div>
-            <div class="pt"><b>✓</b><span>Chỉ chia sẻ kết quả BOT trong <strong>Nhóm Phễu Kín</strong> &amp; tư vấn 1–1 có chọn lọc.</span></div>
-            <div class="pt"><b>✓</b><span>Duyệt đầu vào từng người qua Mini App → giữ môi trường sạch, khách đi đường dài.</span></div>
+          <div class="panel">
+            <div>
+              <h2>🚂 Lý Do Vận Hành Song Song 2 Group</h2>
+              <div class="pt"><b>1.</b><span><strong>🤖 NHÀ GA VÀNG | BOT TRADING (5 Topic):</strong> Dành cho người bận rộn xây nguồn thu thứ 2. Khóa chat Topic <strong>Mindset mỗi ngày</strong> (không trôi bài), gộp Khu Cent &amp; USD Pro (tự xóa chat 7 ngày).</span></div>
+              <div class="pt"><b>2.</b><span><strong>🚂 NHÀ GA VÀNG | VIP TRADING (6 Topic):</strong> Dành cho người muốn học nghề giao dịch chủ động (NextGen Academy, bài tập, chữa bài).</span></div>
+              <div class="pt"><b>★</b><span><strong>Bảo mật đồng bộ:</strong> Ẩn SĐT, duyệt đầu vào Mini App 24/7, chống trùng Mã MT Live1.</span></div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 01 · ĐỊNH VỊ KHÁC BIỆT</span><span>03 / 12</span></div>
+      <div class="foot"><span>PHẦN 1 · CƠ CHẾ BOT &amp; HỆ SINH THÁI 2 GROUP</span><span>03 / 12</span></div>
     </section>
 
-    <!-- SLIDE 04: VISUAL FUNNEL -->
-    <section class="slide" data-title="04 · Sơ đồ phễu chuyển đổi 3 tầng">
+    <!-- SLIDE 04: PART 1 - 4-STEP IB CONSULTATION -->
+    <section class="slide" data-title="04 · Phần 1: Quy trình IB tư vấn đúng 4 bước">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 01 · KIẾN TRÚC PHỄU</p><span class="pg">04 / 12</span></div>
-        <h1>Sơ Đồ Phễu Chuyển Đổi <span>3 Tầng Chọn Lọc</span></h1>
-        <div class="funnel-box">
-          <div class="f-tier f-t1">
-            <div class="f-badge">TẦNG 1<br>CÔNG KHAI</div>
-            <div class="f-txt"><strong>FB · TikTok · Zalo · YouTube — Chủ đề "Nguồn Thu Thứ 2"</strong><small>Chạm nỗi đau phụ thuộc 1 nguồn thu → CTA mềm kéo về nhóm kín (0% nhắc BOT).</small></div>
-          </div>
-          <div class="f-down">▼</div>
-          <div class="f-tier f-t2">
-            <div class="f-badge">TẦNG 2<br>PHỄU KÍN</div>
-            <div class="f-txt"><strong>Làm ấm 5 ngày — Minh bạch Cơ chế &amp; Nhật ký từng ngày</strong><small>Gửi Web cơ chế BOT + bot-report.html (trừ hao 20% lệch) → Mời test Cent vốn nhỏ.</small></div>
-          </div>
-          <div class="f-down">▼</div>
-          <div class="f-tier f-t3">
-            <div class="f-badge">TẦNG 3<br>NHÀ CHÍNH</div>
-            <div class="f-txt"><strong>2 Group Telegram Chính Thức (Duyệt Mini App 24/7)</strong><small>🤖 BOT TRADING (Cent → Mindset → USD Pro) &amp; 🚂 VIP TRADING (NextGen Academy).</small></div>
-          </div>
-        </div>
-      </div>
-      <div class="foot"><span>MODULE 01 · SƠ ĐỒ PHỄU 3 TẦNG</span><span>04 / 12</span></div>
-    </section>
-
-    <!-- SLIDE 05: 2x2 CONTENT MATRIX -->
-    <section class="slide" data-title="05 · 4 tuyến nội dung kéo phễu">
-      <div class="pad">
-        <div class="top"><p class="tag">MODULE 01 · NỘI DUNG CHO ĐỘI NGŨ IB</p><span class="pg">05 / 12</span></div>
-        <h1>4 Tuyến Nội Dung <span>Gieo Đúng Nhu Cầu</span> (3 Bài / Tuần)</h1>
-        <div class="mat">
-          <div class="m-cell"><div class="m-bgnum">01</div><h3>Nỗi Đau 1 Nguồn Thu</h3><p>Lương đứng yên, không còn thêm 4 tiếng/ngày để làm thêm → <em>"Nhắn mình gửi vé vào nhóm kín xem giải pháp cho người bận rộn."</em></p></div>
-          <div class="m-cell"><div class="m-bgnum">02</div><h3>Tư Duy Bảo Toàn Vốn</h3><p>90% người mới mất tiền vì đánh theo cảm xúc → <em>"Inbox mình gửi bảng mô phỏng cách hạ dần tỷ trọng rủi ro theo từng tuần."</em></p></div>
-          <div class="m-cell"><div class="m-bgnum">03</div><h3>Văn Hóa Cộng Đồng Sạch</h3><p>Chia sẻ thói quen đọc 1 bài Mindset mỗi ngày, ẩn SĐT, duyệt kỹ từng thành viên — nói không với lôi kéo.</p></div>
-          <div class="m-cell"><div class="m-bgnum">04</div><h3>Trải Nghiệm Thật Của IB</h3><p>Kể hành trình bản thân chuyển sang kỷ luật rõ ràng, ngủ ngon hơn vì không bị cảm xúc thị trường chi phối.</p></div>
-        </div>
-      </div>
-      <div class="foot"><span>MODULE 01 · 4 TUYẾN NỘI DUNG KÉO PHỄU</span><span>05 / 12</span></div>
-    </section>
-
-    <!-- SLIDE 06: 5-DAY HORIZONTAL TIMELINE -->
-    <section class="slide" data-title="06 · Timeline làm ấm 5 ngày trong phễu">
-      <div class="pad">
-        <div class="top"><p class="tag">MODULE 01 · CHUYỂN ĐỔI TRONG PHỄU</p><span class="pg">06 / 12</span></div>
-        <h1>Lộ Trình Làm Ấm <span>5 Ngày Không Áp Lực</span></h1>
-        <p class="sub">Dẫn dắt khách từ Hiểu Tư Duy → Xem Cơ Chế → Kiểm Chứng Số Liệu → Tự Nguyện Trải Nghiệm.</p>
+        <div class="top"><p class="tag">PHẦN 1 · CÁCH IB TƯ VẤN ĐÚNG VỀ BOT</p><span class="pg">04 / 12</span></div>
+        <h1>Kịch Bản Tư Vấn <span>4 Bước Chuẩn Mực</span> Cho Mọi IB</h1>
+        <p class="sub">Kể cả anh em IB mới, kỹ năng nói chưa mạnh: Đừng cố thuyết phục — hãy nói chân thành và để 2 Website tự chứng minh!</p>
         <div class="tl-wrap">
-          <div class="tl-line">
-            <div class="tl-item"><div class="tl-dot">N1</div><h3>Triết Lý Đúng</h3><p>Không cam kết lãi, đặt kỷ luật vốn lên số 1.</p></div>
-            <div class="tl-item"><div class="tl-dot">N2</div><h3>Web Cơ Chế</h3><p>Gửi web giải thích rõ hệ thống gồm những con BOT nào.</p></div>
-            <div class="tl-item hi"><div class="tl-dot">N3</div><h3>Nhật Ký Thật</h3><p>Gửi <strong>bot-report.html</strong> đã trừ 20% lệch + 15% phí.</p></div>
-            <div class="tl-item"><div class="tl-dot">N4</div><h3>Test Cent Nhỏ</h3><p>Khuyên trải nghiệm tài khoản Cent trước 1–2 tuần.</p></div>
-            <div class="tl-item"><div class="tl-dot">N5</div><h3>Vào Nhà Chính</h3><p>Đăng ký qua Mini App vào <strong>🤖 BOT TRADING</strong>.</p></div>
+          <div class="tl-4">
+            <div class="tl-item"><div class="tl-dot">B1</div><h3>Hỏi Nhu Cầu</h3><p>Hỏi công việc có bận không → chia sẻ quy trình xây <strong>nguồn thu thứ 2</strong> an toàn, không ăn xổi.</p></div>
+            <div class="tl-item hi"><div class="tl-dot">B2</div><h3>Gửi 2 Link Thật</h3><p>Gửi (1) Web cơ chế các con BOT + (2) <strong>bot-report.html</strong> đã trừ hao 20% lệch &amp; 15% phí.</p></div>
+            <div class="tl-item"><div class="tl-dot">B3</div><h3>Nói Thẳng Rủi Ro</h3><p>Nhấn mạnh: tiền trên sàn của khách, BOT có cắt lỗ &amp; bắt buộc kỷ luật tách vốn hàng tuần.</p></div>
+            <div class="tl-item"><div class="tl-dot">B4</div><h3>Chốt Test Cent</h3><p>Khuyên <strong>không vào lớn ngay</strong> — cứ chạy thử tài khoản Cent vốn nhỏ 1–2 tuần tự kiểm chứng!</p></div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 01 · TIMELINE 5 NGÀY LÀM ẤM</span><span>06 / 12</span></div>
+      <div class="foot"><span>PHẦN 1 · QUY TRÌNH TƯ VẤN 4 BƯỚC</span><span>04 / 12</span></div>
     </section>
 
-    <!-- SLIDE 07: REAL 9-DAY BAR CHART -->
-    <section class="slide" data-title="07 · Biểu đồ cột thực tế 9 phiên (14/12 – 24/12)">
+    <!-- SLIDE 05: PART 1 - 4 DIFFICULT Q&A -->
+    <section class="slide" data-title="05 · Phần 1: Xử lý 4 câu hỏi khó của khách">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 02 · DỮ LIỆU THỰC TẾ (TRỪ HAO BẢO THỦ)</p><span class="pg">07 / 12</span></div>
-        <h1>Biểu Đồ Cột <span>9 Phiên Đầu Tiên</span> (Gói Vốn Mẫu $1,000 · 25%)</h1>
+        <div class="top"><p class="tag">PHẦN 1 · XỬ LÝ TỪ CHỐI CHUẨN MỰC</p><span class="pg">05 / 12</span></div>
+        <h1>4 Câu Trả Lời Mẫu Khi <span>Khách Hỏi Thẳng Về BOT</span></h1>
+        <div class="mat">
+          <div class="m-cell"><div class="m-bgnum">Q1</div><h3>"Chạy BOT có chắc chắn có lãi không?"</h3><p><em>"Không kênh tài chính nào chắc chắn 100% — ai hứa chắc chắn là nói dối. Bên em chỉ kiểm soát bằng tỷ trọng vốn 25–50%, BOT có cắt lỗ và kỷ luật tách bảo toàn cuối tuần."</em></p></div>
+          <div class="m-cell"><div class="m-bgnum">Q2</div><h3>"Rủi ro lớn nhất là gì?"</h3><p><em>"Là thị trường gặp chuỗi biến động xấu và tâm lý tự ý bơm vốn lớn lúc hưng phấn. Vì vậy bên em luôn yêu cầu hiểu cơ chế trước, test Cent và đọc bài Mindset mỗi ngày."</em></p></div>
+          <div class="m-cell"><div class="m-bgnum">Q3</div><h3>"Tôi không biết gì về trading có dùng được?"</h3><p><em>"Hoàn toàn được ạ. Nhóm BOT có sẵn Topic 03 hướng dẫn cài đặt từ A–Z cực đơn giản, và em sẽ đồng hành hỗ trợ anh/chị từ lúc mở Cent."</em></p></div>
+          <div class="m-cell"><div class="m-bgnum">Q4</div><h3>"Tốt thế sao không quảng cáo rầm rộ?"</h3><p><em>"Bên em thống nhất không quảng cáo đại trà để giữ môi trường sạch, duyệt kỹ từng người vào nhóm và hỗ trợ sát được từng anh/chị."</em></p></div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 1 · BỘ 4 CÂU TRẢ LỜI CHUẨN</span><span>05 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 06: PART 2 - HOW TO READ BOT-REPORT.HTML (9-DAY BAR CHART) -->
+    <section class="slide" data-title="06 · Phần 2: Hướng dẫn đọc Web bot-report.html (Biểu đồ 9 phiên)">
+      <div class="pad">
+        <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC WEB TỔNG KẾT BOT-REPORT.HTML</p><span class="pg">06 / 12</span></div>
+        <h1>Đọc Bảng Thống Kê <span>9 Phiên Thực Tế</span> (14/12 – 24/12)</h1>
         <div class="chart-layout">
           <div class="chart-card">
             <div class="bars-9">
@@ -372,30 +315,30 @@
               <div class="bar-col"><span class="bar-val">+$61</span><div class="bar-fill" style="height:37%;"></div><span class="bar-lbl">23/12</span></div>
               <div class="bar-col"><span class="bar-val">+$35</span><div class="bar-fill" style="height:22%;"></div><span class="bar-lbl">24/12</span></div>
             </div>
-            <div style="margin-top:.8cqw;font:600 1.02cqw/1 Consolas,monospace;color:var(--muted);">Công thức: Master × 80% (trừ 20% sai số) × 25% × 85% (sau 15% phí vận hành) · 25/12 nghỉ lễ Noel</div>
+            <div style="margin-top:.8cqw;font:600 1.02cqw/1 Consolas,monospace;color:var(--muted);">Công thức bảo thủ: Master × 80% (trừ 20% lệch) × Tỷ trọng × 85% (sau 15% phí) · 25/12 nghỉ Noel</div>
           </div>
           <div class="side-stats">
             <div class="stat-box">
-              <small>Gói $1,000 · Tỷ trọng 25%</small>
+              <small>Nút 1 · Vốn mẫu $1,000 (25%)</small>
               <strong class="num">+$660.81</strong>
               <span>+66.08% sau 2 tuần (9/9 phiên dương)</span>
             </div>
             <div class="stat-box gold">
-              <small>Gói $3,000 · Tỷ trọng 50%</small>
+              <small>Nút 2 · Vốn mẫu $3,000 (50%)</small>
               <strong class="num">+$1,321.61</strong>
-              <span>+44.05% sau 2 tuần · Xem chi tiết tại bot-report.html</span>
+              <span>+44.05% · Khi tư vấn bấm đổi 2 nút cho khách tự đối chiếu!</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 02 · HIỆU SUẤT QUÁ KHỨ KHÔNG ĐẢM BẢO TƯƠNG LAI (DYOR)</span><span>07 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · HƯỚNG DẪN ĐỌC BOT-REPORT.HTML (DYOR)</span><span>06 / 12</span></div>
     </section>
 
-    <!-- SLIDE 08: DECLINING RISK BAR CHART -->
-    <section class="slide" data-title="08 · Biểu đồ cột giảm rủi ro vốn gốc về 0%">
+    <!-- SLIDE 07: PART 2 - DECLINING RISK BAR CHART -->
+    <section class="slide" data-title="07 · Phần 2: Đọc biểu đồ hạ dần vùng vốn chịu rủi ro">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 02 · KỶ LUẬT TÁCH BẢO TOÀN ĐỊNH KỲ</p><span class="pg">08 / 12</span></div>
-        <h1>Sơ Đồ Cột: <span>Hạ Dần Vùng Vốn Chịu Rủi Ro</span> Qua Từng Tuần</h1>
+        <div class="top"><p class="tag">PHẦN 2 · ĐIỂM ĂN TIỀN NHẤT TRÊN BOT-REPORT.HTML</p><span class="pg">07 / 12</span></div>
+        <h1>Chỉ Cho Khách Thấy: <span>Vùng Vốn Chịu Rủi Ro Hạ Dần Về 0%</span></h1>
         <div class="chart-layout">
           <div class="chart-card">
             <div class="bars-4">
@@ -420,30 +363,30 @@
                 <span class="bar-lbl">HOÀN GỐC</span>
               </div>
             </div>
-            <div style="margin-top:.8cqw;font:600 1.02cqw/1 Consolas,monospace;color:var(--muted);">Minh họa thực tế gói vốn mẫu $1,000 (25%): Tách bảo toàn cuối mỗi tuần → Đưa rủi ro vốn gốc về 0%</div>
+            <div style="margin-top:.8cqw;font:600 1.02cqw/1 Consolas,monospace;color:var(--muted);">Lưu trữ lịch sử nhiều tháng giúp khách vào sau dù gặp ngày Đỏ vẫn nhìn thấy xác suất dài hạn!</div>
           </div>
           <div class="side-stats">
             <div class="stat-box gold">
-              <small>Chốt kỳ Tuần 1</small>
+              <small>Chốt kỳ Tuần 1 (14–18/12)</small>
               <strong class="num">+$437.59</strong>
-              <span>Tách ra ngoài → rủi ro giảm ngay 43.8%</span>
+              <span>Tách bảo toàn → vùng rủi ro giảm ngay 43.8%</span>
             </div>
             <div class="stat-box">
-              <small>Chốt kỳ Tuần 2</small>
+              <small>Chốt kỳ Tuần 2 (21–24/12)</small>
               <strong class="num">+$223.21</strong>
               <span>Lũy kế tách $660.81 → chỉ còn 33.9% chịu rủi ro</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 02 · SƠ ĐỒ GIẢM TỶ TRỌNG RỦI RO THEO TUẦN</span><span>08 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · THANH TIẾN ĐỘ BẢO TOÀN VỐN</span><span>07 / 12</span></div>
     </section>
 
-    <!-- SLIDE 09: THE DEADLIEST X2 PUMP TRAP (BAR CHART) -->
-    <section class="slide" data-title="09 · Cái bẫy nguy hiểm nhất ở mốc X2 (Sơ đồ cột)">
+    <!-- SLIDE 08: PART 2 - X2 PUMP TRAP BAR CHART -->
+    <section class="slide" data-title="08 · Phần 2: Cái bẫy nguy hiểm nhất ở mốc X2">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 03 · CÁI BẪY TÂM LÝ CHẾT NGƯỜI</p><span class="pg">09 / 12</span></div>
-        <h1>Cái Bẫy Nguy Hiểm Nhất: <span>Bơm Tiền Thịt Đỉnh Mốc X2</span></h1>
+        <div class="top"><p class="tag">PHẦN 2 · QUẢN TRỊ RỦI RO THỰC CHIẾN</p><span class="pg">08 / 12</span></div>
+        <h1>Cái Bẫy Nguy Hiểm Nhất: <span>Khách Tự Bơm Vốn Mới Ở Mốc X2</span></h1>
         <div class="chart-layout">
           <div class="chart-card">
             <div class="trap-bars">
@@ -468,61 +411,61 @@
           <div class="side-stats">
             <div class="stat-box" style="border-color:rgba(52,211,153,.45);">
               <small>Lợi thế BOT Nhà Ga Vàng</small>
-              <strong style="font-size:1.6cqw;">Có Cắt Lỗ Đàng Hoàng</strong>
-              <span>Không cháy 1 đêm — nếu thị trường xấu sẽ là chuỗi âm nhiều ngày.</span>
+              <strong style="font-size:1.55cqw;">Có Cắt Lỗ Đàng Hoàng</strong>
+              <span>Không cháy đột tử 1 đêm — nếu xấu là chuỗi âm nhiều ngày.</span>
             </div>
             <div class="stat-box" style="border-color:rgba(248,113,113,.5);">
               <small>Kẻ thù lớn nhất của khách</small>
-              <strong style="font-size:1.6cqw;color:var(--red);">Hưng Phấn Ở Mốc X2</strong>
-              <span>Tự ý bơm vốn lớn &amp; tăng tỷ trọng đúng đỉnh → xóa sạch thành quả!</span>
+              <strong style="font-size:1.55cqw;color:var(--red);">Hưng Phấn Ở Mốc X2</strong>
+              <span>Tự ý bơm thêm vốn lớn &amp; tăng tỷ trọng đúng đỉnh → xóa sạch thành quả!</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 03 · NHẬN DIỆN CÁI BẪY NGUY HIỂM NHẤT</span><span>09 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · NHẬN DIỆN CÁI BẪY MỐC X2</span><span>08 / 12</span></div>
     </section>
 
-    <!-- SLIDE 10: 3 STEPPED BARS — CAPITAL DISCIPLINE -->
-    <section class="slide" data-title="10 · 3 Luật Thép: Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh">
+    <!-- SLIDE 09: PART 2 - 3 STEPPED BARS DISCIPLINE -->
+    <section class="slide" data-title="09 · Phần 2: Kỷ luật Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 03 · KỶ LUẬT CỐT LÕI CHO KHÁCH &amp; IB</p><span class="pg">10 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · KỶ LUẬT CỐT LÕI CHO KHÁCH HÀNG &amp; IB</p><span class="pg">09 / 12</span></div>
         <h1>3 Luật Thép: <span>"Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh"</span></h1>
         <div class="steps-3">
           <div class="step-bar" style="height:64%;background:linear-gradient(180deg,rgba(245,185,40,.2),#1a1812);border:1.5px solid var(--gold-bd);">
             <div>
-              <div class="tag" style="margin-bottom:.7cqw;">LUẬT 1 · GIAI ĐOẠN 1 (0% → 100%)</div>
+              <div class="tag" style="margin-bottom:.7cqw;">LUẬT 1 · GĐ1 (0% → 100% GỐC)</div>
               <div style="font-size:1.65cqw;font-weight:800;color:#fff;margin-bottom:.7cqw;">CẤM Lãi Suất Kép</div>
               <p class="p-d">IB bám sát nhắc khách <strong>Chốt kỳ &amp; Tách bảo toàn hàng tuần</strong> cho tới khi khóa đủ <strong>100% vốn gốc</strong> ngoài sàn.</p>
             </div>
-            <div style="font:700 1.1cqw/1 Consolas,monospace;color:var(--gold);">MỤC TIÊU: ĐƯA GỐC VỀ VÙNG AN TOÀN</div>
+            <div style="font:700 1.08cqw/1 Consolas,monospace;color:var(--gold);">MỤC TIÊU: ĐƯA GỐC VỀ AN TOÀN</div>
           </div>
 
           <div class="step-bar" style="height:80%;background:linear-gradient(180deg,rgba(52,211,153,.16),#141b19);border:1.5px solid rgba(52,211,153,.5);">
             <div>
               <div class="tag" style="color:var(--green);margin-bottom:.7cqw;">LUẬT 2 · SAU MỐC X2</div>
               <div style="font-size:1.65cqw;font-weight:800;color:#fff;margin-bottom:.7cqw;">Mở Nhẹ Trên Lãi Dư</div>
-              <p class="p-d">Đã khóa đủ 100% gốc → mới cho dùng <strong>30–50% biên độ dư mới</strong> để tăng tỷ trọng (hoặc lập TK phụ). <strong>CẤM nạp ngược gốc quay lại sàn!</strong></p>
+              <p class="p-d">Đã khóa đủ 100% gốc → mới cho dùng <strong>30–50% biên độ dư mới</strong> tăng tỷ trọng (hoặc mở TK phụ). <strong>CẤM nạp ngược gốc quay lại sàn!</strong></p>
             </div>
-            <div style="font:700 1.1cqw/1 Consolas,monospace;color:var(--green);">MỤC TIÊU: TĂNG TRƯỞNG KHÔNG ÁP LỰC</div>
+            <div style="font:700 1.08cqw/1 Consolas,monospace;color:var(--green);">MỤC TIÊU: TĂNG TRƯỞNG NHẸ NHÀNG</div>
           </div>
 
           <div class="step-bar" style="height:96%;background:linear-gradient(180deg,rgba(248,113,113,.16),#1c1516);border:1.5px solid rgba(248,113,113,.5);">
             <div>
               <div class="tag" style="color:var(--red);margin-bottom:.7cqw;">LUẬT 3 · KHI NẠP TIỀN MỚI</div>
               <div style="font-size:1.65cqw;font-weight:800;color:#fff;margin-bottom:.7cqw;">Chặn Bẫy Bơm Tiền Đỉnh</div>
-              <p class="p-d">Mọi khoản tiền thịt nạp thêm về sau <strong>BẮT BUỘC tính như 1 chu kỳ GĐ1 mới</strong> — tách gốc lại từ đầu, tuyệt đối không gộp đánh tỷ trọng cao ngay!</p>
+              <p class="p-d">Mọi khoản tiền thịt nạp thêm về sau <strong>BẮT BUỘC tính như 1 chu kỳ GĐ1 mới</strong> — tách gốc lại từ đầu, không gộp đánh tỷ trọng cao ngay!</p>
             </div>
-            <div style="font:700 1.1cqw/1 Consolas,monospace;color:var(--red);">MỤC TIÊU: CHẶN ĐỨNG RỦI RO ĐỈNH SÓNG</div>
+            <div style="font:700 1.08cqw/1 Consolas,monospace;color:var(--red);">MỤC TIÊU: CHẶN RỦI RO ĐỈNH SÓNG</div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 03 · KỶ LUẬT TÁCH VỐN &amp; CHẶN BẪY BƠM TIỀN ĐỈNH</span><span>10 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · KỶ LUẬT TÁCH VỐN &amp; CHẶN BẪY BƠM TIỀN ĐỈNH</span><span>09 / 12</span></div>
     </section>
 
-    <!-- SLIDE 11: NEW WAVE COHORT PROBLEM & IB REPUTATION -->
-    <section class="slide" data-title="11 · Bài toán Làn Sóng Người Mới & Bảo vệ uy tín đội IB">
+    <!-- SLIDE 10: PART 2 - NEW WAVE COHORT & IB REPUTATION -->
+    <section class="slide" data-title="10 · Phần 2: Bài toán Làn Sóng Người Mới & Uy tín IB">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 03 · BẢO VỆ TINH THẦN &amp; UY TÍN ĐỘI NGŨ IB</p><span class="pg">11 / 12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · BẢO VỆ TINH THẦN &amp; UY TÍN ĐỘI NGŨ IB</p><span class="pg">10 / 12</span></div>
         <h1>Bài Toán <span>"Làn Sóng Người Mới"</span> Khi Hệ Thống Tăng Trưởng Nhanh</h1>
         <div class="chart-layout">
           <div class="chart-card">
@@ -544,42 +487,62 @@
             <div class="stat-box" style="border-color:rgba(251,146,60,.5);">
               <small>Tác động thực tế tới IB</small>
               <strong style="font-size:1.55cqw;color:var(--orange);">Uy Tín Với Người Quen</strong>
-              <span>Pháp lý đã có Miễn trừ trách nhiệm — nhưng IB thường mời bạn bè, người thân nên cần bảo vệ họ ngay từ cách vào vốn.</span>
+              <span>Pháp lý đã có Miễn trừ trách nhiệm — nhưng IB thường mời người thân nên phải bảo vệ họ ngay từ cách vào vốn.</span>
             </div>
             <div class="stat-box gold">
               <small>Giải pháp bắt buộc của IB</small>
-              <strong style="font-size:1.55cqw;">Minh Bạch + Bắt Đầu Từ Cent</strong>
-              <span>Luôn quán triệt vốn nhàn rỗi, không all-in, cho test Cent trước &amp; nhắc tách bảo toàn mỗi cuối tuần!</span>
+              <strong style="font-size:1.55cqw;">Minh Bạch + Test Cent Trước</strong>
+              <span>Quán triệt vốn nhàn rỗi, không all-in, cho test Cent 1–2 tuần &amp; bám sát nhắc tách bảo toàn mỗi cuối tuần!</span>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>MODULE 03 · BÀI TOÁN LÀN SÓNG NGƯỜI MỚI &amp; UY TÍN IB</span><span>11 / 12</span></div>
+      <div class="foot"><span>PHẦN 2 · BÀI TOÁN LÀN SÓNG NGƯỜI MỚI &amp; UY TÍN IB</span><span>10 / 12</span></div>
     </section>
 
-    <!-- SLIDE 12: IB PLAYBOOK + 2 TELEGRAM GROUPS -->
-    <section class="slide" data-title="12 · Kịch bản 4 bước cho IB & 2 Group Telegram">
+    <!-- SLIDE 11: PART 3 - YEAR-END MKT FUNNEL -->
+    <section class="slide" data-title="11 · Phần 3: Chiến lược MKT cuối năm (Phễu 3 tầng)">
       <div class="pad">
-        <div class="top"><p class="tag">MODULE 04 · HÀNH ĐỘNG NGAY CHO ĐỘI NGŨ IB</p><span class="pg">12 / 12</span></div>
-        <h1>Kịch Bản Tư Vấn <span>4 Bước</span> &amp; Hệ Sinh Thái <span>2 Group</span></h1>
-        <div class="play-grid">
-          <div>
-            <div class="p-step"><b>B1</b><div><strong>Hỏi nhu cầu (30s):</strong> Hỏi công việc có bận không → chia sẻ giải pháp nguồn thu thứ 2 an toàn, không ăn xổi.</div></div>
-            <div class="p-step"><b>B2</b><div><strong>Gửi 2 Link Tự Chứng Minh:</strong> (1) Web cơ chế các con BOT + (2) <strong>bot-report.html</strong> (đã trừ 20% lệch + 15% phí).</div></div>
-            <div class="p-step"><b>B3</b><div><strong>Nhấn 3 Lớp Bảo Vệ:</strong> Tiền 100% trên sàn của khách · BOT có cắt lỗ đàng hoàng · Kỷ luật tách vốn trước X2.</div></div>
-            <div class="p-step" style="border-color:var(--gold-bd);"><b>B4</b><div><strong>Chốt Trải Nghiệm Cent (0 Áp Lực):</strong> Khuyên chạy thử <strong>Cent vốn nhỏ 1–2 tuần</strong> thấy hiểu &amp; yên tâm mới lên USD.</div></div>
+        <div class="top"><p class="tag">PHẦN 3 · CHIẾN LƯỢC MARKETING CUỐI NĂM</p><span class="pg">11 / 12</span></div>
+        <h1>Phễu MKT Cuối Năm: <span>Không Quảng Cáo BOT Công Khai</span></h1>
+        <div class="funnel-box">
+          <div class="f-tier f-t1">
+            <div class="f-badge">TẦNG 1<br>CÔNG KHAI</div>
+            <div class="f-txt"><strong>FB · TikTok · Zalo · YouTube — Chủ đề "Nguồn Thu Thứ 2 Cuối Năm"</strong><small>Chạm nỗi đau phụ thuộc 1 nguồn thu &amp; tài chính dịp Tết → CTA mềm kéo về nhóm kín (0% nhắc BOT).</small></div>
           </div>
-          <div style="display:flex;flex-direction:column;gap:1.1cqw;">
-            <div class="stat-box gold" style="flex:1;">
-              <small>Group 1 · Người Bận Rộn</small>
-              <strong style="font-size:1.55cqw;">🤖 NHÀ GA VÀNG | BOT TRADING</strong>
-              <span>5 Topic chuẩn: Thông báo · <strong>1 bài Mindset/ngày</strong> (khóa chat) · Hướng dẫn A–Z · Khu Cent · Khu USD Pro (tự xóa 7 ngày).</span>
-            </div>
-            <div class="stat-box" style="flex:1;">
-              <small>Group 2 · Học Nghề Chủ Động</small>
-              <strong style="font-size:1.55cqw;color:#fff;">🚂 NHÀ GA VÀNG | VIP TRADING</strong>
-              <span>6 Topic + <strong>NextGen Academy</strong>: Khóa học bài bản, chữa bài tập &amp; rèn nhật ký kỷ luật để tự đứng vững.</span>
-            </div>
+          <div class="f-down">▼</div>
+          <div class="f-tier f-t2">
+            <div class="f-badge">TẦNG 2<br>PHỄU KÍN</div>
+            <div class="f-txt"><strong>Làm ấm 5 ngày — Minh bạch Cơ chế &amp; Nhật ký từng ngày</strong><small>Chỉ chia sẻ Web cơ chế BOT + bot-report.html trong nhóm kín → Mời test Cent vốn nhỏ.</small></div>
+          </div>
+          <div class="f-down">▼</div>
+          <div class="f-tier f-t3">
+            <div class="f-badge">TẦNG 3<br>NHÀ CHÍNH</div>
+            <div class="f-txt"><strong>2 Group Telegram Chính Thức (Duyệt Mini App 24/7)</strong><small>🤖 BOT TRADING (Cent → Mindset → USD Pro) &amp; 🚂 VIP TRADING (NextGen Academy).</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 3 · CHIẾN LƯỢC PHỄU MKT CUỐI NĂM</span><span>11 / 12</span></div>
+    </section>
+
+    <!-- SLIDE 12: PART 3 - 4 CONTENT PILLARS + 5-DAY WARMUP -->
+    <section class="slide" data-title="12 · Phần 3: 4 tuyến nội dung & Timeline 5 ngày làm ấm">
+      <div class="pad">
+        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">12 / 12</span></div>
+        <h1>4 Tuyến Nội Dung <span>Kéo Phễu</span> &amp; Lộ Trình <span>5 Ngày Làm Ấm</span></h1>
+        <div class="mkt-split">
+          <div class="mkt-4">
+            <div class="mkt-card"><h3>01 · Nỗi Đau 1 Nguồn Thu</h3><p>Cuối năm chi tiêu tăng, lương đứng yên, không có thêm 4 tiếng/ngày → kéo về nhóm kín tìm giải pháp.</p></div>
+            <div class="mkt-card"><h3>02 · Tư Duy Bảo Toàn Vốn</h3><p>Chia sẻ cách hạ dần tỷ trọng rủi ro qua từng tuần — lọc đúng người có tư duy kỷ luật.</p></div>
+            <div class="mkt-card"><h3>03 · Cộng Đồng Tử Tế</h3><p>Hậu trường đọc 1 bài Mindset/ngày, ẩn SĐT, duyệt từng người nghiêm túc, không spam.</p></div>
+            <div class="mkt-card"><h3>04 · Câu Chuyện Thật IB</h3><p>Kể trải nghiệm bản thân bớt áp lực tâm lý khi có quy trình rõ ràng, ngủ ngon mỗi tối.</p></div>
+          </div>
+          <div class="strip-5">
+            <div class="s5-item"><b>NGÀY 1 · TRIẾT LÝ</b>Không cam kết lãi, kỷ luật vốn số 1.</div>
+            <div class="s5-item"><b>NGÀY 2 · CƠ CHẾ</b>Gửi Web giải thích các con BOT.</div>
+            <div class="s5-item"><b>NGÀY 3 · SỐ LIỆU</b>Gửi bot-report.html bảo thủ.</div>
+            <div class="s5-item"><b>NGÀY 4 · TEST CENT</b>Trải nghiệm Cent vốn nhỏ 1–2 tuần.</div>
+            <div class="s5-item"><b>NGÀY 5 · VÀO NHÓM</b>Đăng ký Mini App vào BOT TRADING.</div>
           </div>
         </div>
       </div>
@@ -588,7 +551,6 @@
 
   </div>
 
-  <!-- Controls -->
   <div class="controls">
     <button class="cbtn" onclick="toggleDrawer()">☰ Mục lục</button>
     <button class="cbtn" onclick="go(cur - 1)">← Trước</button>
