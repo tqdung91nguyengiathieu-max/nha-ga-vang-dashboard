@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đào Tạo Đội Ngũ IB · Chiến Lược Nguồn Thu Thứ 2 & Hệ Thống BOT — Nhà Ga Vàng</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg-outer: #0c0e10;
+      --bg-slide: #141517;
+      --card: #1c1d20;
+      --card-bd: #35373b;
+      --gold: #f5b928;
+      --gold-bd: #c99b2c;
+      --gold-badge-bg: #2c2414;
+      --gold-badge-bd: #8c6d27;
+      --text: #f4f1ea;
+      --text-dim: #d6d3c9;
+      --muted: #a8a69e;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg-outer);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    .stage {
+      width: 100vw;
+      height: 100dvh;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      position: relative;
+      width: min(98vw, 174dvh);
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      overflow: hidden;
+      border: 2px solid var(--gold-bd);
+      border-radius: 2.4% / 4.2%;
+      background:
+        radial-gradient(ellipse at 88% 12%, rgba(245, 185, 40, 0.08), transparent 45%),
+        var(--bg-slide);
+      color: var(--text);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+    }
+    .slide.active { display: block; animation: fadeIn .22s ease; }
+    @keyframes fadeIn { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    /* Shared layout zones matching KOC Tài Chính Số */
+    .pad { position: absolute; inset: 7% 5.6% 7.5%; display: flex; flex-direction: column; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4cqw; }
+    .module-tag {
+      margin: 0;
+      font: 700 1.15cqw/1.2 Consolas, monospace;
+      letter-spacing: .09em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .slide-num {
+      font: 700 1.05cqw/1 Consolas, monospace;
+      color: var(--muted);
+      letter-spacing: .06em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 4.1cqw;
+      line-height: 1.14;
+      letter-spacing: -.03em;
+      font-weight: 750;
+      color: var(--text);
+    }
+    h1 span { color: var(--gold); }
+    .intro {
+      margin: 1.5cqw 0 0;
+      padding: .35cqw 0 .35cqw 1.8cqw;
+      border-left: .3cqw solid var(--gold);
+      font: italic 1.72cqw/1.42 "Segoe UI", Arial, sans-serif;
+      color: #edeae1;
+      max-width: 92%;
+    }
+    .sec-label {
+      margin: 2.1cqw 0 1cqw;
+      font: 700 1.06cqw/1.2 Consolas, monospace;
+      letter-spacing: .09em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* KOC-style cards & badges */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1cqw; }
+
+    .card {
+      padding: 1.4cqw 1.55cqw;
+      border-radius: .85cqw;
+      background: var(--card);
+      border: .11cqw solid var(--card-bd);
+    }
+    .card.gold-card {
+      background: linear-gradient(155deg, rgba(245, 185, 40, 0.13), var(--card) 60%);
+      border-color: rgba(201, 155, 44, 0.65);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: .9cqw;
+      margin-bottom: .75cqw;
+    }
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 3.1cqw;
+      height: 2.25cqw;
+      padding: 0 .6cqw;
+      border-radius: .45cqw;
+      background: var(--gold-badge-bg);
+      border: .1cqw solid var(--gold-badge-bd);
+      color: #f6c038;
+      font: 700 1.12cqw/1 Consolas, monospace;
+      flex: none;
+    }
+    .card-title {
+      font-size: 1.45cqw;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .card-body {
+      margin: 0;
+      font-size: 1.24cqw;
+      line-height: 1.48;
+      color: var(--text-dim);
+    }
+    .card-body strong { color: var(--gold); font-weight: 700; }
+
+    /* Cover Slide */
+    .cover-bg {
+      background:
+        radial-gradient(circle at 80% 42%, rgba(245, 185, 40, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(201, 155, 44, 0.12), transparent 42%),
+        linear-gradient(135deg, #0b1118 0%, #141517 58%, #1b170e 100%);
+    }
+    .cover-wrap {
+      position: absolute;
+      inset: 8% 6% 7%;
+      display: grid;
+      grid-template-columns: 1.38fr .82fr;
+      gap: 3cqw;
+      align-items: center;
+    }
+    .cover-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .95cqw;
+      margin: 2.6cqw 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .cover-pills li {
+      display: flex;
+      align-items: center;
+      gap: .8cqw;
+      padding: .75cqw 1.1cqw;
+      border: 1px solid #b88b43;
+      border-radius: 2.2cqw;
+      background: linear-gradient(125deg, #1b222cf5, #111419f5 70%);
+      font-size: 1.22cqw;
+      font-weight: 600;
+      color: #fff3d6;
+    }
+    .dot-gold {
+      width: 1.9cqw;
+      height: 1.9cqw;
+      border-radius: 50%;
+      border: 1px solid #c1954d;
+      display: grid;
+      place-items: center;
+      color: #f4c668;
+      font-size: 1cqw;
+      flex: none;
+    }
+    .cover-right {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.8cqw;
+    }
+    .cover-logo {
+      width: 21cqw;
+      height: 21cqw;
+      border-radius: 50%;
+      padding: .45cqw;
+      background: linear-gradient(135deg, #fde68a, #c99b2c, #6e4e08);
+      box-shadow: 0 0 4.5cqw rgba(245, 185, 40, 0.28);
+    }
+    .cover-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+    .trainer-box {
+      padding: .65cqw 1.5cqw .75cqw;
+      border-left: .22cqw solid #edc775;
+      background: linear-gradient(90deg, #1f1b12f0, #14151799);
+      text-align: left;
+      width: 21cqw;
+    }
+    .trainer-box small {
+      display: block;
+      color: #edc775;
+      font: 700 .88cqw/1.2 Consolas, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: .25cqw;
+    }
+    .trainer-box strong { font-size: 1.75cqw; color: #fff6e0; }
+
+    /* Funnel Flow */
+    .funnel-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 1.1cqw;
+      align-items: stretch;
+      margin-top: 1.6cqw;
+      flex: 1;
+    }
+    .arrow {
+      display: grid;
+      place-items: center;
+      font-size: 2.6cqw;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .step-list { margin: .8cqw 0 0; padding-left: 1.4cqw; font-size: 1.22cqw; line-height: 1.58; color: var(--text-dim); }
+    .step-list li { margin-bottom: .35cqw; }
+
+    /* KPI / Stat boxes */
+    .stat-big { font-size: 2.85cqw; font-weight: 800; color: var(--green); line-height: 1.1; margin: .4cqw 0; }
+    .stat-big.gold { color: var(--gold); }
+    .quote-box {
+      padding: 1.1cqw 1.4cqw;
+      border-radius: .75cqw;
+      background: #1a1b1f;
+      border-left: .28cqw solid var(--gold);
+      font-size: 1.22cqw;
+      line-height: 1.5;
+      color: #efeae0;
+    }
+    .footer-brand {
+      position: absolute;
+      left: 5.6%;
+      right: 5.6%;
+      bottom: 3.1%;
+      display: flex;
+      justify-content: space-between;
+      font: 600 .95cqw/1 Consolas, monospace;
+      color: #7c7a72;
+      letter-spacing: .05em;
+    }
+
+    /* Controls (auto-dimmed during presentation) */
+    .controls {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 21, 23, 0.9);
+      border: 1px solid rgba(201, 155, 44, 0.45);
+      backdrop-filter: blur(8px);
+      z-index: 50;
+      opacity: .35;
+      transition: opacity .2s ease;
+    }
+    .controls:hover { opacity: 1; }
+    .ctrl-btn {
+      border: none;
+      background: #24262b;
+      color: #f4f1ea;
+      font: 600 12px/1 "Segoe UI", sans-serif;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover { background: var(--gold); color: #111; }
+    .ctrl-info { font: 700 12px/1 Consolas, monospace; color: var(--gold); padding: 0 6px; }
+
+    /* Quick Slide Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 310px;
+      background: #121316f7;
+      border-right: 1px solid var(--gold-bd);
+      padding: 18px 14px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform .22s ease;
+      z-index: 60;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 { margin: 0 0 12px; font: 700 12px/1.2 Consolas, monospace; color: var(--gold); letter-spacing: .08em; }
+    .drawer button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #d6d3c9;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font: 500 13px/1.35 "Segoe UI", sans-serif;
+      cursor: pointer;
+      margin-bottom: 4px;
+    }
+    .drawer button:hover, .drawer button.active {
+      background: #242016;
+      border-color: var(--gold-badge-bd);
+      color: #fff;
+    }
+
+    @media print {
+      body { overflow: visible; background: #000; }
+      .controls, .drawer { display: none !important; }
+      .stage { display: block; height: auto; }
+      .slide { display: block !important; width: 100vw; margin: 0 auto 12px; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+  <aside id="drawer" class="drawer">
+    <h3>MỤC LỤC 16 SLIDE ĐÀO TẠO</h3>
+    <div id="drawer-list"></div>
+  </aside>
+
+  <div class="stage">
+
+    <!-- SLIDE 01: COVER -->
+    <section class="slide cover-bg active" data-title="01 · Bìa chương trình">
+      <div class="cover-wrap">
+        <div>
+          <p class="module-tag" style="margin-bottom:1.2cqw;">ĐÀO TẠO NỘI BỘ ĐỘI NGŨ IB · NHÀ GA VÀNG</p>
+          <h1 style="font-size:4.4cqw;">Chiến Lược <span>Nguồn Thu Thứ 2</span><br>&amp; Cẩm Nang Tư Vấn Hệ Thống BOT</h1>
+          <p class="intro" style="margin-top:1.8cqw;">Quy trình chuẩn hóa để mọi thành viên trong đội ngũ đều chia sẻ bài bản, tử tế, đúng pháp lý — không quảng cáo đại trà, để công cụ tự chứng minh.</p>
+          <ul class="cover-pills">
+            <li><span class="dot-gold">01</span>Không quảng cáo BOT công khai</li>
+            <li><span class="dot-gold">02</span>Phễu kín làm ấm 5 ngày</li>
+            <li><span class="dot-gold">03</span>Quản trị rủi ro tách bảo toàn</li>
+            <li><span class="dot-gold">04</span>Kịch bản IB cầm tay chỉ việc</li>
+          </ul>
+        </div>
+        <div class="cover-right">
+          <div class="cover-logo"><img src="/assets/logo_3d_emblem.jpg" alt="Nhà Ga Vàng" /></div>
+          <div class="trainer-box">
+            <small>Trainer · Founder</small>
+            <strong>Trương Quốc Dũng</strong>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 02: OVERVIEW -->
+    <section class="slide" data-title="02 · Tổng quan chương trình">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MỞ ĐẦU</p><span class="slide-num">02 / 16</span></div>
+        <h1>Giới Thiệu Tổng Quan<br>&amp; <span>Mục Tiêu Buổi Đào Tạo</span></h1>
+        <p class="intro">Biến kết quả vận hành thực tế của hệ thống BOT thành một quy trình kinh doanh bền vững — giúp cả anh em IB mới cũng tư vấn tự tin và chuyên nghiệp.</p>
+        <p class="sec-label">4 MODULE CHÍNH TRONG BUỔI NÀY</p>
+        <div class="grid-4" style="flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">M01</span><div class="card-title">Phễu Nguồn Thu Thứ 2</div></div>
+            <p class="card-body">Truyền thông công khai <strong>không nhắc BOT</strong>, kéo về nhóm phễu kín rồi mới chia sẻ kết quả.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">M02</span><div class="card-title">Kế Hoạch Khách Hàng</div></div>
+            <p class="card-body">Cơ chế vận hành các con BOT, dữ liệu thống kê bảo thủ &amp; ý nghĩa 2 Group Telegram.</p>
+          </div>
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">M03</span><div class="card-title">Quản Trị Rủi Ro Qua Bão</div></div>
+            <p class="card-body">Kỷ luật <strong>tách vốn trước — tăng tỷ trọng sau X2</strong>, bảo vệ khách nhiều giai đoạn &amp; xử lý khủng hoảng.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">M04</span><div class="card-title">Kịch Bản Tư Vấn IB</div></div>
+            <p class="card-body">Quy trình 4 bước đọc sẵn cho IB mới + bộ 4 câu trả lời chuẩn khi khách hỏi khó.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>NHÀ GA VÀNG · ĐÀO TẠO ĐỘI NGŨ IB</span><span>02 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 03: WHY NO PUBLIC BOT ADS -->
+    <section class="slide" data-title="03 · Vì sao không quảng cáo BOT công khai">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 01 · CHIẾN LƯỢC MARKETING</p><span class="slide-num">03 / 16</span></div>
+        <h1>Nguyên Tắc Vàng:<br><span>Không Quảng Cáo BOT Công Khai</span></h1>
+        <p class="intro">Đi ngược đám đông ồn ào ngoài thị trường — giữ vị thế chọn lọc, chỉ chia sẻ riêng cho người thực sự có nhu cầu trong nhóm phễu kín.</p>
+        <div class="grid-3" style="margin-top:2.2cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">1.1</span><div class="card-title">Bảo Vệ Uy Tín Thương Hiệu</div></div>
+            <p class="card-body">Thị trường có quá nhiều dự án quảng cáo BOT thổi phồng. Không đăng công khai giúp Nhà Ga Vàng giữ trọn hình ảnh <strong>tử tế, thực chất và khác biệt</strong>.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">1.2</span><div class="card-title">An Toàn Pháp Lý Tuyệt Đối</div></div>
+            <p class="card-body">Tuyệt đối không dùng từ ngữ nhạy cảm, không kêu gọi đầu tư hay cam kết lợi nhuận trên mạng xã hội mở. Bảo vệ an toàn dài hạn cho cả đội ngũ.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">1.3</span><div class="card-title">Lọc Đúng Tệp Khách Nghiêm Túc</div></div>
+            <p class="card-body">Người bước vào từ nhu cầu <strong>nguồn thu thứ 2 &amp; kỷ luật vốn</strong> sẽ đồng hành lâu dài, ít tâm lý ăn xổi và tôn trọng nội quy cộng đồng.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 01 · CHIẾN LƯỢC MARKETING</span><span>03 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 04: 3-TIER FUNNEL -->
+    <section class="slide" data-title="04 · Sơ đồ phễu chuyển đổi 3 tầng">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 01 · CHIẾN LƯỢC MARKETING</p><span class="slide-num">04 / 16</span></div>
+        <h1>Sơ Đồ Phễu Chuyển Đổi <span>3 Tầng Chuẩn Hóa</span></h1>
+        <div class="funnel-row">
+          <div class="card">
+            <div class="card-head"><span class="badge">TẦNG 1</span><div class="card-title">Truyền Thông Công Khai</div></div>
+            <p class="card-body"><strong>Kênh:</strong> FB cá nhân, TikTok, Reels, Zalo, YouTube.</p>
+            <ul class="step-list">
+              <li>Chủ đề: <strong>Nguồn thu thứ 2</strong> cho người đi làm bận rộn.</li>
+              <li>Chia sẻ tư duy quản trị tài chính &amp; kỷ luật vốn.</li>
+              <li><strong>KHÔNG</strong> nhắc chữ "BOT" hay khoe lãi phản cảm.</li>
+              <li>CTA mềm: Mời vào nhóm phễu kín xem lộ trình.</li>
+            </ul>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">TẦNG 2</span><div class="card-title">Nhóm Phễu Kín (3–5 Ngày)</div></div>
+            <p class="card-body"><strong>Mục tiêu:</strong> Làm ấm, gỡ nghi ngờ &amp; minh bạch bằng dữ liệu.</p>
+            <ul class="step-list">
+              <li>Gửi <strong>Website cơ chế vận hành BOT</strong>.</li>
+              <li>Gửi <strong>Nhật ký từng ngày</strong> (đã trừ hao 20% + 15% phí).</li>
+              <li>Giải thích kỷ luật <strong>tách bảo toàn cuối tuần</strong>.</li>
+              <li>Mời trải nghiệm bằng tài khoản <strong>Cent vốn nhỏ</strong>.</li>
+            </ul>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card">
+            <div class="card-head"><span class="badge">TẦNG 3</span><div class="card-title">2 Group Chính Thức Telegram</div></div>
+            <p class="card-body"><strong>Duyệt 100% qua Mini App BQL:</strong></p>
+            <ul class="step-list">
+              <li><strong>🤖 BOT TRADING:</strong> Bắt đầu Khu Cent → Đọc 1 bài Mindset/ngày → Nâng lên USD Pro.</li>
+              <li><strong>🚂 VIP TRADING:</strong> Học nghề giao dịch chủ động (NextGen Academy).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 01 · CHIẾN LƯỢC MARKETING</span><span>04 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 05: 4 CONTENT PILLARS -->
+    <section class="slide" data-title="05 · 4 tuyến nội dung nguồn thu thứ 2">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 01 · NỘI DUNG KÉO PHỄU</p><span class="slide-num">05 / 16</span></div>
+        <h1>4 Tuyến Nội Dung <span>Nguồn Thu Thứ 2</span> Cho Đội Ngũ IB</h1>
+        <p class="intro">Đăng đều đặn 3–4 bài/tuần trên trang cá nhân để người lạ tự nhắn tin xin vào nhóm phễu — chấm dứt cảnh đi inbox mời chào.</p>
+        <div class="grid-2" style="margin-top:1.8cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">01</span><div class="card-title">Nỗi Đau Phụ Thuộc 1 Nguồn Thu</div></div>
+            <p class="card-body">Đánh trúng tâm lý người đi làm/chủ kinh doanh: lương đứng yên, không có thêm 4 tiếng/ngày để làm thêm.<br><strong>CTA:</strong> *"Nhắn mình gửi vé vào nhóm kín xem cách xây nguồn thu dự phòng bài bản."*</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">02</span><div class="card-title">Tư Duy Quản Trị Rủi Ro &amp; Bảo Toàn Vốn</div></div>
+            <p class="card-body">Vì sao 90% người mới mất tiền? Vì đánh theo cảm xúc và không có kỷ luật tách bảo toàn định kỳ.<br><strong>CTA:</strong> *"Ai muốn xem mô hình hạ dần tỷ trọng rủi ro theo từng tuần thì inbox mình."*</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">03</span><div class="card-title">Hậu Trường Cộng Đồng Tử Tế</div></div>
+            <p class="card-body">Chia sẻ thói quen đọc <strong>1 bài Mindset mỗi ngày</strong>, tinh thần đồng hành như người nhà, duyệt từng người nghiêm túc, nói không với lôi kéo.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">04</span><div class="card-title">Câu Chuyện Trải Nghiệm Thật Của IB</div></div>
+            <p class="card-body">Kể hành trình cá nhân từ mông lung đến khi có kỷ luật quản trị vốn rõ ràng, tâm lý nhẹ nhàng và ngủ ngon hơn mỗi tối.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 01 · NỘI DUNG KÉO PHỄU</span><span>05 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 06: 5-DAY WARMUP -->
+    <section class="slide" data-title="06 · Kịch bản làm ấm 5 ngày trong nhóm phễu">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 01 · CHUYỂN ĐỔI TRONG PHỄU KÍN</p><span class="slide-num">06 / 16</span></div>
+        <h1>Kịch Bản Làm Ấm <span>5 Ngày Trong Nhóm Phễu</span></h1>
+        <p class="intro">Không bán ngay ngày đầu tiên — dẫn dắt khách từ Hiểu Tư Duy → Xem Cơ Chế → Kiểm Chứng Số Liệu → Tự Nguyện Trải Nghiệm.</p>
+        <div class="grid-5" style="margin-top:2cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">N1</span></div>
+            <div class="card-title" style="margin-bottom:.6cqw;">Triết Lý Đúng</div>
+            <p class="card-body">Chào mừng, nêu rõ nguyên tắc Nhà Ga Vàng: không phím kèo ăn xổi, không cam kết lợi nhuận, kỷ luật vốn số 1.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">N2</span></div>
+            <div class="card-title" style="margin-bottom:.6cqw;">Cơ Chế BOT</div>
+            <p class="card-body">Gửi <strong>Website kỹ thuật</strong> giải thích hệ thống gồm những con BOT nào, mỗi con chạy theo nguyên lý gì.</p>
+          </div>
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">N3</span></div>
+            <div class="card-title" style="margin-bottom:.6cqw;">Nhật Ký Thật</div>
+            <p class="card-body">Gửi link <strong>bot-report.html</strong> — nhấn mạnh đã trừ hao 20% sai số + 15% phí vận hành.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">N4</span></div>
+            <div class="card-title" style="margin-bottom:.6cqw;">Trải Nghiệm Cent</div>
+            <p class="card-body">Hướng dẫn bắt đầu bằng <strong>tài khoản Cent vốn nhỏ</strong> để tự kiểm chứng, tuyệt đối không giục nạp lớn.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">N5</span></div>
+            <div class="card-title" style="margin-bottom:.6cqw;">Vào Nhà Chính</div>
+            <p class="card-body">Mời người nghiêm túc đăng ký vào <strong>🤖 BOT TRADING</strong> qua cổng duyệt Mini App 4 mục.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 01 · CHUYỂN ĐỔI TRONG PHỄU KÍN</span><span>06 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 07: CLIENT PLAN & 3 RISK LAYERS -->
+    <section class="slide" data-title="07 · Kế hoạch sản phẩm & 3 lớp kiểm soát rủi ro">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 02 · BẢN KẾ HOẠCH CHO KHÁCH HÀNG</p><span class="slide-num">07 / 16</span></div>
+        <h1>Cơ Chế Vận Hành &amp; <span>3 Lớp Kiểm Soát Rủi Ro</span></h1>
+        <p class="intro">Khách hàng chỉ thật sự yên tâm khi họ hiểu rõ tiền nằm ở đâu, hệ thống chạy bằng những con BOT nào và rủi ro được khống chế ra sao.</p>
+        <div class="grid-3" style="margin-top:2cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">LỚP 1</span><div class="card-title">Minh Bạch Cơ Chế &amp; Tài Khoản</div></div>
+            <p class="card-body">Khách tự xem cấu trúc các con BOT thành phần trên <strong>Website vận hành riêng</strong>. Tài khoản 100% đứng tên khách trên sàn — <strong>không ủy thác, không giữ tiền</strong>.</p>
+          </div>
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">LỚP 2</span><div class="card-title">Phân Bổ Tỷ Trọng Chuẩn</div></div>
+            <p class="card-body">Không đánh quá sức:<br>• Vốn mẫu <strong>$1,000</strong> → Tỷ trọng <strong>25%</strong>.<br>• Vốn mẫu <strong>$3,000+</strong> → Tỷ trọng <strong>50%</strong>.<br>Tuân thủ cảnh báo tin mạnh tại Topic 01.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">LỚP 3</span><div class="card-title">Kỷ Luật Chốt Kỳ &amp; Tách Bảo Toàn</div></div>
+            <p class="card-body">Cuối mỗi tuần tách bảo toàn biên độ tích lũy sang ví riêng → <strong>hạ dần vùng vốn chịu rủi ro (Net Exposure)</strong> qua từng tuần, đi đường dài tâm lý nhẹ nhàng.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 02 · BẢN KẾ HOẠCH CHO KHÁCH HÀNG</span><span>07 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 08: REAL CONSERVATIVE STATS -->
+    <section class="slide" data-title="08 · Số liệu thống kê bảo thủ 2 tuần đầu">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 02 · MINH BẠCH DỮ LIỆU THỰC TẾ</p><span class="slide-num">08 / 16</span></div>
+        <h1>Nhật Ký Thống Kê <span>Bảo Thủ 2 Tuần Đầu</span> (14/12 – 24/12)</h1>
+        <p class="intro">Công thức bảo thủ: Dữ liệu Master × 80% (trừ hao 20% sai số khớp lệnh) × Tỷ trọng vốn × 85% (sau 15% chi phí vận hành). Ghi nhận 9/9 phiên dương.</p>
+        <div class="grid-2" style="margin-top:2cqw; flex:1;">
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">GÓI 1</span><div class="card-title">Vốn Tham Chiếu $1,000 · Tỷ Trọng 25%</div></div>
+            <div class="stat-big">+$660.81 <span style="font-size:1.5cqw;color:#d1fae5;">(+66.08%)</span></div>
+            <ul class="step-list">
+              <li>Chốt kỳ Tuần 1 (14/12 – 18/12): <strong>+$437.59</strong> → Vùng rủi ro còn <strong>56.2%</strong></li>
+              <li>Chốt kỳ Tuần 2 (21/12 – 24/12): <strong>+$223.21</strong></li>
+              <li>Vùng vốn chịu rủi ro sau 2 tuần: hạ còn <strong>$339.19 (33.9%)</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">GÓI 2</span><div class="card-title">Vốn Tham Chiếu $3,000+ · Tỷ Trọng 50%</div></div>
+            <div class="stat-big gold">+$1,321.61 <span style="font-size:1.5cqw;color:#fde68a;">(+44.05%)</span></div>
+            <ul class="step-list">
+              <li>Chốt kỳ Tuần 1 (14/12 – 18/12): <strong>+$875.19</strong> → Vùng rủi ro còn <strong>70.8%</strong></li>
+              <li>Chốt kỳ Tuần 2 (21/12 – 24/12): <strong>+$446.42</strong></li>
+              <li>Vùng vốn chịu rủi ro sau 2 tuần: hạ còn <strong>$1,678.39 (55.9%)</strong></li>
+            </ul>
+          </div>
+        </div>
+        <p style="margin:1.2cqw 0 0;font:600 1.12cqw/1.3 Consolas,monospace;color:var(--muted);">Link xem từng ô theo ngày nhiều tháng: <span style="color:var(--gold);">nha-ga-vang-dashboard.vercel.app/bot-report.html</span></p>
+      </div>
+      <div class="footer-brand"><span>MODULE 02 · HIỆU SUẤT QUÁ KHỨ KHÔNG ĐẢM BẢO TƯƠNG LAI (DYOR)</span><span>08 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 09: 2 GROUPS PURPOSE & JOURNEY -->
+    <section class="slide" data-title="09 · Lý do 2 Group Telegram & Lộ trình trải nghiệm">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 02 · HỆ SINH THÁI CỘNG ĐỒNG</p><span class="slide-num">09 / 16</span></div>
+        <h1>Lý Do Vận Hành <span>2 Group Telegram</span> &amp; Lộ Trình Trải Nghiệm</h1>
+        <div class="grid-2" style="margin-top:1.8cqw; flex:1;">
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">GROUP 1</span><div class="card-title">🤖 NHÀ GA VÀNG | BOT TRADING (5 Topic)</div></div>
+            <p class="card-body" style="margin-bottom:.7cqw;">Dành cho người bận rộn xây <strong>nguồn thu thứ 2</strong> với kỷ luật quản trị vốn:</p>
+            <ul class="step-list">
+              <li><strong>Topic 01–03 (Khóa chat):</strong> Thông báo tin mạnh, <strong>1 bài Mindset/ngày</strong> không bao giờ trôi, Hướng dẫn cài đặt A–Z.</li>
+              <li><strong>Topic 04 (Khu Cent):</strong> Trải nghiệm vốn nhỏ 1–2 tuần, làm quen nhịp BOT.</li>
+              <li><strong>Topic 05 (Khu USD Pro):</strong> Nâng cấp khi đã hiểu sâu &amp; tin tưởng (tự xóa chat sau 7 ngày giữ nhóm sạch).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">GROUP 2</span><div class="card-title">🚂 NHÀ GA VÀNG | VIP TRADING (6 Topic)</div></div>
+            <p class="card-body" style="margin-bottom:.7cqw;">Dành cho người muốn <strong>học nghề giao dịch bài bản</strong> để tự chủ lâu dài:</p>
+            <ul class="step-list">
+              <li><strong>Topic 02 ACADEMY:</strong> Kết nối trực tiếp hệ thống bài giảng NextGen Academy (bấm 1 chạm là học).</li>
+              <li><strong>Topic 03–05:</strong> Chữa bài tập thực chiến, phân tích thị trường &amp; rèn nhật ký kỷ luật.</li>
+              <li><strong>Điểm chung cả 2 nhóm:</strong> Ẩn SĐT, duyệt đầu vào Mini App 24/7, chống trùng mã MT Live1.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 02 · HỆ SINH THÁI 2 GROUP TELEGRAM</span><span>09 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 10: REAL BOT RISK & THE DEADLIEST X2 TRAP -->
+    <section class="slide" data-title="10 · Bản chất rủi ro BOT & Cái bẫy nguy hiểm nhất ở mốc X2">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 03 · HỆ THỐNG QUẢN TRỊ RỦI RO</p><span class="slide-num">10 / 16</span></div>
+        <h1>Cái Bẫy Nguy Hiểm Nhất:<br><span>Bơm Tiền Thịt Đỉnh Chu Kỳ (Mốc X2)</span></h1>
+        <p class="intro">BOT của Nhà Ga Vàng có cơ chế cắt lỗ đàng hoàng (nếu xấu là chuỗi âm nhiều ngày chứ không cháy 1 đêm) — nhưng khách hàng vẫn có thể thua nặng nếu rơi vào cái bẫy tâm lý dưới đây!</p>
+        <div class="grid-2" style="margin-top:1.9cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge" style="color:var(--green);border-color:rgba(52,211,153,.5);">THỰC TẾ</span><div class="card-title">Lợi Thế Lớn Của BOT Có Cắt Lỗ</div></div>
+            <ul class="step-list">
+              <li>Không gồng lỗ mù quáng, <strong>không cháy đột tử trong 1 đêm</strong>.</li>
+              <li>Nếu gặp pha thị trường nhiễu, hệ thống chỉ ghi nhận <strong>chuỗi phiên âm có kiểm soát</strong> → Ban Quản Lý có đủ thời gian cảnh báo &amp; ngắt cầu dao.</li>
+              <li>Vốn ban đầu của khách đã tách bảo toàn hoàn toàn <strong>không bao giờ bị mất sạch</strong>.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-color:rgba(248,113,113,.5);background:linear-gradient(155deg,rgba(248,113,113,.12),var(--card) 58%);">
+            <div class="card-head"><span class="badge" style="color:var(--red);border-color:rgba(248,113,113,.55);background:#2c1414;">CÁI BẪY</span><div class="card-title">Khách Chết Vì Tự Ý Bơm Thêm Tiền Mới!</div></div>
+            <ul class="step-list">
+              <li>Khách vào $1,000 → chạy mượt 3 tuần gần <strong>X2</strong> → bắt đầu <strong>hưng phấn, chủ quan</strong>.</li>
+              <li>Thay vì giữ kỷ luật, khách <strong>tự ý bơm thêm $5,000–$10,000 tiền thịt mới</strong> hoặc đánh lãi suất kép gấp đôi đúng lúc chu kỳ thị trường sắp đổi pha!</li>
+              <li><strong>Kết cục:</strong> Không chết vì $1,000 ban đầu — mà <strong>chết vì khoản tiền mới bơm vào ở đỉnh hưng phấn</strong>!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 03 · NHẬN DIỆN CÁI BẪY NGUY HIỂM NHẤT</span><span>10 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 11: LAYER 2 — TÁCH VỐN TRƯỚC, CHẶN BẪY BƠM TIỀN ĐỈNH -->
+    <section class="slide" data-title="11 · Kỷ luật Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 03 · KỶ LUẬT CỐT LÕI CHO KHÁCH HÀNG &amp; IB</p><span class="slide-num">11 / 16</span></div>
+        <h1>Kỷ Luật <span>"Tách Vốn Trước — Chặn Bẫy Bơm Tiền Đỉnh"</span></h1>
+        <p class="intro">Nhiệm vụ số 1 của đội ngũ IB không phải là giục khách nạp thêm — mà là giữ chặt 3 luật thép này để bảo vệ vốn gốc và niềm tin dài lâu!</p>
+        <div class="grid-3" style="margin-top:1.9cqw; flex:1;">
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">LUẬT 1</span><div class="card-title">GĐ1 (0%→100% Gốc): CẤM Lãi Suất Kép</div></div>
+            <p class="card-body">IB bám sát nhắc khách <strong>Chốt kỳ &amp; Tách bảo toàn hàng tuần</strong> về ví riêng cho tới khi khóa đủ <strong>100% vốn gốc</strong> ngoài sàn. Tuyệt đối không tăng tỷ trọng trong giai đoạn này.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">LUẬT 2</span><div class="card-title">Sau Mốc X2: Mở Nhẹ Trên Phần Lãi Dư</div></div>
+            <p class="card-body">Khi đã khóa chặt 100% vốn gốc ngoài sàn, mới cho mở nhẹ dùng <strong>30–50% biên độ dư mới phát sinh</strong> để tăng tỷ trọng (hoặc tách tài khoản phụ). <strong>Không bao giờ nạp ngược vốn gốc quay lại sàn!</strong></p>
+          </div>
+          <div class="card" style="border-color:rgba(245,185,40,.55);">
+            <div class="card-head"><span class="badge">LUẬT 3</span><div class="card-title">Chặn Bẫy Bơm Tiền Thịt Mới</div></div>
+            <p class="card-body">Nếu khách muốn nạp thêm tiền thịt (VD: thêm $5,000), <strong>BẮT BUỘC coi khoản mới đó là một chu kỳ GĐ1 mới</strong> — áp dụng lại kỷ luật tách gốc từ đầu, không gộp đánh tỷ trọng cao ngay!</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 03 · KỶ LUẬT TÁCH VỐN &amp; CHẶN BẪY BƠM TIỀN ĐỈNH</span><span>11 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 12: 3-TIER CIRCUIT BREAKER -->
+    <section class="slide" data-title="12 · Cầu dao 3 cấp độ bảo vệ cộng đồng đa giai đoạn">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 03 · CẦU DAO BẢO VỆ HỆ THỐNG</p><span class="slide-num">12 / 16</span></div>
+        <h1>Cầu Dao <span>3 Cấp Độ</span> — Chặn Đứng Chuỗi Âm Kéo Dài</h1>
+        <p class="intro">Tận dụng lợi thế BOT có cắt lỗ từng phiên: Ban Quản Lý chủ động hành động qua 3 mốc rõ ràng để KHÔNG AI (kể cả người mới vào) bị mất trắng 100%!</p>
+        <div class="grid-3" style="margin-top:1.9cqw; flex:1;">
+          <div class="card" style="border-color:rgba(245,185,40,.5);">
+            <div class="card-head"><span class="badge">CẤP 1</span><div class="card-title">Cảnh Báo (-15% / 3 Ngày Âm)</div></div>
+            <p class="card-body">Thông báo minh bạch tại <strong>Topic 01</strong>: thị trường đang vào pha nhiễu kỹ thuật, BOT đang thực thi cắt lỗ. Nhắc toàn bộ khách giữ nguyên tỷ trọng, <strong>không nạp thêm tiền</strong>.</p>
+          </div>
+          <div class="card" style="border-color:rgba(251,146,60,.55);">
+            <div class="card-head"><span class="badge" style="color:#fb923c;border-color:#fb923c;">CẤP 2</span><div class="card-title">Khóa Vốn Lớn Mới (-25%)</div></div>
+            <p class="card-body"><strong>Tạm dừng cho khách mới lên tài khoản USD</strong> — người mới giai đoạn này chỉ chạy <strong>Cent</strong> quan sát. Bảo vệ trực tiếp uy tín đội ngũ IB, không đẩy khách mới vào lúc gió ngược!</p>
+          </div>
+          <div class="card" style="border-color:rgba(248,113,113,.55);background:linear-gradient(155deg,rgba(248,113,113,.1),var(--card) 58%);">
+            <div class="card-head"><span class="badge" style="color:var(--red);border-color:var(--red);background:#2c1414;">CẤP 3</span><div class="card-title">Ngắt Cầu Dao Tái Cấu Trúc (-35%)</div></div>
+            <p class="card-body"><strong>Tạm dừng toàn bộ BOT Master</strong> để khóa chắc <strong>~65% vốn còn lại</strong> cho cả người mới nhất. Kỹ thuật bình tĩnh điều chỉnh cấu trúc BOT cho pha thị trường mới rồi test lại từ Cent.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 03 · CẦU DAO 3 CẤP ĐỘ BẢO VỆ VỐN</span><span>12 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 13: COHORT SURVIVAL & CRISIS SOP -->
+    <section class="slide" data-title="13 · Sức mạnh giữ lõi cộng đồng khi đi đường dài">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 03 · SỨC MẠNH ĐỒNG HÀNH DÀI HẠN</p><span class="slide-num">13 / 16</span></div>
+        <h1>Tại Sao Cộng Đồng <span>Vẫn Đứng Vững</span> Sau Mọi Biến Động?</h1>
+        <p class="intro">Uy tín thật sự được đo bằng cách chúng ta bảo vệ khách hàng lúc thị trường xấu — không phải lúc thị trường dễ!</p>
+        <div class="grid-2" style="margin-top:2cqw; flex:1;">
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">LÕI CŨ</span><div class="card-title">Khách Đã Qua Mốc Hoàn Gốc (Chiếm Số Đông)</div></div>
+            <ul class="step-list">
+              <li>100% vốn gốc + biên độ dư đã được <strong>khóa an toàn ngoài sàn</strong> nhờ kỷ luật tách vốn hàng tuần.</li>
+              <li>Khi gặp pha điều chỉnh &amp; ngắt cầu dao: họ không mất công sức → <strong>vẫn tin tưởng ở lại đồng hành</strong> cùng đội ngũ chờ phiên bản BOT nâng cấp.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">NGƯỜI MỚI</span><div class="card-title">Khách Mới Vào Giai Đoạn Biến Động</div></div>
+            <ul class="step-list">
+              <li>Đã được <strong>minh bạch rủi ro tuyệt đối từ cửa</strong> (Miễn trừ trách nhiệm + vốn nhàn rỗi, không all-in) và được <strong>Cầu Dao Cấp 2–3</strong> bảo vệ không bao giờ mất trắng.</li>
+              <li>Thấy rõ <strong>ngày Đỏ có cắt lỗ</strong> trên <code>bot-report.html</code> → tin tưởng sự trung thực &amp; chuyên nghiệp của Nhà Ga Vàng.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 03 · SỨC MẠNH GIỮ LÕI CỘNG ĐỒNG DÀI HẠN</span><span>13 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 14: 4-STEP IB CONSULTATION SCRIPT -->
+    <section class="slide" data-title="14 · Bài tư vấn 4 bước cho đội ngũ IB">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 04 · CẨM NANG TƯ VẤN CHO IB</p><span class="slide-num">14 / 16</span></div>
+        <h1>Kịch Bản Tư Vấn <span>4 Bước Cầm Tay Chỉ Việc</span></h1>
+        <p class="intro">Dành cho cả anh em IB mới / kỹ năng chia sẻ chưa mạnh: Không cần nói dài — chỉ cần đọc đúng 4 bước và để 2 Website tự chứng minh!</p>
+        <div class="grid-2" style="margin-top:1.6cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">B1</span><div class="card-title">Mở Lời &amp; Hỏi Nhu Cầu (30s)</div></div>
+            <div class="quote-box">"Công việc chính của anh/chị có bận không? Em hỏi thật để xem có hợp không — vì bên em không làm kiểu ăn xổi, mà chia sẻ quy trình nguồn thu thứ 2 an toàn cho người bận rộn."</div>
+          </div>
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">B2</span><div class="card-title">Gửi 2 Link Tự Chứng Minh</div></div>
+            <div class="quote-box">"Anh/chị tự xem 2 link khách quan nhất: (1) Web giải thích cơ chế các con BOT, (2) Nhật ký từng ngày <strong>bot-report.html</strong> — tụi em đã chủ động trừ hao 20% sai số + 15% phí vận hành rồi."</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">B3</span><div class="card-title">Nhấn 3 Lớp Bảo Vệ</div></div>
+            <div class="quote-box">"Tiền 100% nằm trên sàn do anh/chị đứng tên; cuối mỗi tuần chốt kỳ tách bảo toàn để hạ dần rủi ro; vào nhóm có bài Mindset mỗi ngày để đi đúng tư duy."</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">B4</span><div class="card-title">Chốt Trải Nghiệm Cent (0 Áp Lực)</div></div>
+            <div class="quote-box">"Lời khuyên thật: anh/chị đừng vào vốn lớn ngay. Cứ chạy thử <strong>tài khoản Cent vốn nhỏ</strong> 1–2 tuần tự kiểm chứng thực tế trước, thấy hiểu &amp; yên tâm hẳn rồi mới tính lên USD!"</div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 04 · KỊCH BẢN TƯ VẤN CHO IB</span><span>14 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 15: OBJECTION HANDLING -->
+    <section class="slide" data-title="15 · Xử lý 4 câu hỏi khó của khách hàng">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">MODULE 04 · XỬ LÝ TỪ CHỐI CHUẨN MỰC</p><span class="slide-num">15 / 16</span></div>
+        <h1>Bộ 4 Câu Trả Lời Mẫu Khi <span>Khách Hỏi Khó</span></h1>
+        <div class="grid-2" style="margin-top:1.8cqw; flex:1;">
+          <div class="card">
+            <div class="card-head"><span class="badge">Q1</span><div class="card-title">"Chạy BOT có chắc chắn có lãi không?"</div></div>
+            <p class="card-body"><strong>Trả lời:</strong> "Không kênh tài chính nào chắc chắn 100% — ai hứa chắc chắn là nói dối. Bên em kiểm soát rủi ro bằng tỷ trọng 25–50%, lịch sử minh bạch từng ngày và kỷ luật tách bảo toàn cuối tuần."</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">Q2</span><div class="card-title">"Rủi ro lớn nhất khi tham gia là gì?"</div></div>
+            <p class="card-body"><strong>Trả lời:</strong> "Thị trường biến động mạnh và tâm lý tự tăng tỷ trọng khi thấy hiệu suất tốt. Vì vậy bên em luôn khuyên bắt đầu từ Cent để hiểu cơ chế trước và đọc bài Mindset mỗi ngày."</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">Q3</span><div class="card-title">"Tôi không biết gì về trading có dùng được?"</div></div>
+            <p class="card-body"><strong>Trả lời:</strong> "Hoàn toàn được ạ. Nhóm BOT có sẵn Topic 03 hướng dẫn cài đặt từng bước từ A–Z cực dễ, và em sẽ đồng hành hỗ trợ từ lúc mở tài khoản Cent đến khi chạy ổn định."</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">Q4</span><div class="card-title">"Tốt thế sao không quảng cáo rầm rộ?"</div></div>
+            <p class="card-body"><strong>Trả lời:</strong> "Bên em thống nhất không quảng cáo đại trà để tránh đánh đồng với mô hình lôi kéo, và để Ban Quản Lý duyệt kỹ từng thành viên — giữ môi trường sạch, hỗ trợ sát từng người."</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>MODULE 04 · XỬ LÝ TỪ CHỐI CHUẨN MỰC</span><span>15 / 16</span></div>
+    </section>
+
+    <!-- SLIDE 16: ACTION CHECKLIST -->
+    <section class="slide" data-title="16 · Checklist hành động ngay">
+      <div class="pad">
+        <div class="top-bar"><p class="module-tag">TỔNG KẾT · TRIỂN KHAI NGAY</p><span class="slide-num">16 / 16</span></div>
+        <h1>Checklist <span>4 Hành Động Ngay</span> Cho Đội Ngũ IB</h1>
+        <p class="intro">Kết quả lớn đến từ việc cả đội ngũ làm đúng 1 quy trình chuẩn, đều đặn mỗi ngày và giữ trọn sự tử tế với khách hàng.</p>
+        <div class="grid-2" style="margin-top:2cqw; flex:1;">
+          <div class="card gold-card">
+            <div class="card-head"><span class="badge">01</span><div class="card-title">Chuẩn Bị Đủ 3 Đường Link Trên Điện Thoại</div></div>
+            <p class="card-body">Lưu sẵn: (1) Web cơ chế vận hành BOT, (2) Nhật ký <strong>bot-report.html</strong>, (3) Link mời nhóm BOT qua cổng duyệt Mini App.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">02</span><div class="card-title">Lập Lịch 3 Bài Nguồn Thu Thứ 2 / Tuần</div></div>
+            <p class="card-body">Triển khai đúng 4 tuyến nội dung Slide 05 trên trang cá nhân để kéo khách tự nhiên về nhóm phễu kín.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">03</span><div class="card-title">Thực Hành Trôi Chảy Kịch Bản 4 Bước</div></div>
+            <p class="card-body">Mỗi IB tự quay/tập đọc kịch bản Slide 14 &amp; 4 câu hỏi khó Slide 15 để tư vấn tự nhiên, chân thành, không áp lực.</p>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="badge">04</span><div class="card-title">Tuân Thủ Tuyệt Đối Ngôn Từ An Toàn</div></div>
+            <p class="card-body">Dùng đúng bộ thuật ngữ quản trị vốn chuẩn mực (<em>chốt kỳ, tách bảo toàn, vùng vốn chịu rủi ro</em>) — bảo vệ uy tín Nhà Ga Vàng dài lâu.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-brand"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>16 / 16</span></div>
+    </section>
+
+  </div>
+
+  <!-- Presentation Controls -->
+  <div class="controls">
+    <button class="ctrl-btn" onclick="toggleDrawer()">☰ Mục lục</button>
+    <button class="ctrl-btn" onclick="go(cur - 1)">← Trước</button>
+    <span id="ctrl-info" class="ctrl-info">01 / 16</span>
+    <button class="ctrl-btn" onclick="go(cur + 1)">Tiếp →</button>
+    <button class="ctrl-btn" onclick="toggleFull()">⛶ Toàn màn hình (F)</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const drawer = document.getElementById("drawer");
+    const drawerList = document.getElementById("drawer-list");
+    const ctrlInfo = document.getElementById("ctrl-info");
+    let cur = 0;
+
+    function renderDrawer() {
+      drawerList.innerHTML = slides.map((s, i) => `
+        <button class="${i === cur ? "active" : ""}" onclick="go(${i}); toggleDrawer(false);">
+          ${s.dataset.title || "Slide " + (i + 1)}
+        </button>
+      `).join("");
+    }
+
+    function go(idx) {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+      ctrlInfo.textContent = `${String(cur + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      renderDrawer();
+    }
+
+    function toggleDrawer(force) {
+      if (typeof force === "boolean") drawer.classList.toggle("open", force);
+      else drawer.classList.toggle("open");
+    }
+
+    function toggleFull() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+      else if (e.key === "f" || e.key === "F") toggleFull();
+      else if (e.key === "m" || e.key === "M") toggleDrawer();
+      else if (e.key === "Escape") toggleDrawer(false);
+    });
+
+    go(0);
+  </script>
+</body>
+</html>
