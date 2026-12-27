@@ -181,6 +181,22 @@
     .seg { display: flex; align-items: center; justify-content: center; font-size: .88cqw; font-weight: 700; white-space: nowrap; padding: 0 .45cqw; }
     .cmp-note { font-size: .96cqw; font-weight: 700; text-align: right; }
 
+    /* Slide 07: Web Master -> Conversion -> 9-Day Audited Chart */
+    .s07-wrap { flex: 1; display: grid; grid-template-columns: 1.08fr 1fr; gap: 1.45cqw; margin-top: 1.25cqw; min-height: 0; }
+    .s07-col { display: flex; flex-direction: column; gap: .95cqw; min-height: 0; }
+    .s07-panel { background: var(--surface); border: 1px solid var(--bd); border-radius: .95cqw; padding: 1cqw 1.15cqw; display: flex; flex-direction: column; }
+    .s07-badge { font: 700 .95cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .06em; margin-bottom: .65cqw; }
+    .s07-img { width: 100%; height: auto; border-radius: .6cqw; border: 1px solid rgba(255,255,255,.16); display: block; background: #fff; }
+    .s07-formula { background: linear-gradient(155deg, rgba(245,185,40,.14), #171612); border: 1px solid var(--gold-bd); border-radius: .95cqw; padding: 1cqw 1.2cqw; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .45cqw; }
+    .s07-formula .f-eq { font: 700 1.06cqw/1.38 "Be Vietnam Pro", sans-serif; color: #fff; }
+    .s07-formula .f-ex { font: 600 .96cqw/1.35 Consolas, monospace; color: #86efac; }
+    .s07-stats2 { display: grid; grid-template-columns: 1fr 1fr; gap: .95cqw; }
+    .s07-stat { padding: .95cqw 1.1cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--bd); }
+    .s07-stat.gold { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.13), var(--surface) 60%); }
+    .s07-stat small { display: block; font: 700 .88cqw/1 Consolas, monospace; color: var(--muted); text-transform: uppercase; margin-bottom: .35cqw; }
+    .s07-stat strong { display: block; font-size: 2cqw; font-weight: 800; line-height: 1.05; margin-bottom: .3cqw; }
+    .s07-stat span { display: block; font-size: .92cqw; color: var(--dim); line-height: 1.3; }
+
     /* Controls */
     .controls {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -419,41 +435,59 @@
       <div class="foot"><span>PHẦN 1 · BỘ 4 CÂU TRẢ LỜI CHUẨN</span><span>06 / 13</span></div>
     </section>
 
-    <!-- SLIDE 06: PART 2 - HOW TO READ BOT-REPORT.HTML (9-DAY BAR CHART) -->
-    <section class="slide" data-title="07 · Phần 2: Hướng dẫn đọc Web bot-report.html (Biểu đồ 9 phiên)">
+    <!-- SLIDE 07: PART 2 - HOW TO READ WEB MASTER -> BOT-REPORT.HTML -->
+    <section class="slide" data-title="07 · Phần 2: Hướng dẫn đọc từ Web Master sang Bảng Thống Kê">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC WEB TỔNG KẾT BOT-REPORT.HTML</p><span class="pg">07 / 13</span></div>
-        <h1>Đọc Bảng Thống Kê <span>9 Phiên Thực Tế</span> (14/12 – 24/12)</h1>
-        <div class="chart-layout">
-          <div class="chart-card">
-            <div class="bars-9">
-              <div class="bar-col"><span class="bar-val">+$145</span><div class="bar-fill" style="height:88%;"></div><span class="bar-lbl">14/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$70</span><div class="bar-fill" style="height:43%;"></div><span class="bar-lbl">15/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$87</span><div class="bar-fill" style="height:53%;"></div><span class="bar-lbl">16/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$38</span><div class="bar-fill" style="height:24%;"></div><span class="bar-lbl">17/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$97</span><div class="bar-fill" style="height:59%;"></div><span class="bar-lbl">18/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$108</span><div class="bar-fill" style="height:66%;"></div><span class="bar-lbl">21/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$19</span><div class="bar-fill" style="height:13%;"></div><span class="bar-lbl">22/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$61</span><div class="bar-fill" style="height:37%;"></div><span class="bar-lbl">23/12</span></div>
-              <div class="bar-col"><span class="bar-val">+$35</span><div class="bar-fill" style="height:22%;"></div><span class="bar-lbl">24/12</span></div>
+        <div class="top"><p class="tag">PHẦN 2 · HƯỚNG DẪN ĐỌC TỪ WEB COPY MASTER SANG BOT-REPORT.HTML</p><span class="pg">07 / 13</span></div>
+        <h1 style="font-size:3.1cqw;">Quy Đổi <span>Web Master (Cent)</span> Sang <span>Bảng Thống Kê Thực Tế</span></h1>
+        <div class="s07-wrap">
+          <div class="s07-col">
+            <div class="s07-panel">
+              <div class="s07-badge">① DỮ LIỆU GỐC TRÊN WEB COPY MASTER (TÀI KHOẢN CENT)</div>
+              <img class="s07-img" src="assets/master_web_chart.png" alt="Bảng tỷ trọng Daily Return Web Master" />
+              <div style="margin-top:.55cqw;font-size:.92cqw;color:var(--dim);line-height:1.35;">
+                Web hiển thị lịch sử <strong style="color:#fff;">Trả lại hàng ngày (Daily Return)</strong> &amp; 6 chỉ số thực (<strong style="color:var(--green);">81.93% thắng · 908 lệnh · giữ lệnh 2.69H</strong>).
+              </div>
             </div>
-            <div style="margin-top:.8cqw;font:600 1.02cqw/1 Consolas,monospace;color:var(--muted);">Công thức bảo thủ: Master × 80% (trừ 20% lệch) × Tỷ trọng × 85% (sau 15% phí) · 25/12 nghỉ Noel</div>
+            <div class="s07-formula">
+              <div class="s07-badge" style="margin-bottom:0;">② CÔNG THỨC QUY ĐỔI BẢO THỦ SANG TÀI KHOẢN KHÁCH</div>
+              <div class="f-eq">Thực nhận = Master × 80% <span style="color:var(--dim);font-weight:500;">(trừ 20% lệch)</span> × Tỷ trọng <span style="color:var(--gold);">(25% / 50%)</span> × 85% <span style="color:var(--dim);font-weight:500;">(sau 15% phí)</span></div>
+              <div class="f-ex">→ VD 14/12: 854.35 × 80% × 25% × 85% = +$145.24 (vốn $1,000)</div>
+            </div>
           </div>
-          <div class="side-stats">
-            <div class="stat-box">
-              <small>Nút 1 · Vốn mẫu $1,000 (25%)</small>
-              <strong class="num">+$660.81</strong>
-              <span>+66.08% sau 2 tuần (9/9 phiên dương)</span>
+
+          <div class="s07-col">
+            <div class="s07-panel" style="flex:1;">
+              <div class="s07-badge">③ BẢNG THỐNG KÊ 9 PHIÊN ĐÃ QUY ĐỔI (14/12 – 24/12)</div>
+              <div class="bars-9" style="flex:1;padding-top:1.4cqw;">
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$145</span><div class="bar-fill" style="height:88%;"></div><span class="bar-lbl" style="font-size:.86cqw;">14/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$70</span><div class="bar-fill" style="height:43%;"></div><span class="bar-lbl" style="font-size:.86cqw;">15/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$87</span><div class="bar-fill" style="height:53%;"></div><span class="bar-lbl" style="font-size:.86cqw;">16/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$38</span><div class="bar-fill" style="height:24%;"></div><span class="bar-lbl" style="font-size:.86cqw;">17/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$97</span><div class="bar-fill" style="height:59%;"></div><span class="bar-lbl" style="font-size:.86cqw;">18/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$108</span><div class="bar-fill" style="height:66%;"></div><span class="bar-lbl" style="font-size:.86cqw;">21/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$19</span><div class="bar-fill" style="height:13%;"></div><span class="bar-lbl" style="font-size:.86cqw;">22/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$61</span><div class="bar-fill" style="height:37%;"></div><span class="bar-lbl" style="font-size:.86cqw;">23/12</span></div>
+                <div class="bar-col"><span class="bar-val" style="font-size:.9cqw;">+$35</span><div class="bar-fill" style="height:22%;"></div><span class="bar-lbl" style="font-size:.86cqw;">24/12</span></div>
+              </div>
+              <div style="margin-top:.55cqw;font:600 .88cqw/1 Consolas,monospace;color:var(--muted);">Đối chiếu trực tiếp 9 cột cuối từ Web Master · 25/12 nghỉ lễ Giáng Sinh</div>
             </div>
-            <div class="stat-box gold">
-              <small>Nút 2 · Vốn mẫu $3,000 (50%)</small>
-              <strong class="num">+$1,321.61</strong>
-              <span>+44.05% · Khi tư vấn bấm đổi 2 nút cho khách tự đối chiếu!</span>
+            <div class="s07-stats2">
+              <div class="s07-stat">
+                <small>Nút 1 · Vốn $1,000 (25%)</small>
+                <strong style="color:var(--green);">+$660.81</strong>
+                <span>+66.08% sau 2 tuần (9/9 phiên dương)</span>
+              </div>
+              <div class="s07-stat gold">
+                <small>Nút 2 · Vốn $3,000 (50%)</small>
+                <strong style="color:var(--gold);">+$1,321.61</strong>
+                <span>+44.05% · Bấm đổi 2 nút cho khách tự xem!</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · HƯỚNG DẪN ĐỌC BOT-REPORT.HTML (DYOR)</span><span>07 / 13</span></div>
+      <div class="foot"><span>PHẦN 2 · ĐỌC TỪ WEB COPY MASTER SANG BOT-REPORT.HTML (DYOR)</span><span>07 / 13</span></div>
     </section>
 
     <!-- SLIDE 07: PART 2 - DECLINING RISK BAR CHART -->
