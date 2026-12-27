@@ -187,6 +187,16 @@
     .s07-panel { background: var(--surface); border: 1px solid var(--bd); border-radius: .95cqw; padding: 1cqw 1.15cqw; display: flex; flex-direction: column; }
     .s07-badge { font: 700 .95cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .06em; margin-bottom: .65cqw; }
     .s07-img { width: 100%; height: auto; border-radius: .6cqw; border: 1px solid rgba(255,255,255,.16); display: block; background: #fff; }
+    .s07-kpi-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55cqw; margin-bottom: .6cqw; }
+    .s07-kpi { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: .55cqw; padding: .42cqw .6cqw; display: flex; justify-content: space-between; align-items: baseline; }
+    .s07-kpi small { font-size: .82cqw; color: var(--muted); }
+    .s07-kpi strong { font: 800 1.05cqw/1 "Be Vietnam Pro", sans-serif; color: var(--green); }
+    .s07-zoom-box { position: relative; width: 100%; max-width: 33.5cqw; margin: 0 auto; border-radius: .65cqw; overflow: hidden; border: 1.5px solid rgba(245,185,40,.55); background: #f8fafc; }
+    .s07-zoom-box img { width: 100%; height: auto; display: block; }
+    .s07-hl-bar { position: absolute; left: 13.5%; top: 12%; width: 12.8%; height: 59%; border: 2.5px dashed #ef4444; border-radius: .45cqw; box-shadow: 0 0 0 3px rgba(239,68,68,.16); pointer-events: none; }
+    .s07-hl-tip { position: absolute; left: 26.8%; top: 59.2%; width: 48.4%; height: 23.6%; border: 3px solid #ef4444; border-radius: .55cqw; box-shadow: 0 0 14px rgba(239,68,68,.45); pointer-events: none; }
+    .s07-callout { position: absolute; right: 3%; top: 7%; background: #dc2626; color: #fff; padding: .42cqw .8cqw; border-radius: .5cqw; font: 800 .98cqw/1.2 "Be Vietnam Pro", sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); border: 1.5px solid #fde047; }
+    .s07-callout small { display: block; font: 700 .76cqw/1 Consolas, monospace; color: #fef08a; letter-spacing: .04em; margin-bottom: .15cqw; }
     .s07-formula { background: linear-gradient(155deg, rgba(245,185,40,.14), #171612); border: 1px solid var(--gold-bd); border-radius: .95cqw; padding: 1cqw 1.2cqw; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .45cqw; }
     .s07-formula .f-eq { font: 700 1.06cqw/1.38 "Be Vietnam Pro", sans-serif; color: #fff; }
     .s07-formula .f-ex { font: 600 .96cqw/1.35 Consolas, monospace; color: #86efac; }
@@ -443,10 +453,17 @@
         <div class="s07-wrap">
           <div class="s07-col">
             <div class="s07-panel">
-              <div class="s07-badge">① DỮ LIỆU GỐC TRÊN WEB COPY MASTER (TÀI KHOẢN CENT)</div>
-              <img class="s07-img" src="assets/master_web_chart.png" alt="Bảng tỷ trọng Daily Return Web Master" />
-              <div style="margin-top:.55cqw;font-size:.92cqw;color:var(--dim);line-height:1.35;">
-                Web hiển thị lịch sử <strong style="color:#fff;">Trả lại hàng ngày (Daily Return)</strong> &amp; 6 chỉ số thực (<strong style="color:var(--green);">81.93% thắng · 908 lệnh · giữ lệnh 2.69H</strong>).
+              <div class="s07-badge">① DỮ LIỆU GỐC TRÊN WEB COPY MASTER (PHÓNG TO PHIÊN 14/12)</div>
+              <div class="s07-kpi-bar">
+                <div class="s07-kpi"><small>Tỉ lệ thắng</small><strong>81.93%</strong></div>
+                <div class="s07-kpi"><small>Tổng lệnh</small><strong style="color:#fff;">908 lệnh</strong></div>
+                <div class="s07-kpi"><small>Giữ lệnh TB</small><strong style="color:var(--gold);">2.69H</strong></div>
+              </div>
+              <div class="s07-zoom-box">
+                <img src="assets/master_14_12_zoom.png" alt="Phóng to ngày 14/12 biên độ 854.35 trên Web Master" />
+                <div class="s07-hl-bar"></div>
+                <div class="s07-hl-tip"></div>
+                <div class="s07-callout"><small>ĐIỂM ĐỐI CHIẾU ZOOM</small>14/12 · Biên độ: 854.35</div>
               </div>
             </div>
             <div class="s07-formula">
