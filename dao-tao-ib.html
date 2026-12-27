@@ -227,6 +227,28 @@
     .cmt-card small { font: 700 .8cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .32cqw; }
     .cmt-card p { margin: 0; font-size: .92cqw; line-height: 1.38; color: #f1efe8; font-style: italic; }
 
+    /* Slide 15: Weekly Content Schedule (Sat -> Sat) + FB Video Reference */
+    .wk-wrap { flex: 1; display: grid; grid-template-columns: 1.62fr .78fr; gap: 1.35cqw; margin-top: 1.1cqw; min-height: 0; }
+    .wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: .78cqw; }
+    .wk-day { padding: .78cqw .88cqw; border-radius: .82cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
+    .wk-day.vid { border-top: .24cqw solid var(--gold); }
+    .wk-day.post { border-top: .24cqw solid var(--green); }
+    .wk-day.fin { border: 1.5px solid var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.18), #181611); }
+    .wk-hd { display: flex; justify-content: space-between; align-items: center; gap: .3cqw; margin-bottom: .38cqw; }
+    .wk-d { font: 800 .98cqw/1 Consolas, monospace; color: #fff; }
+    .wk-b { font: 700 .72cqw/1 Consolas, monospace; padding: .22cqw .42cqw; border-radius: .35cqw; white-space: nowrap; }
+    .wk-b.v { background: rgba(245,185,40,.2); color: var(--gold); border: 1px solid rgba(245,185,40,.45); }
+    .wk-b.p { background: rgba(52,211,153,.16); color: var(--green); border: 1px solid rgba(52,211,153,.4); }
+    .wk-b.f { background: var(--gold); color: #111; }
+    .wk-day h3 { margin: 0 0 .3cqw; font-size: 1.02cqw; line-height: 1.24; color: #fff; font-weight: 800; }
+    .wk-day p { margin: 0; font-size: .85cqw; line-height: 1.35; color: var(--dim); }
+    .wk-ref { display: flex; flex-direction: column; gap: .65cqw; background: var(--surface); border: 1.5px solid var(--gold-bd); border-radius: .9cqw; padding: .85cqw; }
+    .wk-ref-tag { font: 700 .84cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .04em; text-align: center; }
+    .wk-ref-img { flex: 1; min-height: 0; border-radius: .6cqw; overflow: hidden; border: 1px solid rgba(255,255,255,.15); background: #fff; display: flex; align-items: center; justify-content: center; }
+    .wk-ref-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    .wk-ref-note { font-size: .83cqw; line-height: 1.35; color: var(--dim); background: rgba(245,185,40,.08); border: 1px solid rgba(245,185,40,.28); border-radius: .55cqw; padding: .55cqw .7cqw; }
+    .wk-ref-note strong { color: var(--gold); }
+
     /* Controls */
     .controls {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
@@ -783,24 +805,79 @@
       <div class="foot"><span>PHẦN 3 · MẪU EDIT CAPCUT/CANVA &amp; 4 BÌNH LUẬN GHIM KÉO PHỄU</span><span>14 / 15</span></div>
     </section>
 
-    <!-- SLIDE 15: PART 3 - 4 CONTENT PILLARS + 5-DAY WARMUP -->
-    <section class="slide" data-title="15 · Phần 3: 4 tuyến nội dung &amp; Timeline 5 ngày làm ấm">
+    <!-- SLIDE 15: PART 3 - WEEKLY CONTENT SCHEDULE (SAT -> SAT) + FB VIDEO REFERENCE -->
+    <section class="slide" data-title="15 · Phần 3: Lịch đăng mẫu 1 tuần (T7–T7) &amp; Form Video Facebook">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · KHUNG TRIỂN KHAI MKT CUỐI NĂM</p><span class="pg">15 / 15</span></div>
-        <h1>4 Tuyến Nội Dung <span>Kéo Phễu</span> &amp; Lộ Trình <span>5 Ngày Làm Ấm</span></h1>
-        <div class="mkt-split">
-          <div class="mkt-4">
-            <div class="mkt-card"><h3>01 · Nỗi Đau 1 Nguồn Thu</h3><p>Cuối năm chi tiêu tăng, lương đứng yên, không có thêm 4 tiếng/ngày → kéo về nhóm kín tìm giải pháp.</p></div>
-            <div class="mkt-card"><h3>02 · Tư Duy Bảo Toàn Vốn</h3><p>Chia sẻ cách hạ dần tỷ trọng rủi ro qua từng tuần — lọc đúng người có tư duy kỷ luật.</p></div>
-            <div class="mkt-card"><h3>03 · Cộng Đồng Tử Tế</h3><p>Hậu trường đọc 1 bài Mindset/ngày, ẩn SĐT, duyệt từng người nghiêm túc, không spam.</p></div>
-            <div class="mkt-card"><h3>04 · Câu Chuyện Thật IB</h3><p>Kể trải nghiệm bản thân bớt áp lực tâm lý khi có quy trình rõ ràng, ngủ ngon mỗi tối.</p></div>
+        <div class="top"><p class="tag">PHẦN 3 · LỊCH TRIỂN KHAI MẪU 1 TUẦN — HÀNH TRÌNH KIẾM TIỀN TẾT</p><span class="pg">15 / 15</span></div>
+        <h1 style="font-size:2.92cqw;">Lịch Nội Dung <span>1 Tuần (Thứ 7 → Thứ 7)</span> &amp; Mẫu Video Facebook</h1>
+        <div class="wk-wrap">
+          <div class="wk-grid">
+            <div class="wk-day vid">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 7</span><span class="wk-b v">🎬 VIDEO</span></div>
+                <h3>Khởi Động Hành Trình (0%)</h3>
+                <p>Quay dọc cầm mic công khai mục tiêu Tết (VD: tích sản 1–2 chỉ vàng / vé Tết) + ghim comment kéo phễu.</p>
+              </div>
+            </div>
+            <div class="wk-day post">
+              <div>
+                <div class="wk-hd"><span class="wk-d">CHỦ NHẬT</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
+                <h3>Kế Hoạch &amp; Kỷ Luật Vốn</h3>
+                <p>Đăng ảnh thanh tiến độ 0% + chia sẻ nguyên tắc dùng vốn nhàn rỗi, không đụng lương chính, tách quỹ cuối tuần.</p>
+              </div>
+            </div>
+            <div class="wk-day vid">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 2</span><span class="wk-b v">🎬 VIDEO</span></div>
+                <h3>Cập Nhật Nhịp Đầu Tuần</h3>
+                <p>Video ngắn 60–90s chia sẻ cảm giác ngày đầu hành trình, nhắc thẳng có ngày xanh và có ngày thị trường chậm.</p>
+              </div>
+            </div>
+            <div class="wk-day post">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 3</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
+                <h3>Hậu Trường Ngày Bận</h3>
+                <p>Ảnh công việc chính / cà phê kèm thanh tiến độ nhích nhẹ → chứng minh rảnh tay, không dán mắt màn hình.</p>
+              </div>
+            </div>
+            <div class="wk-day vid">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 4</span><span class="wk-b v">🎬 VIDEO</span></div>
+                <h3>Câu Hỏi Mindset Giữ Chân</h3>
+                <p>Quay giống mẫu bên phải: đặt 1 câu hỏi tò mò hộp vàng (VD: <em>"Khó nhất khi tích sản Tết là gì?"</em>).</p>
+              </div>
+            </div>
+            <div class="wk-day post">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 5</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
+                <h3>Bằng Chứng Thuyết Phục</h3>
+                <p>Ảnh nhật ký từng ngày (kể cả ngày thị trường khó đứng im giữ an toàn) → tăng độ tin cậy thật 100%.</p>
+              </div>
+            </div>
+            <div class="wk-day vid">
+              <div>
+                <div class="wk-hd"><span class="wk-d">THỨ 6</span><span class="wk-b v">🎬 VIDEO</span></div>
+                <h3>Đếm Ngược Chốt Phiên</h3>
+                <p>Review ngắn 5 ngày vừa qua, tạo tâm lý hóng: <em>"Cuối tuần thị trường nghỉ, hẹn cả nhà mai chốt sổ tuần!"</em></p>
+              </div>
+            </div>
+            <div class="wk-day fin">
+              <div>
+                <div class="wk-hd"><span class="wk-d">T7 · CHỐT</span><span class="wk-b f">🏆 VIDEO RÚT QUỸ</span></div>
+                <h3 style="color:var(--gold);">Tổng Kết &amp; Rút Thành Quả Tuần</h3>
+                <p style="color:#f5f2eb;">Thị trường đóng cửa → quay video rút thành quả tuần về ví riêng, kéo thanh tiến độ gần đích Tết + mời vào nhóm phễu!</p>
+              </div>
+            </div>
           </div>
-          <div class="strip-5">
-            <div class="s5-item"><b>NGÀY 1 · TRIẾT LÝ</b>Không cam kết lãi, kỷ luật vốn số 1.</div>
-            <div class="s5-item"><b>NGÀY 2 · CƠ CHẾ</b>Gửi Web giải thích các con BOT.</div>
-            <div class="s5-item"><b>NGÀY 3 · SỐ LIỆU</b>Gửi bot-report.html bảo thủ.</div>
-            <div class="s5-item"><b>NGÀY 4 · TEST CENT</b>Trải nghiệm Cent vốn nhỏ 1–2 tuần.</div>
-            <div class="s5-item"><b>NGÀY 5 · VÀO NHÓM</b>Đăng ký Mini App vào BOT TRADING.</div>
+
+          <div class="wk-ref">
+            <div class="wk-ref-tag">MẪU FORM VIDEO FACEBOOK (ƯU TIÊN)</div>
+            <div class="wk-ref-img">
+              <img src="assets/fb_video_ref.jpg" alt="Mẫu bài đăng Video dọc Facebook cầm mic hộp chữ vàng" />
+            </div>
+            <div class="wk-ref-note">
+              <strong>Công thức quay 2 phút:</strong> Quay dọc cầm mic tự nhiên + <strong>hộp chữ vàng câu hỏi</strong> giữ chân 3 giây đầu → ghim link nhóm phễu dưới bình luận!
+            </div>
           </div>
         </div>
       </div>
