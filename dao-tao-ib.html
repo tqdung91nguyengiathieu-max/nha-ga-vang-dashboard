@@ -227,27 +227,38 @@
     .cmt-card small { font: 700 .8cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .04em; margin-bottom: .32cqw; }
     .cmt-card p { margin: 0; font-size: .92cqw; line-height: 1.38; color: #f1efe8; font-style: italic; }
 
-    /* Slide 15: Weekly Content Schedule (Sat -> Sat) + FB Video Reference */
-    .wk-wrap { flex: 1; display: grid; grid-template-columns: 1.62fr .78fr; gap: 1.35cqw; margin-top: 1.1cqw; min-height: 0; }
-    .wk-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: .78cqw; }
-    .wk-day { padding: .78cqw .88cqw; border-radius: .82cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
-    .wk-day.vid { border-top: .24cqw solid var(--gold); }
-    .wk-day.post { border-top: .24cqw solid var(--green); }
-    .wk-day.fin { border: 1.5px solid var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.18), #181611); }
-    .wk-hd { display: flex; justify-content: space-between; align-items: center; gap: .3cqw; margin-bottom: .38cqw; }
-    .wk-d { font: 800 .98cqw/1 Consolas, monospace; color: #fff; }
-    .wk-b { font: 700 .72cqw/1 Consolas, monospace; padding: .22cqw .42cqw; border-radius: .35cqw; white-space: nowrap; }
-    .wk-b.v { background: rgba(245,185,40,.2); color: var(--gold); border: 1px solid rgba(245,185,40,.45); }
-    .wk-b.p { background: rgba(52,211,153,.16); color: var(--green); border: 1px solid rgba(52,211,153,.4); }
-    .wk-b.f { background: var(--gold); color: #111; }
-    .wk-day h3 { margin: 0 0 .3cqw; font-size: 1.02cqw; line-height: 1.24; color: #fff; font-weight: 800; }
-    .wk-day p { margin: 0; font-size: .85cqw; line-height: 1.35; color: var(--dim); }
-    .wk-ref { display: flex; flex-direction: column; gap: .65cqw; background: var(--surface); border: 1.5px solid var(--gold-bd); border-radius: .9cqw; padding: .85cqw; }
-    .wk-ref-tag { font: 700 .84cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .04em; text-align: center; }
-    .wk-ref-img { flex: 1; min-height: 0; border-radius: .6cqw; overflow: hidden; border: 1px solid rgba(255,255,255,.15); background: #fff; display: flex; align-items: center; justify-content: center; }
-    .wk-ref-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-    .wk-ref-note { font-size: .83cqw; line-height: 1.35; color: var(--dim); background: rgba(245,185,40,.08); border: 1px solid rgba(245,185,40,.28); border-radius: .55cqw; padding: .55cqw .7cqw; }
-    .wk-ref-note strong { color: var(--gold); }
+    /* Slide 15: 8 Mini Facebook Post Mockups (Sat -> Sat) */
+    .fb-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: .9cqw; margin-top: 1.05cqw; min-height: 0; }
+    .fb-card { background: #ffffff; border-radius: .75cqw; overflow: hidden; display: flex; flex-direction: column; border: 1.5px solid rgba(255,255,255,.18); box-shadow: 0 8px 20px rgba(0,0,0,.38); color: #1c1e21; }
+    .fb-card.fin { border: 2.2px solid var(--gold); box-shadow: 0 0 22px rgba(245,185,40,.38); }
+    .fb-top { padding: .48cqw .62cqw .32cqw; display: flex; align-items: center; justify-content: space-between; gap: .35cqw; }
+    .fb-user { display: flex; align-items: center; gap: .38cqw; min-width: 0; }
+    .fb-ava { width: 1.55cqw; height: 1.55cqw; border-radius: 50%; background: linear-gradient(135deg,#f5b928,#b45309); color: #111; font: 900 .72cqw/1 "Be Vietnam Pro", sans-serif; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .fb-meta { min-width: 0; }
+    .fb-meta b { display: block; font-size: .78cqw; line-height: 1.1; color: #050505; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fb-meta span { display: block; font: 600 .66cqw/1.1 Consolas, monospace; color: #65676b; }
+    .fb-pill { font: 800 .66cqw/1 Consolas, monospace; padding: .22cqw .42cqw; border-radius: .35cqw; white-space: nowrap; flex-shrink: 0; }
+    .fb-pill.v { background: #fef3c7; color: #b45309; border: 1px solid #f59e0b; }
+    .fb-pill.p { background: #d1fae5; color: #047857; border: 1px solid #10b981; }
+    .fb-pill.f { background: #dc2626; color: #fff; }
+    .fb-cap { padding: 0 .62cqw .38cqw; font-size: .74cqw; line-height: 1.28; color: #1c1e21; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .fb-media { flex: 1; min-height: 0; background: #0a0b0d; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .fb-v916 { width: 54%; height: 100%; background: linear-gradient(165deg, #2b303b, #14171e 65%, #0d1016); display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: .45cqw .35cqw .3cqw; position: relative; border-left: 1px solid rgba(255,255,255,.08); border-right: 1px solid rgba(255,255,255,.08); }
+    .fb-ybox { background: #f5c518; color: #111; font: 800 .78cqw/1.2 "Be Vietnam Pro", sans-serif; text-align: center; padding: .35cqw .42cqw; border-radius: .35cqw; width: 96%; box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+    .fb-mic { font-size: .68cqw; color: rgba(255,255,255,.72); font-weight: 600; display: flex; align-items: center; gap: .25cqw; }
+    .fb-playbar { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(0deg, rgba(0,0,0,.85), transparent); padding: .22cqw .45cqw; display: flex; align-items: center; gap: .35cqw; font: 700 .62cqw/1 Consolas, monospace; color: #fff; }
+    .fb-pline { flex: 1; height: .18cqw; background: rgba(255,255,255,.28); border-radius: 99px; overflow: hidden; }
+    .fb-pline i { display: block; width: 32%; height: 100%; background: #fff; }
+    .fb-imgcard { width: 100%; height: 100%; background: linear-gradient(150deg, #171a22, #111318); padding: .55cqw .7cqw; display: flex; flex-direction: column; justify-content: center; gap: .38cqw; color: #fff; }
+    .fb-imgcard .ic-t { font: 800 .78cqw/1.2 "Be Vietnam Pro", sans-serif; color: var(--gold); }
+    .fb-imgcard .ic-bar { height: .62cqw; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .fb-imgcard .ic-bar i { display: block; height: 100%; background: linear-gradient(90deg,#d97706,#fde047); }
+    .fb-imgcard .ic-s { font-size: .7cqw; line-height: 1.28; color: #cbd5e1; }
+    .fb-mini-bars { display: flex; align-items: flex-end; gap: .32cqw; height: 2.3cqw; }
+    .fb-mini-bars span { flex: 1; border-radius: .2cqw .2cqw 0 0; background: var(--green); }
+    .fb-mini-bars span.slow { background: var(--gold); }
+    .fb-foot { padding: .3cqw .55cqw; border-top: 1px solid #e4e6eb; background: #f7f8fa; font-size: .66cqw; color: #65676b; display: flex; align-items: center; justify-content: space-between; gap: .3cqw; }
+    .fb-foot strong { color: #1877f2; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     /* Controls */
     .controls {
@@ -805,79 +816,148 @@
       <div class="foot"><span>PHẦN 3 · MẪU EDIT CAPCUT/CANVA &amp; 4 BÌNH LUẬN GHIM KÉO PHỄU</span><span>14 / 15</span></div>
     </section>
 
-    <!-- SLIDE 15: PART 3 - WEEKLY CONTENT SCHEDULE (SAT -> SAT) + FB VIDEO REFERENCE -->
-    <section class="slide" data-title="15 · Phần 3: Lịch đăng mẫu 1 tuần (T7–T7) &amp; Form Video Facebook">
+    <!-- SLIDE 15: PART 3 - 8 MINI FACEBOOK POST MOCKUPS (SAT -> SAT) -->
+    <section class="slide" data-title="15 · Phần 3: Mẫu bài đăng Facebook 1 tuần (T7–T7) Hành Trình Tết">
       <div class="pad">
-        <div class="top"><p class="tag">PHẦN 3 · LỊCH TRIỂN KHAI MẪU 1 TUẦN — HÀNH TRÌNH KIẾM TIỀN TẾT</p><span class="pg">15 / 15</span></div>
-        <h1 style="font-size:2.92cqw;">Lịch Nội Dung <span>1 Tuần (Thứ 7 → Thứ 7)</span> &amp; Mẫu Video Facebook</h1>
-        <div class="wk-wrap">
-          <div class="wk-grid">
-            <div class="wk-day vid">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 7</span><span class="wk-b v">🎬 VIDEO</span></div>
-                <h3>Khởi Động Hành Trình (0%)</h3>
-                <p>Quay dọc cầm mic công khai mục tiêu Tết (VD: tích sản 1–2 chỉ vàng / vé Tết) + ghim comment kéo phễu.</p>
-              </div>
+        <div class="top"><p class="tag">PHẦN 3 · MẪU BÀI ĐĂNG FACEBOOK 1 TUẦN (THỨ 7 → THỨ 7) — ƯU TIÊN VIDEO, XEN BÀI ẢNH</p><span class="pg">15 / 15</span></div>
+        <h1 style="font-size:2.9cqw;">Mô Phỏng <span>8 Ngày Đăng Facebook</span> — Hành Trình Kiếm Tiền Tết</h1>
+        <div class="fb-grid">
+          <!-- T7 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 7 · MỞ MÀN</b><span>19:30 · 🌍</span></div></div>
+              <span class="fb-pill v">🎬 VIDEO</span>
             </div>
-            <div class="wk-day post">
-              <div>
-                <div class="wk-hd"><span class="wk-d">CHỦ NHẬT</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
-                <h3>Kế Hoạch &amp; Kỷ Luật Vốn</h3>
-                <p>Đăng ảnh thanh tiến độ 0% + chia sẻ nguyên tắc dùng vốn nhàn rỗi, không đụng lương chính, tách quỹ cuối tuần.</p>
+            <div class="fb-cap">Còn 30 ngày nữa Giao Thừa, mình thử thách gom 2 chỉ vàng không đụng lương chính 🎯...</div>
+            <div class="fb-media">
+              <div class="fb-v916">
+                <div class="fb-ybox">Tích sản 2 chỉ vàng ăn Tết — Ngày 0!</div>
+                <div class="fb-mic">🎙 Quay dọc 1–2 phút</div>
               </div>
+              <div class="fb-playbar"><span>▶</span><span>0:02 / 1:20</span><div class="fb-pline"><i></i></div></div>
             </div>
-            <div class="wk-day vid">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 2</span><span class="wk-b v">🎬 VIDEO</span></div>
-                <h3>Cập Nhật Nhịp Đầu Tuần</h3>
-                <p>Video ngắn 60–90s chia sẻ cảm giác ngày đầu hành trình, nhắc thẳng có ngày xanh và có ngày thị trường chậm.</p>
-              </div>
-            </div>
-            <div class="wk-day post">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 3</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
-                <h3>Hậu Trường Ngày Bận</h3>
-                <p>Ảnh công việc chính / cà phê kèm thanh tiến độ nhích nhẹ → chứng minh rảnh tay, không dán mắt màn hình.</p>
-              </div>
-            </div>
-            <div class="wk-day vid">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 4</span><span class="wk-b v">🎬 VIDEO</span></div>
-                <h3>Câu Hỏi Mindset Giữ Chân</h3>
-                <p>Quay giống mẫu bên phải: đặt 1 câu hỏi tò mò hộp vàng (VD: <em>"Khó nhất khi tích sản Tết là gì?"</em>).</p>
-              </div>
-            </div>
-            <div class="wk-day post">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 5</span><span class="wk-b p">📝 BÀI + ẢNH</span></div>
-                <h3>Bằng Chứng Thuyết Phục</h3>
-                <p>Ảnh nhật ký từng ngày (kể cả ngày thị trường khó đứng im giữ an toàn) → tăng độ tin cậy thật 100%.</p>
-              </div>
-            </div>
-            <div class="wk-day vid">
-              <div>
-                <div class="wk-hd"><span class="wk-d">THỨ 6</span><span class="wk-b v">🎬 VIDEO</span></div>
-                <h3>Đếm Ngược Chốt Phiên</h3>
-                <p>Review ngắn 5 ngày vừa qua, tạo tâm lý hóng: <em>"Cuối tuần thị trường nghỉ, hẹn cả nhà mai chốt sổ tuần!"</em></p>
-              </div>
-            </div>
-            <div class="wk-day fin">
-              <div>
-                <div class="wk-hd"><span class="wk-d">T7 · CHỐT</span><span class="wk-b f">🏆 VIDEO RÚT QUỸ</span></div>
-                <h3 style="color:var(--gold);">Tổng Kết &amp; Rút Thành Quả Tuần</h3>
-                <p style="color:#f5f2eb;">Thị trường đóng cửa → quay video rút thành quả tuần về ví riêng, kéo thanh tiến độ gần đích Tết + mời vào nhóm phễu!</p>
-              </div>
-            </div>
+            <div class="fb-foot"><span>👍❤️ 24</span><strong>💬 Ghim link nhóm phễu</strong></div>
           </div>
 
-          <div class="wk-ref">
-            <div class="wk-ref-tag">MẪU FORM VIDEO FACEBOOK (ƯU TIÊN)</div>
-            <div class="wk-ref-img">
-              <img src="assets/fb_video_ref.jpg" alt="Mẫu bài đăng Video dọc Facebook cầm mic hộp chữ vàng" />
+          <!-- CN -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>CHỦ NHẬT · KẾ HOẠCH</b><span>10:00 · 🌍</span></div></div>
+              <span class="fb-pill p">📝 BÀI + ẢNH</span>
             </div>
-            <div class="wk-ref-note">
-              <strong>Công thức quay 2 phút:</strong> Quay dọc cầm mic tự nhiên + <strong>hộp chữ vàng câu hỏi</strong> giữ chân 3 giây đầu → ghim link nhóm phễu dưới bình luận!
+            <div class="fb-cap">Lên sẵn luật chơi: chỉ dùng vốn nhàn rỗi &amp; cứ cuối tuần là tách quỹ về ví riêng 📌</div>
+            <div class="fb-media">
+              <div class="fb-imgcard">
+                <div class="ic-t">🎯 MỤC TIÊU: 2 CHỈ VÀNG (0%)</div>
+                <div class="ic-bar"><i style="width:6%;"></i></div>
+                <div class="ic-s">• Không đụng lương chính<br>• Kỷ luật tách quỹ mỗi tuần</div>
+              </div>
             </div>
+            <div class="fb-foot"><span>👍❤️ 19</span><strong>💬 Mời theo dõi nhật ký</strong></div>
+          </div>
+
+          <!-- T2 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 2 · NGÀY 1</b><span>20:00 · 🌍</span></div></div>
+              <span class="fb-pill v">🎬 VIDEO</span>
+            </div>
+            <div class="fb-cap">Ngày đầu khởi động hành trình ăn Tết: có ngày thuận lợi, có ngày phải đi chậm...</div>
+            <div class="fb-media">
+              <div class="fb-v916">
+                <div class="fb-ybox">Ngày 1 tích sản Tết: Nhanh hay chậm?</div>
+                <div class="fb-mic">🎙 Chia sẻ nhịp thật</div>
+              </div>
+              <div class="fb-playbar"><span>▶</span><span>0:05 / 1:05</span><div class="fb-pline"><i style="width:20%;"></i></div></div>
+            </div>
+            <div class="fb-foot"><span>👍❤️ 31</span><strong>💬 Ghim: Vào hóng cùng!</strong></div>
+          </div>
+
+          <!-- T3 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 3 · NGÀY BẬN</b><span>12:15 · 🌍</span></div></div>
+              <span class="fb-pill p">📝 BÀI + ẢNH</span>
+            </div>
+            <div class="fb-cap">Hôm nay bận túi bụi vẫn thong thả uống ly cà phê — tối mở xem tiến độ nhích nhẹ ☕</div>
+            <div class="fb-media">
+              <div class="fb-imgcard">
+                <div class="ic-t">☕ NGÀY 2 · TIẾN ĐỘ: 12%</div>
+                <div class="ic-bar"><i style="width:22%;"></i></div>
+                <div class="ic-s">Ảnh thật công việc chính + thanh tiến độ → rảnh tay 100%.</div>
+              </div>
+            </div>
+            <div class="fb-foot"><span>👍❤️ 27</span><strong>💬 Ai bận cũng làm được</strong></div>
+          </div>
+
+          <!-- T4 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 4 · MINDSET</b><span>20:30 · 🌍</span></div></div>
+              <span class="fb-pill v">🎬 VIDEO</span>
+            </div>
+            <div class="fb-cap">Nhiều anh em hỏi khó nhất của tích sản cuối năm là gì? Không phải vốn mà là...</div>
+            <div class="fb-media">
+              <div class="fb-v916">
+                <div class="fb-ybox">Điều gì khó nhất khi tích sản đón Tết?</div>
+                <div class="fb-mic">🎙 Giữ chân 3s đầu</div>
+              </div>
+              <div class="fb-playbar"><span>▶</span><span>0:02 / 1:45</span><div class="fb-pline"><i style="width:15%;"></i></div></div>
+            </div>
+            <div class="fb-foot"><span>👍❤️ 42</span><strong>💬 Ghim: Xem kế hoạch</strong></div>
+          </div>
+
+          <!-- T5 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 5 · NGÀY CHẬM</b><span>19:45 · 🌍</span></div></div>
+              <span class="fb-pill p">📝 BÀI + ẢNH</span>
+            </div>
+            <div class="fb-cap">Hôm nay thị trường xấu nên thanh tiến độ đứng im giữ an toàn — chậm mà chắc! 🛡️</div>
+            <div class="fb-media">
+              <div class="fb-imgcard">
+                <div class="ic-t">📊 NHẬT KÝ TỪNG NGÀY (N4 CHẬM)</div>
+                <div class="fb-mini-bars">
+                  <span style="height:55%;"></span><span style="height:75%;"></span><span style="height:95%;"></span><span class="slow" style="height:18%;"></span>
+                </div>
+                <div class="ic-s">Minh bạch ngày xấu → tăng uy tín gấp 10 lần!</div>
+              </div>
+            </div>
+            <div class="fb-foot"><span>👍❤️ 36</span><strong>💬 Vào nhóm xem chi tiết</strong></div>
+          </div>
+
+          <!-- T6 -->
+          <div class="fb-card">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">IB</div><div class="fb-meta"><b>THỨ 6 · ĐẾM NGƯỢC</b><span>21:00 · 🌍</span></div></div>
+              <span class="fb-pill v">🎬 VIDEO</span>
+            </div>
+            <div class="fb-cap">Hết 5 phiên đầu tuần rồi cả nhà ơi, mai cuối tuần thị trường nghỉ mình sẽ chốt sổ...</div>
+            <div class="fb-media">
+              <div class="fb-v916">
+                <div class="fb-ybox">Hết 5 phiên tuần 1 — Mai rút quỹ Tết!</div>
+                <div class="fb-mic">🎙 Tạo hóng cuối tuần</div>
+              </div>
+              <div class="fb-playbar"><span>▶</span><span>0:08 / 1:10</span><div class="fb-pline"><i style="width:45%;"></i></div></div>
+            </div>
+            <div class="fb-foot"><span>👍❤️ 39</span><strong>💬 Hóng video mai nha!</strong></div>
+          </div>
+
+          <!-- T7 CHOT -->
+          <div class="fb-card fin">
+            <div class="fb-top">
+              <div class="fb-user"><div class="fb-ava">🏆</div><div class="fb-meta"><b>THỨ 7 · CHỐT TUẦN</b><span>10:00 · 🌍</span></div></div>
+              <span class="fb-pill f">🏆 RÚT QUỸ</span>
+            </div>
+            <div class="fb-cap">Thị trường nghỉ cuối tuần — tổng kết rút thành quả tuần 1 về ví, gần đích Tết hơn! 💛</div>
+            <div class="fb-media">
+              <div class="fb-v916" style="background:linear-gradient(165deg,#3d2e0c,#18140a 70%);">
+                <div class="fb-ybox">Chốt Tuần 1: Rút Quỹ Về Ví — Đạt 28%!</div>
+                <div class="fb-mic" style="color:#fde047;">🎙 Video tổng kết chốt sale</div>
+              </div>
+              <div class="fb-playbar"><span>▶</span><span>0:12 / 2:05</span><div class="fb-pline"><i style="width:60%;background:#f5b928;"></i></div></div>
+            </div>
+            <div class="fb-foot"><span>👍❤️🔥 68</span><strong>💬 Ghim mời vào Phễu!</strong></div>
           </div>
         </div>
       </div>
