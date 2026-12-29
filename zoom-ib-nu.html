@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoom Đồng Hành IB Nữ — Nhà Ga Vàng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0f11;
+      --card: #141517;
+      --surface: #1b1d22;
+      --gold: #f5b928;
+      --gold-bd: rgba(201, 155, 44, 0.55);
+      --green: #34d399;
+      --red: #f87171;
+      --text: #f3f1ea;
+      --dim: #b4b9c4;
+      --muted: #848a96;
+      --bd: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      overflow: hidden; user-select: none;
+    }
+    .stage {
+      width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 1.4vh 1.4vw;
+      background: radial-gradient(circle at 82% 16%, rgba(245, 185, 40, .13), transparent 44%), var(--bg);
+    }
+    .slide {
+      display: none; width: min(96.5vw, calc(96.5vh * 16 / 9)); aspect-ratio: 16 / 9;
+      container-type: inline-size; position: relative; overflow: hidden;
+      border-radius: 14px; border: 1px solid var(--gold-bd);
+      background: radial-gradient(circle at 86% 14%, rgba(245, 185, 40, .12), transparent 42%), var(--card);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .65);
+      flex-direction: column; justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    .pad { flex: 1; padding: 3.4cqw 4.6cqw 2cqw; display: flex; flex-direction: column; min-height: 0; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9cqw; }
+    .tag { font: 700 1.05cqw/1 Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
+    .pg { font: 700 1.02cqw/1 Consolas, monospace; color: var(--muted); }
+    h1 { margin: 0; font-size: 3.35cqw; line-height: 1.16; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+    h1 span { color: var(--gold); }
+    .foot {
+      padding: 1.1cqw 4.6cqw 1.45cqw; display: flex; justify-content: space-between; align-items: center;
+      font: 600 .95cqw/1 Consolas, monospace; color: var(--muted);
+      border-top: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    /* Slide 01 Cover */
+    .cover { flex: 1; display: grid; grid-template-columns: 1.4fr .6fr; gap: 3cqw; align-items: center; padding: 4cqw 5cqw; }
+    .cover h1 { font-size: 4cqw; line-height: 1.14; margin-bottom: 1.3cqw; }
+    .cover p.sub { margin: 0 0 2.2cqw; font-size: 1.42cqw; line-height: 1.5; color: var(--dim); max-width: 52cqw; }
+    .pills { display: flex; gap: .9cqw; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
+    .pills li { padding: .7cqw 1.25cqw; border-radius: .7cqw; background: var(--surface); border: 1px solid var(--gold-bd); font-size: 1.15cqw; font-weight: 700; color: #fff; }
+    .pills li b { color: var(--gold); margin-right: .45cqw; font-family: Consolas, monospace; }
+    .logo-wrap { text-align: center; }
+    .logo-ring { width: 17.5cqw; height: 17.5cqw; margin: 0 auto 1.2cqw; border-radius: 50%; padding: .4cqw; background: linear-gradient(135deg, #f5b928, #8c6514); box-shadow: 0 0 42px rgba(245, 185, 40, .25); }
+    .logo-ring img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+    .trainer small { display: block; font: 700 .95cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; margin-bottom: .4cqw; }
+    .trainer strong { font-size: 1.65cqw; color: #fff; }
+
+    /* Slide 02: 2 Warnings Split */
+    .split-2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1.8cqw; }
+    .card-2 { border-radius: 1.1cqw; padding: 2.1cqw 2.3cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
+    .card-2.gold { border: 1.5px solid var(--gold-bd); background: linear-gradient(155deg, rgba(245, 185, 40, .14), #181611); }
+    .card-2.red { border: 1.5px solid rgba(248, 113, 113, .45); background: linear-gradient(155deg, rgba(248, 113, 113, .11), #191416); }
+    .card-2 h2 { margin: 0 0 1.2cqw; font-size: 1.9cqw; font-weight: 800; color: var(--gold); }
+    .card-2.red h2 { color: var(--red); }
+    .big-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.15cqw; }
+    .big-list li { font-size: 1.42cqw; line-height: 1.42; color: #f3f1ea; padding-left: 1.8cqw; position: relative; }
+    .big-list li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
+    .card-2.red .big-list li::before { color: var(--red); }
+    .note-strip { margin-top: 1.2cqw; padding: .95cqw 1.25cqw; border-radius: .75cqw; background: rgba(0, 0, 0, .28); font-size: 1.18cqw; font-weight: 700; color: #fde68a; }
+
+    /* Slide 03: Trading vs BOT Comparison */
+    .cmp-2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1.6cqw; }
+    .cmp-box { border-radius: 1.1cqw; padding: 1.8cqw 2.1cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
+    .cmp-box.bot { border-color: var(--gold-bd); }
+    .cmp-hd { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1cqw; border-bottom: 1px solid rgba(255, 255, 255, .08); margin-bottom: 1.1cqw; }
+    .cmp-hd h2 { margin: 0; font-size: 1.85cqw; font-weight: 800; color: #fff; }
+    .cmp-hd span { font: 800 .95cqw/1 Consolas, monospace; padding: .42cqw .8cqw; border-radius: .5cqw; background: rgba(245, 185, 40, .18); color: var(--gold); }
+    .pro-con { display: flex; flex-direction: column; gap: 1.1cqw; flex: 1; }
+    .pc-grp small { display: block; font: 800 1.02cqw/1 Consolas, monospace; letter-spacing: .06em; margin-bottom: .55cqw; }
+    .pc-grp.pro small { color: var(--green); }
+    .pc-grp.con small { color: var(--red); }
+    .pc-grp ul { margin: 0; padding-left: 1.35cqw; font-size: 1.28cqw; line-height: 1.44; color: var(--text); }
+    .pc-grp li { margin-bottom: .42cqw; }
+
+    /* Slide 04 & 05: 4-Pillar Business Plan */
+    .plan-4 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.4cqw; margin-top: 1.7cqw; }
+    .p-card { border-radius: 1cqw; padding: 1.65cqw 2cqw; background: var(--surface); border: 1px solid var(--bd); border-left: .35cqw solid var(--gold); display: flex; flex-direction: column; justify-content: center; }
+    .p-card.green { border-left-color: var(--green); }
+    .p-card small { font: 800 1.02cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; margin-bottom: .55cqw; }
+    .p-card.green small { color: var(--green); }
+    .p-card h3 { margin: 0 0 .55cqw; font-size: 1.65cqw; font-weight: 800; color: #fff; }
+    .p-card p { margin: 0; font-size: 1.28cqw; line-height: 1.45; color: var(--dim); }
+
+    /* Slide 06: 2-Wheel Closing Formula */
+    .wheel-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; margin-top: 1.4cqw; }
+    .wheel-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr; gap: 1.2cqw; align-items: center; }
+    .w-box { border-radius: 1.1cqw; padding: 2cqw 1.8cqw; background: var(--surface); border: 1.5px solid var(--bd); text-align: center; }
+    .w-box.bot { border-color: var(--gold-bd); }
+    .w-box.trd { border-color: rgba(52, 211, 153, .55); }
+    .w-box.res { border: 2px solid var(--gold); background: linear-gradient(155deg, rgba(245, 185, 40, .2), #181611); }
+    .w-box small { display: block; font: 800 .95cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; margin-bottom: .65cqw; }
+    .w-box.trd small { color: var(--green); }
+    .w-box h3 { margin: 0 0 .6cqw; font-size: 1.75cqw; font-weight: 800; color: #fff; }
+    .w-box p { margin: 0; font-size: 1.2cqw; line-height: 1.42; color: var(--dim); }
+    .w-op { font-size: 2.8cqw; font-weight: 900; color: var(--gold); }
+    .quote-bar { padding: 1.5cqw 2.4cqw; border-radius: 1cqw; background: rgba(245, 185, 40, .1); border: 1px solid var(--gold-bd); text-align: center; font-size: 1.42cqw; line-height: 1.5; color: #fef3c7; font-style: italic; font-weight: 600; }
+
+    /* Controls */
+    .controls {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      background: rgba(20, 21, 24, .92); border: 1px solid rgba(201, 155, 44, .48);
+      opacity: .35; transition: opacity .2s; z-index: 50;
+    }
+    .controls:hover { opacity: 1; }
+    .cbtn { border: none; background: #24272f; color: #f5f2eb; font: 600 12px/1 "Be Vietnam Pro", sans-serif; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+    .cbtn:hover { background: var(--gold); color: #111; }
+    .cinfo { font: 700 12px/1 Consolas, monospace; color: var(--gold); padding: 0 6px; }
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 320px; background: #121317f8;
+      border-right: 1px solid var(--gold-bd); padding: 18px 14px; overflow-y: auto;
+      transform: translateX(-100%); transition: transform .22s; z-index: 60;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer h3 { margin: 0 0 12px; font: 700 12px/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; }
+    .drawer button { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; color: var(--dim); padding: 9px 10px; border-radius: 8px; font: 500 13px/1.35 "Be Vietnam Pro", sans-serif; cursor: pointer; margin-bottom: 4px; }
+    .drawer button:hover, .drawer button.active { background: #242016; border-color: #8c6d27; color: #fff; }
+  </style>
+</head>
+<body>
+  <aside id="drawer" class="drawer">
+    <h3>MỤC LỤC 6 SLIDE ZOOM IB NỮ</h3>
+    <div id="drawer-list"></div>
+  </aside>
+
+  <div class="stage">
+
+    <!-- SLIDE 01 -->
+    <section class="slide active" data-title="01 · Bìa buổi Zoom đồng hành IB nữ">
+      <div class="cover">
+        <div>
+          <p class="tag" style="margin-bottom:1.1cqw;">ZOOM ĐỒNG HÀNH NỘI BỘ · NHÁNH IB NỮ NHÀ GA VÀNG</p>
+          <h1>Giữ Vững <span>Kỷ Luật</span> —<br>Xây Dòng Tiền <span>Bền Vững</span></h1>
+          <p class="sub">Sản phẩm BOT đang ổn định giúp anh chị em dễ thở hơn — đây chính là thời điểm vàng để giữ tỉnh táo, bảo vệ khách hàng và mở rộng sự nghiệp IB đường dài.</p>
+          <ul class="pills">
+            <li><b>01</b>2 Lời dặn dò sống còn</li>
+            <li><b>02</b>Trading vs BOT</li>
+            <li><b>03</b>2 Bản kế hoạch kinh doanh</li>
+          </ul>
+        </div>
+        <div class="logo-wrap">
+          <div class="logo-ring"><img src="assets/logo_3d_emblem.jpg" alt="Nhà Ga Vàng" /></div>
+          <div class="trainer"><small>Host · Founder</small><strong>Trương Quốc Dũng</strong></div>
+        </div>
+      </div>
+      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 02 -->
+    <section class="slide" data-title="02 · 2 Lời dặn dò quan trọng lúc sản phẩm đang ổn định">
+      <div class="pad">
+        <div class="top"><p class="tag">TRỌNG TÂM BUỔI ZOOM</p><span class="pg">02 / 06</span></div>
+        <h1>Lúc <span>Dễ Thở Nhất</span> Là Lúc Phải <span>Tỉnh Táo Nhất</span></h1>
+        <div class="split-2">
+          <div class="card-2 red">
+            <div>
+              <h2>1 · Với Khách Hàng Bên Dưới</h2>
+              <ul class="big-list">
+                <li><strong>Bám sát từng khách mỗi Chủ Nhật</strong> để nhắc tách thành quả về ví riêng.</li>
+                <li><strong>Chặn triệt để lãi suất kép</strong> trên vốn gốc.</li>
+                <li><strong>Chặn bẫy bơm thêm tiền lớn</strong> ở mốc X2 khi khách đang hưng phấn.</li>
+              </ul>
+            </div>
+            <div class="note-strip">⚠ Nhớ kỹ: Rủi ro của khách thuần LUÔN CAO HƠN IB!</div>
+          </div>
+          <div class="card-2 gold">
+            <div>
+              <h2>2 · Với Chính Anh Chị Em IB</h2>
+              <ul class="big-list">
+                <li><strong>KHÔNG tham &amp; KHÔNG phụ thuộc</strong> vào dòng tiền BOT hay tự Trade.</li>
+                <li>Phụ thuộc dòng tiền thị trường → gặp pha đảo chiều <strong>rất dễ quay về số 0</strong>.</li>
+                <li><strong>Ưu tiên số 1:</strong> Mở rộng khách hàng &amp; xây môi trường làm việc phát triển.</li>
+              </ul>
+            </div>
+            <div class="note-strip">🎯 Dùng BOT làm đòn bẩy kinh doanh — KHÔNG lấy làm chỗ dựa duy nhất!</div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 1 · 2 LỜI DẶN DÒ SỐNG CÒN CHO ĐỘI NGŨ IB</span><span>02 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 03 -->
+    <section class="slide" data-title="03 · So sánh Ưu & Nhược: Mô thức Trading vs Mô thức BOT">
+      <div class="pad">
+        <div class="top"><p class="tag">PHÂN TÍCH 2 MÔ THỨC PHÁT TRIỂN</p><span class="pg">03 / 06</span></div>
+        <h1>Ưu &amp; Nhược Điểm: <span>TRADING</span> vs <span>BOT COPY</span></h1>
+        <div class="cmp-2">
+          <div class="cmp-box">
+            <div class="cmp-hd"><h2>Mô Thức TRADING</h2><span>MÓNG NHÀ</span></div>
+            <div class="pro-con">
+              <div class="pc-grp pro">
+                <small>✓ ƯU ĐIỂM</small>
+                <ul>
+                  <li>Khách học được nghề, hiểu rủi ro → gắn bó rất lâu.</li>
+                  <li>Xây thương hiệu cá nhân &amp; cộng đồng uy tín mạnh.</li>
+                  <li>Không lo rủi ro sập đồng loạt theo 1 chu kỳ thị trường.</li>
+                </ul>
+              </div>
+              <div class="pc-grp con">
+                <small>✕ NHƯỢC ĐIỂM</small>
+                <ul>
+                  <li>Rào cản học cao, người bận rộn dễ nản (mất 3–6 tháng).</li>
+                  <li>Tăng trưởng chậm, khó nhân bản nhanh cho IB mới.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="cmp-box bot">
+            <div class="cmp-hd"><h2>Mô Thức BOT COPY</h2><span>MŨI NHỌN</span></div>
+            <div class="pro-con">
+              <div class="pc-grp pro">
+                <small>✓ ƯU ĐIỂM</small>
+                <ul>
+                  <li>Cửa vào cực dễ cho người mới &amp; chị em bận rộn.</li>
+                  <li>Tạo kết quả, dòng tiền nhanh → IB dễ thở &amp; tự tin.</li>
+                  <li>Quy trình đơn giản, dễ nhân bản quy mô hệ thống.</li>
+                </ul>
+              </div>
+              <div class="pc-grp con">
+                <small>✕ NHƯỢC ĐIỂM</small>
+                <ul>
+                  <li>Phụ thuộc chu kỳ thị trường (có tháng âm / thiên nga đen).</li>
+                  <li>Dễ khiến IB chủ quan, lười mở rộng → gặp bão về số 0.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 2 · SO SÁNH BẢN CHẤT 2 MÔ THỨC KINH DOANH</span><span>03 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 04 -->
+    <section class="slide" data-title="04 · Bản kế hoạch kinh doanh A: Phát triển theo mô thức BOT">
+      <div class="pad">
+        <div class="top"><p class="tag">KẾ HOẠCH KINH DOANH A · MŨI NHỌN MỞ RỘNG NHANH</p><span class="pg">04 / 06</span></div>
+        <h1>Kế Hoạch Phát Triển Theo <span>Mô Thức BOT</span></h1>
+        <div class="plan-4">
+          <div class="p-card">
+            <small>01 · TỆP KHÁCH MỤC TIÊU</small>
+            <h3>Người Bận Rộn Cần Nguồn Thu Thứ 2</h3>
+            <p>Dân văn phòng, mẹ bỉm, chủ shop không có thời gian học biểu đồ — cần giải pháp đơn giản, rảnh tay.</p>
+          </div>
+          <div class="p-card">
+            <small>02 · CHIẾN LƯỢC TIẾP CẬN</small>
+            <h3>Hành Trình Tết → Phễu Kín → Test Cent</h3>
+            <p>Không quảng cáo BOT công khai. Chia sẻ nhật ký thật trên FB → kéo vào phễu kín xem Web cơ chế &amp; <code>bot-report.html</code>.</p>
+          </div>
+          <div class="p-card">
+            <small>03 · QUY TRÌNH GIỮ KHÁCH</small>
+            <h3>Kỷ Luật Tách Quỹ Chủ Nhật + Mindset</h3>
+            <p>100% qua Mini App duyệt nhóm, đọc 1 bài Mindset/ngày, IB nhắn nhắc tách vốn mỗi cuối tuần.</p>
+          </div>
+          <div class="p-card">
+            <small>04 · TÀI CHÍNH CỦA IB</small>
+            <h3>Com Kinh Doanh Là Chính — BOT Là Phụ</h3>
+            <p>Tích lũy từ hoa hồng mở rộng khách hàng; lãi tài khoản BOT rút đều hàng tuần, tuyệt đối không all-in.</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 3 · BẢN KẾ HOẠCH KINH DOANH A (MÔ THỨC BOT)</span><span>04 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 05 -->
+    <section class="slide" data-title="05 · Bản kế hoạch kinh doanh B: Phát triển theo mô thức TRADING">
+      <div class="pad">
+        <div class="top"><p class="tag">KẾ HOẠCH KINH DOANH B · MÓNG NHÀ BỀN VỮNG</p><span class="pg">05 / 06</span></div>
+        <h1>Kế Hoạch Phát Triển Theo <span>Mô Thức TRADING</span></h1>
+        <div class="plan-4">
+          <div class="p-card green">
+            <small>01 · TỆP KHÁCH &amp; ĐỒNG ĐỘI</small>
+            <h3>Người Muốn Học Nghề &amp; Tìm Môi Trường</h3>
+            <p>Khách muốn tự chủ kỹ năng tài chính lâu dài &amp; chị em cần nơi làm việc nghiêm túc để phát triển nghề IB.</p>
+          </div>
+          <div class="p-card green">
+            <small>02 · CHIẾN LƯỢC TIẾP CẬN</small>
+            <h3>Hậu Trường Zoom &amp; Giá Trị Thật</h3>
+            <p>Chia sẻ không khí Zoom Live Trade sáng – tối, tư duy quản trị rủi ro và sự đồng hành chân thành.</p>
+          </div>
+          <div class="p-card green">
+            <small>03 · NUÔI DƯỠNG &amp; ĐÀO TẠO</small>
+            <h3>VIP Trading &amp; NextGen Academy</h3>
+            <p>Định vị môi trường dạy nghề — coi khách hàng như người nhà, chuyển hóa từ FOMO sang tự chủ.</p>
+          </div>
+          <div class="p-card green">
+            <small>04 · MỤC TIÊU DÀI HẠN</small>
+            <h3>Đội Ngũ Tự Chủ — Không Về Số 0</h3>
+            <p>Xây cộng đồng trung thành &amp; Leader kế cận — dù thị trường đổi pha, doanh nghiệp IB vẫn đứng vững.</p>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>PHẦN 3 · BẢN KẾ HOẠCH KINH DOANH B (MÔ THỨC TRADING)</span><span>05 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 06 -->
+    <section class="slide" data-title="06 · Chốt buổi Zoom: Công thức 2 bánh xe bền vững">
+      <div class="pad">
+        <div class="top"><p class="tag">THÔNG ĐIỆP CHỐT BUỔI ZOOM</p><span class="pg">06 / 06</span></div>
+        <h1>Công Thức <span>2 Bánh Xe</span> — Đi Nhanh Mà <span>Không Về Số 0</span></h1>
+        <div class="wheel-wrap">
+          <div class="wheel-row">
+            <div class="w-box bot">
+              <small>BÁNH XE 1 · BOT COPY</small>
+              <h3>Cửa Vào Dễ Thở</h3>
+              <p>Thu hút người mới nhanh, tạo dòng tiền ban đầu &amp; giữ kỷ luật tách quỹ.</p>
+            </div>
+            <div class="w-op">+</div>
+            <div class="w-box trd">
+              <small>BÁNH XE 2 · TRADING &amp; ĐỘI NGŨ</small>
+              <h3>Móng Nhà Bền Vững</h3>
+              <p>Nuôi dưỡng tri thức, xây môi trường làm việc &amp; phát triển nhân sự IB.</p>
+            </div>
+            <div class="w-op">=</div>
+            <div class="w-box res">
+              <small>KẾT QUẢ ĐƯỜNG DÀI</small>
+              <h3 style="color:var(--gold);">Sự Nghiệp Bền Vững</h3>
+              <p style="color:#f3f1ea;">Dòng tiền kinh doanh độc lập — không phụ thuộc chu kỳ thị trường!</p>
+            </div>
+          </div>
+          <div class="quote-bar">
+            “Dùng sự ổn định của BOT hôm nay để chăm khách tử tế, mở rộng thị trường và xây một môi trường làm việc đáng tự hào cho chính mình!”
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>06 / 06</span></div>
+    </section>
+
+  </div>
+
+  <div class="controls">
+    <button class="cbtn" onclick="toggleDrawer()">☰ Mục lục</button>
+    <button class="cbtn" onclick="go(cur - 1)">← Trước</button>
+    <span id="cinfo" class="cinfo">01 / 06</span>
+    <button class="cbtn" onclick="go(cur + 1)">Tiếp →</button>
+    <button class="cbtn" onclick="toggleFull()">⛶ Toàn màn hình (F)</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const drawer = document.getElementById("drawer");
+    const dList = document.getElementById("drawer-list");
+    const cInfo = document.getElementById("cinfo");
+    let cur = 0;
+    function renderDrawer() {
+      dList.innerHTML = slides.map((s, i) => `<button class="${i === cur ? "active" : ""}" onclick="go(${i}); toggleDrawer(false);">${s.dataset.title}</button>`).join("");
+    }
+    function go(idx) {
+      cur = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle("active", i === cur));
+      cInfo.textContent = `${String(cur + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
+      renderDrawer();
+    }
+    function toggleDrawer(f) { typeof f === "boolean" ? drawer.classList.toggle("open", f) : drawer.classList.toggle("open"); }
+    function toggleFull() { !document.fullscreenElement ? document.documentElement.requestFullscreen().catch(()=>{}) : document.exitFullscreen().catch(()=>{}); }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); go(cur + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(cur - 1); }
+      else if (e.key === "f" || e.key === "F") toggleFull();
+      else if (e.key === "m" || e.key === "M") toggleDrawer();
+      else if (e.key === "Escape") toggleDrawer(false);
+    });
+    go(0);
+  </script>
+</body>
+</html>
