@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zoom Đồng Hành IB Nữ — Nhà Ga Vàng</title>
+  <title>Zoom Đồng Hành IB Nữ — Mô Hình Rễ Cây | Nhà Ga Vàng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -37,29 +37,29 @@
       display: none; width: min(96.5vw, calc(96.5vh * 16 / 9)); aspect-ratio: 16 / 9;
       container-type: inline-size; position: relative; overflow: hidden;
       border-radius: 14px; border: 1px solid var(--gold-bd);
-      background: radial-gradient(circle at 86% 14%, rgba(245, 185, 40, .12), transparent 42%), var(--card);
+      background: radial-gradient(circle at 86% 14%, rgba(245, 185, 40, .11), transparent 42%), var(--card);
       box-shadow: 0 28px 80px rgba(0, 0, 0, .65);
       flex-direction: column; justify-content: space-between;
     }
     .slide.active { display: flex; }
-    .pad { flex: 1; padding: 3.4cqw 4.6cqw 2cqw; display: flex; flex-direction: column; min-height: 0; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .9cqw; }
-    .tag { font: 700 1.05cqw/1 Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
-    .pg { font: 700 1.02cqw/1 Consolas, monospace; color: var(--muted); }
-    h1 { margin: 0; font-size: 3.35cqw; line-height: 1.16; font-weight: 800; letter-spacing: -.02em; color: #fff; }
+    .pad { flex: 1; padding: 3cqw 4.4cqw 1.6cqw; display: flex; flex-direction: column; min-height: 0; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7cqw; }
+    .tag { font: 700 1.02cqw/1 Consolas, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin: 0; }
+    .pg { font: 700 1cqw/1 Consolas, monospace; color: var(--muted); }
+    h1 { margin: 0; font-size: 3.15cqw; line-height: 1.15; font-weight: 800; letter-spacing: -.02em; color: #fff; }
     h1 span { color: var(--gold); }
     .foot {
-      padding: 1.1cqw 4.6cqw 1.45cqw; display: flex; justify-content: space-between; align-items: center;
-      font: 600 .95cqw/1 Consolas, monospace; color: var(--muted);
+      padding: 1cqw 4.4cqw 1.3cqw; display: flex; justify-content: space-between; align-items: center;
+      font: 600 .92cqw/1 Consolas, monospace; color: var(--muted);
       border-top: 1px solid rgba(255, 255, 255, .05);
     }
 
     /* Slide 01 Cover */
     .cover { flex: 1; display: grid; grid-template-columns: 1.4fr .6fr; gap: 3cqw; align-items: center; padding: 4cqw 5cqw; }
-    .cover h1 { font-size: 4cqw; line-height: 1.14; margin-bottom: 1.3cqw; }
-    .cover p.sub { margin: 0 0 2.2cqw; font-size: 1.42cqw; line-height: 1.5; color: var(--dim); max-width: 52cqw; }
+    .cover h1 { font-size: 4cqw; line-height: 1.14; margin-bottom: 1.2cqw; }
+    .cover p.sub { margin: 0 0 2cqw; font-size: 1.4cqw; line-height: 1.5; color: var(--dim); max-width: 50cqw; }
     .pills { display: flex; gap: .9cqw; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
-    .pills li { padding: .7cqw 1.25cqw; border-radius: .7cqw; background: var(--surface); border: 1px solid var(--gold-bd); font-size: 1.15cqw; font-weight: 700; color: #fff; }
+    .pills li { padding: .7cqw 1.2cqw; border-radius: .7cqw; background: var(--surface); border: 1px solid var(--gold-bd); font-size: 1.15cqw; font-weight: 700; color: #fff; }
     .pills li b { color: var(--gold); margin-right: .45cqw; font-family: Consolas, monospace; }
     .logo-wrap { text-align: center; }
     .logo-ring { width: 17.5cqw; height: 17.5cqw; margin: 0 auto 1.2cqw; border-radius: 50%; padding: .4cqw; background: linear-gradient(135deg, #f5b928, #8c6514); box-shadow: 0 0 42px rgba(245, 185, 40, .25); }
@@ -67,55 +67,121 @@
     .trainer small { display: block; font: 700 .95cqw/1 Consolas, monospace; color: var(--gold); text-transform: uppercase; letter-spacing: .12em; margin-bottom: .4cqw; }
     .trainer strong { font-size: 1.65cqw; color: #fff; }
 
-    /* Slide 02: 2 Warnings Split */
-    .split-2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1.8cqw; }
-    .card-2 { border-radius: 1.1cqw; padding: 2.1cqw 2.3cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
-    .card-2.gold { border: 1.5px solid var(--gold-bd); background: linear-gradient(155deg, rgba(245, 185, 40, .14), #181611); }
-    .card-2.red { border: 1.5px solid rgba(248, 113, 113, .45); background: linear-gradient(155deg, rgba(248, 113, 113, .11), #191416); }
-    .card-2 h2 { margin: 0 0 1.2cqw; font-size: 1.9cqw; font-weight: 800; color: var(--gold); }
-    .card-2.red h2 { color: var(--red); }
-    .big-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.15cqw; }
-    .big-list li { font-size: 1.42cqw; line-height: 1.42; color: #f3f1ea; padding-left: 1.8cqw; position: relative; }
-    .big-list li::before { content: "▸"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
-    .card-2.red .big-list li::before { color: var(--red); }
-    .note-strip { margin-top: 1.2cqw; padding: .95cqw 1.25cqw; border-radius: .75cqw; background: rgba(0, 0, 0, .28); font-size: 1.18cqw; font-weight: 700; color: #fde68a; }
+    /* Shared SVG Tree Canvas Container */
+    .tree-stage {
+      flex: 1; position: relative; margin-top: 1.1cqw; min-height: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .tree-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+    }
+    .tree-layer { position: relative; z-index: 2; }
 
-    /* Slide 03: Trading vs BOT Comparison */
-    .cmp-2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; margin-top: 1.6cqw; }
-    .cmp-box { border-radius: 1.1cqw; padding: 1.8cqw 2.1cqw; background: var(--surface); border: 1px solid var(--bd); display: flex; flex-direction: column; justify-content: space-between; }
-    .cmp-box.bot { border-color: var(--gold-bd); }
-    .cmp-hd { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1cqw; border-bottom: 1px solid rgba(255, 255, 255, .08); margin-bottom: 1.1cqw; }
-    .cmp-hd h2 { margin: 0; font-size: 1.85cqw; font-weight: 800; color: #fff; }
-    .cmp-hd span { font: 800 .95cqw/1 Consolas, monospace; padding: .42cqw .8cqw; border-radius: .5cqw; background: rgba(245, 185, 40, .18); color: var(--gold); }
-    .pro-con { display: flex; flex-direction: column; gap: 1.1cqw; flex: 1; }
-    .pc-grp small { display: block; font: 800 1.02cqw/1 Consolas, monospace; letter-spacing: .06em; margin-bottom: .55cqw; }
-    .pc-grp.pro small { color: var(--green); }
-    .pc-grp.con small { color: var(--red); }
-    .pc-grp ul { margin: 0; padding-left: 1.35cqw; font-size: 1.28cqw; line-height: 1.44; color: var(--text); }
-    .pc-grp li { margin-bottom: .42cqw; }
+    /* Slide 02: Root Branching (1 Trunk -> 2 Main Branches -> 3 Keyword Nodes each) */
+    .s02-trunk {
+      margin: 0 auto; width: 42cqw; text-align: center; padding: .95cqw 1.6cqw;
+      border-radius: 999px; background: linear-gradient(90deg, rgba(245,185,40,.22), rgba(245,185,40,.08));
+      border: 1.5px solid var(--gold); font-size: 1.38cqw; font-weight: 800; color: var(--gold);
+      box-shadow: 0 0 26px rgba(245,185,40,.18);
+    }
+    .s02-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 3.6cqw; margin-top: 2.6cqw; }
+    .s02-col { display: flex; flex-direction: column; gap: 1.1cqw; }
+    .s02-head {
+      text-align: center; padding: .85cqw 1.3cqw; border-radius: .85cqw;
+      font-size: 1.48cqw; font-weight: 800; color: #fff;
+    }
+    .s02-head.red { background: rgba(248,113,113,.16); border: 1.5px solid rgba(248,113,113,.55); color: #fecaca; }
+    .s02-head.gold { background: rgba(245,185,40,.16); border: 1.5px solid var(--gold-bd); color: #fef08a; }
+    .s02-leaves { display: flex; flex-direction: column; gap: .85cqw; padding-left: 2.4cqw; }
+    .leaf-node {
+      padding: .95cqw 1.35cqw; border-radius: .8cqw; background: var(--surface); border: 1px solid var(--bd);
+      font-size: 1.32cqw; font-weight: 700; color: #fff; display: flex; align-items: center; gap: .75cqw;
+    }
+    .leaf-node span { font: 800 1.05cqw/1 Consolas, monospace; color: var(--gold); }
+    .leaf-node.red span { color: var(--red); }
+    .leaf-node em { font-style: normal; font-weight: 500; color: var(--dim); font-size: 1.15cqw; margin-left: auto; }
 
-    /* Slide 04 & 05: 4-Pillar Business Plan */
-    .plan-4 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.4cqw; margin-top: 1.7cqw; }
-    .p-card { border-radius: 1cqw; padding: 1.65cqw 2cqw; background: var(--surface); border: 1px solid var(--bd); border-left: .35cqw solid var(--gold); display: flex; flex-direction: column; justify-content: center; }
-    .p-card.green { border-left-color: var(--green); }
-    .p-card small { font: 800 1.02cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; margin-bottom: .55cqw; }
-    .p-card.green small { color: var(--green); }
-    .p-card h3 { margin: 0 0 .55cqw; font-size: 1.65cqw; font-weight: 800; color: #fff; }
-    .p-card p { margin: 0; font-size: 1.28cqw; line-height: 1.45; color: var(--dim); }
+    /* Slide 03: Two-Tier Tree (Canopy BOT vs Deep Roots TRADING) */
+    .s03-wrap { flex: 1; position: relative; margin-top: 1cqw; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; }
+    .tier-box {
+      position: relative; z-index: 2; border-radius: 1cqw; padding: 1.35cqw 1.8cqw;
+      display: grid; grid-template-columns: 20cqw 1fr 1fr; gap: 1.5cqw; align-items: center;
+    }
+    .tier-box.canopy { background: linear-gradient(155deg, rgba(245,185,40,.14), #181713); border: 1.5px solid var(--gold-bd); }
+    .tier-box.roots { background: linear-gradient(155deg, rgba(52,211,153,.13), #131917); border: 1.5px solid rgba(52,211,153,.5); }
+    .tier-id small { display: block; font: 800 .92cqw/1 Consolas, monospace; letter-spacing: .08em; margin-bottom: .45cqw; }
+    .canopy .tier-id small { color: var(--gold); }
+    .roots .tier-id small { color: var(--green); }
+    .tier-id h2 { margin: 0; font-size: 1.85cqw; font-weight: 900; color: #fff; line-height: 1.2; }
+    .tier-col { padding: .85cqw 1.15cqw; border-radius: .75cqw; background: rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.07); }
+    .tier-col b { display: block; font: 800 .92cqw/1 Consolas, monospace; margin-bottom: .48cqw; letter-spacing: .06em; }
+    .tier-col.pro b { color: var(--green); }
+    .tier-col.con b { color: var(--red); }
+    .tier-col p { margin: 0; font-size: 1.18cqw; line-height: 1.48; color: var(--text); font-weight: 600; }
+    .ground-line {
+      position: relative; z-index: 2; display: flex; align-items: center; gap: 1cqw; margin: .2cqw 0;
+    }
+    .ground-line::before, .ground-line::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .ground-pill {
+      padding: .48cqw 1.4cqw; border-radius: 999px; background: #221d12; border: 1.5px solid var(--gold);
+      font: 800 1.02cqw/1 Consolas, monospace; color: var(--gold); white-space: nowrap;
+    }
 
-    /* Slide 06: 2-Wheel Closing Formula */
-    .wheel-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; margin-top: 1.4cqw; }
-    .wheel-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1.1fr; gap: 1.2cqw; align-items: center; }
-    .w-box { border-radius: 1.1cqw; padding: 2cqw 1.8cqw; background: var(--surface); border: 1.5px solid var(--bd); text-align: center; }
-    .w-box.bot { border-color: var(--gold-bd); }
-    .w-box.trd { border-color: rgba(52, 211, 153, .55); }
-    .w-box.res { border: 2px solid var(--gold); background: linear-gradient(155deg, rgba(245, 185, 40, .2), #181611); }
-    .w-box small { display: block; font: 800 .95cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; margin-bottom: .65cqw; }
-    .w-box.trd small { color: var(--green); }
-    .w-box h3 { margin: 0 0 .6cqw; font-size: 1.75cqw; font-weight: 800; color: #fff; }
-    .w-box p { margin: 0; font-size: 1.2cqw; line-height: 1.42; color: var(--dim); }
-    .w-op { font-size: 2.8cqw; font-weight: 900; color: var(--gold); }
-    .quote-bar { padding: 1.5cqw 2.4cqw; border-radius: 1cqw; background: rgba(245, 185, 40, .1); border: 1px solid var(--gold-bd); text-align: center; font-size: 1.42cqw; line-height: 1.5; color: #fef3c7; font-style: italic; font-weight: 600; }
+    /* Slide 04 & 05: Central Root Hub -> 4 Branching Keyword Nodes */
+    .hub-grid {
+      flex: 1; position: relative; margin-top: 1cqw;
+      display: grid; grid-template-columns: 1fr 22cqw 1fr; grid-template-rows: 1fr 1fr;
+      gap: 2cqw 2.4cqw; align-items: center;
+    }
+    .hub-center {
+      grid-column: 2; grid-row: 1 / span 2; z-index: 2;
+      padding: 2.2cqw 1.5cqw; border-radius: 50%; aspect-ratio: 1 / 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(circle, rgba(245,185,40,.22), #181611 72%);
+      border: 2px solid var(--gold); box-shadow: 0 0 38px rgba(245,185,40,.22);
+    }
+    .hub-center.green {
+      background: radial-gradient(circle, rgba(52,211,153,.22), #131a17 72%);
+      border-color: var(--green); box-shadow: 0 0 38px rgba(52,211,153,.2);
+    }
+    .hub-center small { font: 800 .92cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .08em; margin-bottom: .55cqw; }
+    .hub-center.green small { color: var(--green); }
+    .hub-center strong { font-size: 1.9cqw; font-weight: 900; color: #fff; line-height: 1.2; }
+    .hub-center span { margin-top: .5cqw; font-size: 1.02cqw; color: var(--dim); font-weight: 600; }
+
+    .b-node {
+      z-index: 2; padding: 1.45cqw 1.75cqw; border-radius: 1cqw;
+      background: var(--surface); border: 1px solid var(--bd);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .b-node.gold { border-left: .35cqw solid var(--gold); }
+    .b-node.green { border-left: .35cqw solid var(--green); }
+    .b-node small { font: 800 .94cqw/1 Consolas, monospace; color: var(--gold); letter-spacing: .06em; margin-bottom: .45cqw; }
+    .b-node.green small { color: var(--green); }
+    .b-node h3 { margin: 0 0 .45cqw; font-size: 1.55cqw; font-weight: 800; color: #fff; }
+    .b-node p { margin: 0; font-size: 1.18cqw; line-height: 1.4; color: var(--dim); }
+
+    /* Slide 06: Full Tree Vision (Crown -> Trunk -> Deep Roots) */
+    .full-tree {
+      flex: 1; position: relative; margin-top: .9cqw;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1cqw;
+    }
+    .ft-row { position: relative; z-index: 2; display: grid; gap: 1.4cqw; align-items: center; }
+    .ft-crown { grid-template-columns: 1fr 1fr 1fr; }
+    .ft-trunk { grid-template-columns: 1.2fr; width: 54cqw; margin: 0 auto; }
+    .ft-roots { grid-template-columns: 1fr 1fr 1fr; }
+    .ft-pill {
+      padding: 1.1cqw 1.35cqw; border-radius: .9cqw; text-align: center;
+      background: var(--surface); border: 1px solid var(--bd);
+    }
+    .ft-pill.c { border-color: var(--gold-bd); background: linear-gradient(155deg, rgba(245,185,40,.14), var(--surface)); }
+    .ft-pill.t { border: 2px solid var(--gold); background: linear-gradient(90deg, rgba(245,185,40,.2), rgba(52,211,153,.14)); padding: 1.15cqw 2cqw; }
+    .ft-pill.r { border-color: rgba(52,211,153,.5); background: linear-gradient(155deg, rgba(52,211,153,.13), #131917); }
+    .ft-pill small { display: block; font: 800 .88cqw/1 Consolas, monospace; letter-spacing: .08em; margin-bottom: .4cqw; }
+    .ft-pill.c small, .ft-pill.t small { color: var(--gold); }
+    .ft-pill.r small { color: var(--green); }
+    .ft-pill strong { display: block; font-size: 1.42cqw; color: #fff; font-weight: 800; }
+    .ft-pill span { display: block; font-size: 1.05cqw; color: var(--dim); margin-top: .25cqw; }
 
     /* Controls */
     .controls {
@@ -141,23 +207,23 @@
 </head>
 <body>
   <aside id="drawer" class="drawer">
-    <h3>MỤC LỤC 6 SLIDE ZOOM IB NỮ</h3>
+    <h3>MỤC LỤC 6 SLIDE RỄ CÂY</h3>
     <div id="drawer-list"></div>
   </aside>
 
   <div class="stage">
 
     <!-- SLIDE 01 -->
-    <section class="slide active" data-title="01 · Bìa buổi Zoom đồng hành IB nữ">
+    <section class="slide active" data-title="01 · Bìa: Mô hình Rễ Cây Bền Vững">
       <div class="cover">
         <div>
           <p class="tag" style="margin-bottom:1.1cqw;">ZOOM ĐỒNG HÀNH NỘI BỘ · NHÁNH IB NỮ NHÀ GA VÀNG</p>
-          <h1>Giữ Vững <span>Kỷ Luật</span> —<br>Xây Dòng Tiền <span>Bền Vững</span></h1>
-          <p class="sub">Sản phẩm BOT đang ổn định giúp anh chị em dễ thở hơn — đây chính là thời điểm vàng để giữ tỉnh táo, bảo vệ khách hàng và mở rộng sự nghiệp IB đường dài.</p>
+          <h1>Từ <span>Rễ Sâu</span> Đến <span>Quả Ngọt</span><br>Không Quay Về Số 0</h1>
+          <p class="sub">Dùng dòng tiền ổn định của BOT hôm nay để chăm khách tử tế, mở rộng thị trường và cắm rễ thật sâu vào sự nghiệp IB lâu dài.</p>
           <ul class="pills">
-            <li><b>01</b>2 Lời dặn dò sống còn</li>
-            <li><b>02</b>Trading vs BOT</li>
-            <li><b>03</b>2 Bản kế hoạch kinh doanh</li>
+            <li><b>01</b>2 Nhánh kỷ luật</li>
+            <li><b>02</b>Cây: Trading vs BOT</li>
+            <li><b>03</b>Rễ kế hoạch A &amp; B</li>
           </ul>
         </div>
         <div class="logo-wrap">
@@ -165,187 +231,213 @@
           <div class="trainer"><small>Host · Founder</small><strong>Trương Quốc Dũng</strong></div>
         </div>
       </div>
-      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>01 / 06</span></div>
+      <div class="foot"><span>NHÀ GA VÀNG · MÔ HÌNH RỄ CÂY BỀN VỮNG</span><span>01 / 06</span></div>
     </section>
 
-    <!-- SLIDE 02 -->
-    <section class="slide" data-title="02 · 2 Lời dặn dò quan trọng lúc sản phẩm đang ổn định">
+    <!-- SLIDE 02: ROOT BRANCHING -->
+    <section class="slide" data-title="02 · Sơ đồ nhánh: 2 Nguyên tắc sống còn lúc đang êm">
       <div class="pad">
-        <div class="top"><p class="tag">TRỌNG TÂM BUỔI ZOOM</p><span class="pg">02 / 06</span></div>
-        <h1>Lúc <span>Dễ Thở Nhất</span> Là Lúc Phải <span>Tỉnh Táo Nhất</span></h1>
-        <div class="split-2">
-          <div class="card-2 red">
-            <div>
-              <h2>1 · Với Khách Hàng Bên Dưới</h2>
-              <ul class="big-list">
-                <li><strong>Bám sát từng khách mỗi Chủ Nhật</strong> để nhắc tách thành quả về ví riêng.</li>
-                <li><strong>Chặn triệt để lãi suất kép</strong> trên vốn gốc.</li>
-                <li><strong>Chặn bẫy bơm thêm tiền lớn</strong> ở mốc X2 khi khách đang hưng phấn.</li>
-              </ul>
-            </div>
-            <div class="note-strip">⚠ Nhớ kỹ: Rủi ro của khách thuần LUÔN CAO HƠN IB!</div>
-          </div>
-          <div class="card-2 gold">
-            <div>
-              <h2>2 · Với Chính Anh Chị Em IB</h2>
-              <ul class="big-list">
-                <li><strong>KHÔNG tham &amp; KHÔNG phụ thuộc</strong> vào dòng tiền BOT hay tự Trade.</li>
-                <li>Phụ thuộc dòng tiền thị trường → gặp pha đảo chiều <strong>rất dễ quay về số 0</strong>.</li>
-                <li><strong>Ưu tiên số 1:</strong> Mở rộng khách hàng &amp; xây môi trường làm việc phát triển.</li>
-              </ul>
-            </div>
-            <div class="note-strip">🎯 Dùng BOT làm đòn bẩy kinh doanh — KHÔNG lấy làm chỗ dựa duy nhất!</div>
-          </div>
-        </div>
-      </div>
-      <div class="foot"><span>PHẦN 1 · 2 LỜI DẶN DÒ SỐNG CÒN CHO ĐỘI NGŨ IB</span><span>02 / 06</span></div>
-    </section>
+        <div class="top"><p class="tag">SƠ ĐỒ NHÁNH RỄ · TRỌNG TÂM BUỔI ZOOM</p><span class="pg">02 / 06</span></div>
+        <h1>Lúc <span>Dễ Thở Nhất</span> Là Lúc Phải <span>Giữ Kỷ Luật Nhất</span></h1>
+        <div class="tree-stage">
+          <svg class="tree-svg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <path d="M500,46 L500,78 C500,98 245,86 245,112" fill="none" stroke="#f87171" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,46 L500,78 C500,98 755,86 755,112" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".75" />
+            <path d="M72,165 L72,380" fill="none" stroke="#f87171" stroke-width="2" stroke-opacity=".4" />
+            <path d="M542,165 L542,380" fill="none" stroke="#f5b928" stroke-width="2" stroke-opacity=".45" />
+          </svg>
 
-    <!-- SLIDE 03 -->
-    <section class="slide" data-title="03 · So sánh Ưu & Nhược: Mô thức Trading vs Mô thức BOT">
-      <div class="pad">
-        <div class="top"><p class="tag">PHÂN TÍCH 2 MÔ THỨC PHÁT TRIỂN</p><span class="pg">03 / 06</span></div>
-        <h1>Ưu &amp; Nhược Điểm: <span>TRADING</span> vs <span>BOT COPY</span></h1>
-        <div class="cmp-2">
-          <div class="cmp-box">
-            <div class="cmp-hd"><h2>Mô Thức TRADING</h2><span>MÓNG NHÀ</span></div>
-            <div class="pro-con">
-              <div class="pc-grp pro">
-                <small>✓ ƯU ĐIỂM</small>
-                <ul>
-                  <li>Khách học được nghề, hiểu rủi ro → gắn bó rất lâu.</li>
-                  <li>Xây thương hiệu cá nhân &amp; cộng đồng uy tín mạnh.</li>
-                  <li>Không lo rủi ro sập đồng loạt theo 1 chu kỳ thị trường.</li>
-                </ul>
-              </div>
-              <div class="pc-grp con">
-                <small>✕ NHƯỢC ĐIỂM</small>
-                <ul>
-                  <li>Rào cản học cao, người bận rộn dễ nản (mất 3–6 tháng).</li>
-                  <li>Tăng trưởng chậm, khó nhân bản nhanh cho IB mới.</li>
-                </ul>
+          <div class="tree-layer s02-trunk">🌱 GỐC: BOT ĐANG ỔN ĐỊNH → ĐỪNG MẤT CẢNH GIÁC</div>
+
+          <div class="tree-layer s02-branches">
+            <div class="s02-col">
+              <div class="s02-head red">NHÁNH 1 · BẢO VỆ KHÁCH HÀNG</div>
+              <div class="s02-leaves">
+                <div class="leaf-node red"><span>01</span> Tách quỹ mỗi Chủ Nhật <em>Đều đặn hàng tuần</em></div>
+                <div class="leaf-node red"><span>02</span> Cấm lãi suất kép <em>Không gồng trên gốc</em></div>
+                <div class="leaf-node red"><span>03</span> Chặn bơm tiền đỉnh X2 <em>Rủi ro khách > IB</em></div>
               </div>
             </div>
-          </div>
-
-          <div class="cmp-box bot">
-            <div class="cmp-hd"><h2>Mô Thức BOT COPY</h2><span>MŨI NHỌN</span></div>
-            <div class="pro-con">
-              <div class="pc-grp pro">
-                <small>✓ ƯU ĐIỂM</small>
-                <ul>
-                  <li>Cửa vào cực dễ cho người mới &amp; chị em bận rộn.</li>
-                  <li>Tạo kết quả, dòng tiền nhanh → IB dễ thở &amp; tự tin.</li>
-                  <li>Quy trình đơn giản, dễ nhân bản quy mô hệ thống.</li>
-                </ul>
-              </div>
-              <div class="pc-grp con">
-                <small>✕ NHƯỢC ĐIỂM</small>
-                <ul>
-                  <li>Phụ thuộc chu kỳ thị trường (có tháng âm / thiên nga đen).</li>
-                  <li>Dễ khiến IB chủ quan, lười mở rộng → gặp bão về số 0.</li>
-                </ul>
+            <div class="s02-col">
+              <div class="s02-head gold">NHÁNH 2 · BẢO VỆ CHÍNH IB</div>
+              <div class="s02-leaves">
+                <div class="leaf-node"><span>01</span> Không tham lãi BOT / Trade <em>Không phụ thuộc</em></div>
+                <div class="leaf-node"><span>02</span> Phụ thuộc thị trường = Về 0 <em>Bài học xương máu</em></div>
+                <div class="leaf-node"><span>03</span> Mở rộng khách &amp; đội ngũ <em>Ưu tiên số 1</em></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 2 · SO SÁNH BẢN CHẤT 2 MÔ THỨC KINH DOANH</span><span>03 / 06</span></div>
+      <div class="foot"><span>PHẦN 1 · 2 NHÁNH KỶ LUẬT SỐNG CÒN</span><span>02 / 06</span></div>
     </section>
 
-    <!-- SLIDE 04 -->
-    <section class="slide" data-title="04 · Bản kế hoạch kinh doanh A: Phát triển theo mô thức BOT">
+    <!-- SLIDE 03: 2-TIER TREE (CANOPY VS ROOTS) -->
+    <section class="slide" data-title="03 · Mô hình Cây 2 Tầng: BOT (Tán quả) vs TRADING (Rễ sâu)">
       <div class="pad">
-        <div class="top"><p class="tag">KẾ HOẠCH KINH DOANH A · MŨI NHỌN MỞ RỘNG NHANH</p><span class="pg">04 / 06</span></div>
-        <h1>Kế Hoạch Phát Triển Theo <span>Mô Thức BOT</span></h1>
-        <div class="plan-4">
-          <div class="p-card">
-            <small>01 · TỆP KHÁCH MỤC TIÊU</small>
-            <h3>Người Bận Rộn Cần Nguồn Thu Thứ 2</h3>
-            <p>Dân văn phòng, mẹ bỉm, chủ shop không có thời gian học biểu đồ — cần giải pháp đơn giản, rảnh tay.</p>
+        <div class="top"><p class="tag">CẤU TRÚC CÂY DOANH NGHIỆP IB</p><span class="pg">03 / 06</span></div>
+        <h1>So Sánh Trên 1 Cây: <span>BOT (Tán Quả)</span> vs <span>TRADING (Rễ Sâu)</span></h1>
+        <div class="s03-wrap">
+          <svg class="tree-svg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <line x1="500" y1="150" x2="500" y2="270" stroke="#f5b928" stroke-width="4" stroke-opacity=".45" />
+          </svg>
+
+          <div class="tier-box canopy">
+            <div class="tier-id"><small>🌿 TÁN LÁ &amp; QUẢ NGỌT</small><h2>Mô Thức<br>BOT COPY</h2></div>
+            <div class="tier-col pro">
+              <b>✓ ƯU ĐIỂM (MỞ NHANH)</b>
+              <p>• Cửa vào dễ cho người mới, chị em bận rộn<br>• Ra kết quả &amp; dòng tiền nhanh<br>• Dễ nhân bản quy mô hệ thống</p>
+            </div>
+            <div class="tier-col con">
+              <b>✕ NHƯỢC ĐIỂM (NHẠY CẢM)</b>
+              <p>• Phụ thuộc chu kỳ thị trường (tháng âm)<br>• Dễ làm IB chủ quan, lười mở rộng<br>• Mất kỷ luật = Dễ quay về số 0</p>
+            </div>
           </div>
-          <div class="p-card">
-            <small>02 · CHIẾN LƯỢC TIẾP CẬN</small>
-            <h3>Hành Trình Tết → Phễu Kín → Test Cent</h3>
-            <p>Không quảng cáo BOT công khai. Chia sẻ nhật ký thật trên FB → kéo vào phễu kín xem Web cơ chế &amp; <code>bot-report.html</code>.</p>
+
+          <div class="ground-line">
+            <span class="ground-pill">⚖ MẶT ĐẤT: KỶ LUẬT TÁCH QUỸ + MỞ RỘNG KHÁCH HÀNG</span>
           </div>
-          <div class="p-card">
-            <small>03 · QUY TRÌNH GIỮ KHÁCH</small>
-            <h3>Kỷ Luật Tách Quỹ Chủ Nhật + Mindset</h3>
-            <p>100% qua Mini App duyệt nhóm, đọc 1 bài Mindset/ngày, IB nhắn nhắc tách vốn mỗi cuối tuần.</p>
-          </div>
-          <div class="p-card">
-            <small>04 · TÀI CHÍNH CỦA IB</small>
-            <h3>Com Kinh Doanh Là Chính — BOT Là Phụ</h3>
-            <p>Tích lũy từ hoa hồng mở rộng khách hàng; lãi tài khoản BOT rút đều hàng tuần, tuyệt đối không all-in.</p>
+
+          <div class="tier-box roots">
+            <div class="tier-id"><small>🌳 BỘ RỄ BÁM SÂU</small><h2>Mô Thức<br>TRADING</h2></div>
+            <div class="tier-col pro">
+              <b>✓ ƯU ĐIỂM (GIỮ LÂU)</b>
+              <p>• Khách có nghề, hiểu rủi ro → đi đường dài<br>• Xây uy tín thương hiệu cá nhân mạnh<br>• Không sập đồng loạt theo 1 pha thị trường</p>
+            </div>
+            <div class="tier-col con">
+              <b>✕ NHƯỢC ĐIỂM (CHẬM HƠN)</b>
+              <p>• Rào cản học cao, mất 3–6 tháng<br>• Khó nhân bản nhanh cho người mới<br>• Cần bám sát lịch Zoom Live Trade</p>
+            </div>
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 3 · BẢN KẾ HOẠCH KINH DOANH A (MÔ THỨC BOT)</span><span>04 / 06</span></div>
+      <div class="foot"><span>PHẦN 2 · TÁN QUẢ ĐỂ ĐI NHANH — BỘ RỄ ĐỂ ĐỨNG VỮNG</span><span>03 / 06</span></div>
     </section>
 
-    <!-- SLIDE 05 -->
-    <section class="slide" data-title="05 · Bản kế hoạch kinh doanh B: Phát triển theo mô thức TRADING">
+    <!-- SLIDE 04: BRANCHING TREE PLAN A (BOT) -->
+    <section class="slide" data-title="04 · Sơ đồ nhánh: Kế hoạch kinh doanh A (Mô thức BOT)">
       <div class="pad">
-        <div class="top"><p class="tag">KẾ HOẠCH KINH DOANH B · MÓNG NHÀ BỀN VỮNG</p><span class="pg">05 / 06</span></div>
-        <h1>Kế Hoạch Phát Triển Theo <span>Mô Thức TRADING</span></h1>
-        <div class="plan-4">
-          <div class="p-card green">
-            <small>01 · TỆP KHÁCH &amp; ĐỒNG ĐỘI</small>
-            <h3>Người Muốn Học Nghề &amp; Tìm Môi Trường</h3>
-            <p>Khách muốn tự chủ kỹ năng tài chính lâu dài &amp; chị em cần nơi làm việc nghiêm túc để phát triển nghề IB.</p>
+        <div class="top"><p class="tag">SƠ ĐỒ NHÁNH CÂY · KẾ HOẠCH KINH DOANH A</p><span class="pg">04 / 06</span></div>
+        <h1>Kế Hoạch Phát Triển <span>Mô Thức BOT</span></h1>
+        <div class="hub-grid">
+          <svg class="tree-svg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <path d="M500,210 C400,210 380,105 310,105" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C400,210 380,315 310,315" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C600,210 620,105 690,105" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C600,210 620,315 690,315" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".65" />
+          </svg>
+
+          <div class="b-node gold" style="grid-column:1;grid-row:1;">
+            <small>NHÁNH 1 · TỆP KHÁCH</small>
+            <h3>Người Bận Rộn</h3>
+            <p>Văn phòng · Mẹ bỉm · Chủ shop cần nguồn thu thứ 2 rảnh tay.</p>
           </div>
-          <div class="p-card green">
-            <small>02 · CHIẾN LƯỢC TIẾP CẬN</small>
-            <h3>Hậu Trường Zoom &amp; Giá Trị Thật</h3>
-            <p>Chia sẻ không khí Zoom Live Trade sáng – tối, tư duy quản trị rủi ro và sự đồng hành chân thành.</p>
+          <div class="b-node gold" style="grid-column:1;grid-row:2;">
+            <small>NHÁNH 2 · TIẾP CẬN</small>
+            <h3>Phễu Kín + Test Cent</h3>
+            <p>Hành trình Tết (0% nhắc BOT) → Phễu kín → Test Cent 1–2 tuần.</p>
           </div>
-          <div class="p-card green">
-            <small>03 · NUÔI DƯỠNG &amp; ĐÀO TẠO</small>
-            <h3>VIP Trading &amp; NextGen Academy</h3>
-            <p>Định vị môi trường dạy nghề — coi khách hàng như người nhà, chuyển hóa từ FOMO sang tự chủ.</p>
+
+          <div class="hub-center">
+            <small>MŨI NHỌN</small>
+            <strong>BOT<br>COPY</strong>
+            <span>Mở rộng nhanh</span>
           </div>
-          <div class="p-card green">
-            <small>04 · MỤC TIÊU DÀI HẠN</small>
-            <h3>Đội Ngũ Tự Chủ — Không Về Số 0</h3>
-            <p>Xây cộng đồng trung thành &amp; Leader kế cận — dù thị trường đổi pha, doanh nghiệp IB vẫn đứng vững.</p>
+
+          <div class="b-node gold" style="grid-column:3;grid-row:1;">
+            <small>NHÁNH 3 · GIỮ KHÁCH</small>
+            <h3>Tách Quỹ Chủ Nhật</h3>
+            <p>Duyệt Mini App → 1 Mindset/ngày → Nhắc tách vốn cuối tuần.</p>
+          </div>
+          <div class="b-node gold" style="grid-column:3;grid-row:2;">
+            <small>NHÁNH 4 · TÀI CHÍNH IB</small>
+            <h3>Com Là Chính — BOT Là Phụ</h3>
+            <p>Tích lũy từ mở rộng khách · Lãi BOT rút đều, không all-in.</p>
           </div>
         </div>
       </div>
-      <div class="foot"><span>PHẦN 3 · BẢN KẾ HOẠCH KINH DOANH B (MÔ THỨC TRADING)</span><span>05 / 06</span></div>
+      <div class="foot"><span>PHẦN 3 · SƠ ĐỒ RẼ NHÁNH KẾ HOẠCH A (MÔ THỨC BOT)</span><span>04 / 06</span></div>
     </section>
 
-    <!-- SLIDE 06 -->
-    <section class="slide" data-title="06 · Chốt buổi Zoom: Công thức 2 bánh xe bền vững">
+    <!-- SLIDE 05: BRANCHING TREE PLAN B (TRADING) -->
+    <section class="slide" data-title="05 · Sơ đồ rễ: Kế hoạch kinh doanh B (Mô thức TRADING)">
       <div class="pad">
-        <div class="top"><p class="tag">THÔNG ĐIỆP CHỐT BUỔI ZOOM</p><span class="pg">06 / 06</span></div>
-        <h1>Công Thức <span>2 Bánh Xe</span> — Đi Nhanh Mà <span>Không Về Số 0</span></h1>
-        <div class="wheel-wrap">
-          <div class="wheel-row">
-            <div class="w-box bot">
-              <small>BÁNH XE 1 · BOT COPY</small>
-              <h3>Cửa Vào Dễ Thở</h3>
-              <p>Thu hút người mới nhanh, tạo dòng tiền ban đầu &amp; giữ kỷ luật tách quỹ.</p>
-            </div>
-            <div class="w-op">+</div>
-            <div class="w-box trd">
-              <small>BÁNH XE 2 · TRADING &amp; ĐỘI NGŨ</small>
-              <h3>Móng Nhà Bền Vững</h3>
-              <p>Nuôi dưỡng tri thức, xây môi trường làm việc &amp; phát triển nhân sự IB.</p>
-            </div>
-            <div class="w-op">=</div>
-            <div class="w-box res">
-              <small>KẾT QUẢ ĐƯỜNG DÀI</small>
-              <h3 style="color:var(--gold);">Sự Nghiệp Bền Vững</h3>
-              <p style="color:#f3f1ea;">Dòng tiền kinh doanh độc lập — không phụ thuộc chu kỳ thị trường!</p>
-            </div>
+        <div class="top"><p class="tag">SƠ ĐỒ RỄ SÂU · KẾ HOẠCH KINH DOANH B</p><span class="pg">05 / 06</span></div>
+        <h1>Kế Hoạch Phát Triển <span>Mô Thức TRADING</span></h1>
+        <div class="hub-grid">
+          <svg class="tree-svg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <path d="M500,210 C400,210 380,105 310,105" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C400,210 380,315 310,315" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C600,210 620,105 690,105" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".65" />
+            <path d="M500,210 C600,210 620,315 690,315" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".65" />
+          </svg>
+
+          <div class="b-node green" style="grid-column:1;grid-row:1;">
+            <small>RỄ 1 · ĐỐI TƯỢNG</small>
+            <h3>Học Nghề &amp; Môi Trường</h3>
+            <p>Khách muốn tự chủ tài chính &amp; người tìm nơi làm việc phát triển.</p>
           </div>
-          <div class="quote-bar">
-            “Dùng sự ổn định của BOT hôm nay để chăm khách tử tế, mở rộng thị trường và xây một môi trường làm việc đáng tự hào cho chính mình!”
+          <div class="b-node green" style="grid-column:1;grid-row:2;">
+            <small>RỄ 2 · TIẾP CẬN</small>
+            <h3>Hậu Trường Zoom Thực Chiến</h3>
+            <p>Chia sẻ không khí Live Trade sáng – tối &amp; tư duy quản trị rủi ro.</p>
+          </div>
+
+          <div class="hub-center green">
+            <small>MÓNG NHÀ</small>
+            <strong>TRADING<br>&amp; ĐỘI NGŨ</strong>
+            <span>Bám rễ sâu</span>
+          </div>
+
+          <div class="b-node green" style="grid-column:3;grid-row:1;">
+            <small>RỄ 3 · NUÔI DƯỠNG</small>
+            <h3>VIP &amp; NextGen Academy</h3>
+            <p>Dạy nghề bài bản, coi khách như người nhà — bỏ tâm lý ăn xổi.</p>
+          </div>
+          <div class="b-node green" style="grid-column:3;grid-row:2;">
+            <small>RỄ 4 · ĐÍCH ĐẾN</small>
+            <h3>Đội Ngũ Tự Chủ</h3>
+            <p>Có Leader kế cận — thị trường đổi pha, hệ thống vẫn đứng vững.</p>
           </div>
         </div>
       </div>
-      <div class="foot"><span>NHÀ GA VÀNG · TỬ TẾ ĐỂ ĐỒNG HÀNH — TẬN TÂM ĐỂ ĐI XA</span><span>06 / 06</span></div>
+      <div class="foot"><span>PHẦN 3 · SƠ ĐỒ RỄ SÂU KẾ HOẠCH B (MÔ THỨC TRADING)</span><span>05 / 06</span></div>
+    </section>
+
+    <!-- SLIDE 06: COMPLETE TREE VISION -->
+    <section class="slide" data-title="06 · Tổng kết: Cây Nhà Ga Vàng — Rễ sâu để không về số 0">
+      <div class="pad">
+        <div class="top"><p class="tag">BỨC TRANH TOÀN CẢNH · THÔNG ĐIỆP CHỐT</p><span class="pg">06 / 06</span></div>
+        <h1>Cây <span>Nhà Ga Vàng</span> — Đi Nhanh Mà <span>Không Về Số 0</span></h1>
+        <div class="full-tree">
+          <svg class="tree-svg" viewBox="0 0 1000 420" preserveAspectRatio="none">
+            <path d="M500,158 L500,256" fill="none" stroke="#f5b928" stroke-width="5" stroke-opacity=".55" />
+            <path d="M500,158 C500,120 170,130 170,96" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".55" />
+            <path d="M500,158 L500,96" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".55" />
+            <path d="M500,158 C500,120 830,130 830,96" fill="none" stroke="#f5b928" stroke-width="2.5" stroke-opacity=".55" />
+            <path d="M500,256 C500,295 170,285 170,320" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".6" />
+            <path d="M500,256 L500,320" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".6" />
+            <path d="M500,256 C500,295 830,285 830,320" fill="none" stroke="#34d399" stroke-width="2.5" stroke-opacity=".6" />
+          </svg>
+
+          <div class="ft-row ft-crown">
+            <div class="ft-pill c"><small>🌿 QUẢ NGỌT 1</small><strong>Dòng Tiền Nhanh</strong><span>BOT giúp người mới dễ thở</span></div>
+            <div class="ft-pill c"><small>🌿 QUẢ NGỌT 2</small><strong>Mở Rộng Tệp Lớn</strong><span>Ai bận cũng tham gia được</span></div>
+            <div class="ft-pill c"><small>🌿 QUẢ NGỌT 3</small><strong>Thu Nhập Kinh Doanh</strong><span>Com hệ thống đều đặn</span></div>
+          </div>
+
+          <div class="ft-row ft-trunk">
+            <div class="ft-pill t"><small>🪵 THÂN CÂY (HÀNH ĐỘNG CỦA IB)</small><strong>Mở Rộng Khách Hàng + Kỷ Luật Tách Quỹ Chủ Nhật</strong><span>Không tham dòng tiền thị trường · Không phụ thuộc BOT/Trade</span></div>
+          </div>
+
+          <div class="ft-row ft-roots">
+            <div class="ft-pill r"><small>🌳 RỄ SÂU 1</small><strong>Môi Trường Làm Việc</strong><span>Nơi chị em phát triển sự nghiệp</span></div>
+            <div class="ft-pill r"><small>🌳 RỄ SÂU 2</small><strong>Dạy Nghề Trading</strong><span>NextGen Academy &amp; Live Trade</span></div>
+            <div class="ft-pill r"><small>🌳 RỄ SÂU 3</small><strong>Văn Hóa Tử Tế</strong><span>Bảo vệ khách đi 2–6–12 tháng</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="foot"><span>“DÙNG QUẢ NGỌT BOT HÔM NAY ĐỂ NUÔI BỘ RỄ SỰ NGHIỆP NGÀY MAI”</span><span>06 / 06</span></div>
     </section>
 
   </div>
